@@ -41,7 +41,7 @@ jobs:
       - name: Verify locked runtime dependencies
         run: |
           node -e "const next = require('next/package.json').version; if (next !== '15.5.29') throw new Error('Expected Next.js 15.5.29; got ' + next); console.log('Next.js:', next)"
-          node -e "const sharp = require('sharp/package.json').version; const [major, minor, patch] = sharp.split('.').map(Number); if (major < 0 || (major === 0 && (minor < 35 || (minor === 35 && patch < 5)))) throw new Error('Expected sharp >= 0.35.5; got ' + sharp); console.log('sharp:', sharp)"
+          node -e "const sharp = require('sharp').versions.sharp; const [major, minor, patch] = sharp.split('.').map(Number); if (major < 0 || (major === 0 && (minor < 35 || (minor === 35 && patch < 5)))) throw new Error('Expected sharp >= 0.35.5; got ' + sharp); console.log('sharp:', sharp)"
           yarn why next
           yarn why sharp
 
