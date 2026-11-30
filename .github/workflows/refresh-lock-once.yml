@@ -56,7 +56,7 @@ jobs:
           git diff --check
           git diff --exit-code -- package.json
           grep -q '^next@15.5.29:' yarn.lock
-          grep -q '^sharp@' yarn.lock
+          grep -Eq '^"?sharp@' yarn.lock
 
       - name: Commit lockfile and remove temporary workflow
         env:
