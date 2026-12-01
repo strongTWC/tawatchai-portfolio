@@ -9,7 +9,7 @@ const ITEMS = [
   {
     value: "10",
     label: "Years with CHANEL",
-    note: "Beauty & skincare — exact dates under verification",
+    note: "Officially assigned Assistant Trainer for the final five years",
   },
   {
     value: "OJT",
@@ -48,7 +48,7 @@ export function QuickScan() {
             ))}
           </div>
           <p className="mt-4 font-mono text-[10px] uppercase tracking-widest text-stone-light">
-            Employment dates subject to final verification · No other figures are claimed
+            CHANEL employment: August 2016 – August 2026
           </p>
         </Reveal>
       </div>
