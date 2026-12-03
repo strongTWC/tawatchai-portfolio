@@ -80,9 +80,9 @@ export const projects: Project[] = [
       role:
         "Project Initiator & Owner. I initiated the approach, designed the activities and selling approach, independently created the learning videos from ideation through production and editing, coordinated sales information with TL, consulted Skincare Experts and the Training Team, briefed and coordinated with Retail Sales, and monitored and reported progress. Stakeholders contributed business information, subject expertise, consultation and operational coordination.",
       approach: [
-        "Selected N1 Lotion (2,500) as a practical lead product employees could confidently introduce.",
+        "Selected N1 Lotion as a practical lead product employees could confidently introduce.",
         "Created a learning video demonstrating how to link N1 Lotion with foundation in a customer recommendation.",
-        "Coordinated weekly team reporting through TL and used Dashbot as a supporting source for confidential sales information.",
+        "Coordinated weekly team reporting with the Team Lead.",
         "Consulted Skincare Experts for product knowledge and selling techniques, and the Training Team for training input.",
         "Observed employees try the approach; after reported successful sales, other team members adopted it and independently adapted product linking to serum and cream.",
         "Supported team engagement activities, including weekly competition and double-scoring mechanics, as described in the project record."

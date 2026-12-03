@@ -35,7 +35,7 @@ Families:
 - `serif` (headings, pull quotes, project titles): Iowan Old Style, Baskerville, Georgia.
 - `sans` (body, UI, labels): Avenir Next, Segoe UI, system-ui.
 - `mono` (numbers in data tables only): SF Mono, Consolas.
-- **Thai (required):** add Noto Serif Thai (headings) and Noto Sans Thai (body) via `next/font/google`. Avenir and Iowan have no Thai glyphs, so Thai text falls back to whatever the device has, which looks inconsistent.
+- **Language:** English only. No Thai text or font is loaded.
 
 Scale (desktop / mobile):
 
@@ -51,7 +51,7 @@ Scale (desktop / mobile):
 | `label` | 12 / 16, uppercase, tracking 0.25em | Eyebrow labels (use sparingly) |
 
 Weights in use: 400 (body), 500 (buttons, labels), 600 (rare, h3 in sans only).
-Measure: body text max 68ch. Thai body at 16px minimum; do not go below 14px.
+Measure: body text max 68ch. Body at 16px minimum; do not go below 14px.
 
 ## 3. Spacing
 
@@ -92,11 +92,9 @@ One elevation for floating UI (menus, mobile nav):
 
 **Navigation**: header 72px, sticky, ivory bg with hairline bottom border. Links `sans` 15px. Active link: `teal` + 1px underline. Mobile: full-screen sheet, 48px tap targets.
 
-**Footer**: `ivory-soft` bg, 3 columns desktop / stacked mobile. Include email, LinkedIn, location (Bangkok), language switch (TH / EN).
+**Footer**: `ivory-soft` bg, 3 columns desktop / stacked mobile. Include email, LinkedIn, location (Bangkok).
 
 **Case-study metric block** (for STAR and other results): number in `h2` serif, one-line label in `small` `stone`. Only numbers you can source (see Section 7).
-
-**Language switch**: visible in header, text labels `ไทย` / `EN`. Never flags.
 
 **Icons**: lucide-react, 20px, stroke 1.5, `ink` or `stone`. No emoji as icons.
 
@@ -113,8 +111,8 @@ Avoid: gradient text, glassmorphism, purple gradients, three identical centered 
 ## 7. Content rules that affect design
 
 - Each result number needs a source line ("Source: store report, Q3 2025"). If no source exists, show it as a qualitative result, not a number.
-- Years of experience: pick one figure and use it everywhere. Profile memory says 14+ (2012–2026); site currently says 15+. Decide before launch.
-- Thai first, English second. Same layout; the language switch changes text only.
+- Years of experience: use "15+" everywhere (decided by the owner).
+- English only. No language switch.
 
 ## 8. Dark mode checklist
 
@@ -128,4 +126,4 @@ Avoid: gradient text, glassmorphism, purple gradients, three identical centered 
 - Focus ring on every interactive element.
 - Tap targets 44px minimum.
 - Motion: respect `prefers-reduced-motion` (ribbon and reveal animations off).
-- Alt text on all project images; Thai and English alt both provided.
+- Alt text on all project images, written in English.
