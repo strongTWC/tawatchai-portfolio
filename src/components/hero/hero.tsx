@@ -91,7 +91,7 @@ export function Hero() {
           >
             <Image
               src="/images/hero_boutique.jpg"
-              alt="Luxury beauty boutique interior with warm ivory walls and a travertine counter"
+              alt="Portrait of Tawatchai Jarchaiyaphum in front of a teal wall with flowers and perfume bottles"
               fill
               priority
               sizes="(min-width: 1024px) 40vw, 100vw"
