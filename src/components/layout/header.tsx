@@ -10,8 +10,9 @@ import { EASE } from "@/components/layout/reveal";
 
 const LINKS = [
   { href: "/projects", label: "Projects", index: "01" },
-  { href: "/about", label: "About", index: "02" },
-  { href: "/contact", label: "Contact", index: "03" },
+  { href: "/toolkit", label: "Toolkit", index: "02" },
+  { href: "/about", label: "About", index: "03" },
+  { href: "/contact", label: "Contact", index: "04" },
 ];
 
 export function Header() {

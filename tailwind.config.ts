@@ -29,6 +29,7 @@ const config: Config = {
         serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "Menlo", "monospace"],
+        thai: ["Leelawadee UI", "Thonburi", "Tahoma", "Noto Sans Thai", "sans-serif"],
       },
       letterSpacing: {
         widest2: "0.25em",

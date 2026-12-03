@@ -1,0 +1,227 @@
+import type { Metadata } from "next";
+import { Reveal } from "@/components/layout/reveal";
+import { ArrowButton } from "@/components/ui/arrow-button";
+
+export const metadata: Metadata = {
+  title: "Toolkit",
+  description:
+    "Retail training assessment and development toolkit: six connected tools from skill-gap analysis to coaching follow-up. Bilingual, Thai and English.",
+};
+
+const FLOW = [
+  { en: "Skill gap", th: "ช่องว่างทักษะ" },
+  { en: "Training", th: "การอบรม" },
+  { en: "Assessment", th: "การประเมิน" },
+  { en: "Coaching", th: "Coaching" },
+];
+
+const MODULES = [
+  {
+    index: "01",
+    en: "Training Needs Assessment (TNA)",
+    th: "การวิเคราะห์ความต้องการพัฒนา",
+    purposeEn: "Identify which skills an employee needs to develop, and why.",
+    purposeTh: "วิเคราะห์ว่าพนักงานต้องพัฒนาทักษะด้านใดและเพราะอะไร",
+    output: "Individual Skill Gap Report",
+    example:
+      "Staff A knows the product well but cannot link its benefits to a customer's need. The gap is recommendation and storytelling, not product knowledge.",
+  },
+  {
+    index: "02",
+    en: "Training Presentation & Job Aid",
+    th: "สื่อการสอนและเครื่องมือช่วยทำงาน",
+    purposeEn: "Learning material that people can use on the floor, not only in class.",
+    purposeTh: "สื่อที่พนักงานเรียนแล้วนำไปใช้กับลูกค้าได้จริง",
+    output: "Learning Materials Library",
+    example:
+      "Four parts: product knowledge, key selling points, customer benefits, and selling application.",
+  },
+  {
+    index: "03",
+    en: "Trainer Guide",
+    th: "คู่มือผู้สอน",
+    purposeEn: "Tells a trainer how to run the session, not only what slides to show.",
+    purposeTh: "กำหนดวิธีสอนให้เป็นระบบ ไม่ใช่แค่มีสไลด์",
+    output: "Trainer Guide & Session Plan",
+    example: "Example 60-minute flow: introduction 5, product knowledge 15, demonstration 10, guided practice 15, role-play 10, knowledge check 5.",
+  },
+  {
+    index: "04",
+    en: "Practical Skills Assessment",
+    th: "การประเมินทักษะการปฏิบัติจริง",
+    purposeEn: "Checks whether knowledge turns into observable behaviour, scored on a four-level scale.",
+    purposeTh: "ตรวจว่าความรู้ถูกนำไปใช้จริงหรือไม่ ให้คะแนนตามพฤติกรรมที่สังเกตได้",
+    output: "Individual Competency Assessment",
+    example:
+      "Scored on a 1 to 4 scale: Needs Improvement, Developing, Meets Expectations, Exceeds Expectations. Each level has a defined observable behaviour.",
+  },
+  {
+    index: "05",
+    en: "Training Evaluation Sheet",
+    th: "แบบประเมินผลการอบรม",
+    purposeEn: "Measures three levels: learning, practical application, and business impact.",
+    purposeTh: "วัดผลสามระดับ: การเรียนรู้ การนำไปใช้ และผลต่อธุรกิจ",
+    output: "Training Evaluation Report",
+    example:
+      "Illustrative only: UPT 1.7 before coaching and 3.1 after. A real report must state the period, the group, and the comparison conditions.",
+  },
+  {
+    index: "06",
+    en: "Coaching & Follow-up Form",
+    th: "แบบติดตามและ Coaching",
+    purposeEn: "Tracks whether the employee applies what was learned, over time.",
+    purposeTh: "ติดตามว่าพนักงานนำสิ่งที่เรียนไปใช้จริงหรือไม่",
+    output: "Individual Development Record",
+    example: "Cycle: Observe, Feedback, Practice, Follow-up, Re-assess.",
+  },
+];
+
+const CASE_STEPS = [
+  "TNA",
+  "Learning material",
+  "Training",
+  "Assessment",
+  "Evaluation",
+  "Coaching",
+  "Follow-up",
+];
+
+const LABEL = "font-mono text-xs uppercase tracking-widest2 text-teal";
+
+export default function ToolkitPage() {
+  return (
+    <>
+      <section data-testid="toolkit-hero" className="pt-28 sm:pt-36 lg:pt-44">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+          <Reveal>
+            <p className={LABEL}>Toolkit</p>
+            <h1 className="mt-6 max-w-4xl font-serif text-4xl font-light leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+              Retail Training Assessment & <em className="italic text-teal">Development Toolkit</em>
+            </h1>
+            <p lang="th" className="mt-6 max-w-2xl font-thai text-lg leading-relaxed text-stone">
+              ระบบเครื่องมือตั้งแต่การค้นหาช่องว่างทักษะ จนถึงการติดตามผลหลังอบรม
+            </p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone">
+              Six connected tools that follow one path: find the skill gap, teach it, assess it,
+              coach it, and check whether it stuck.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section data-testid="toolkit-flow" className="py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+          <Reveal>
+            <p className={LABEL}>How the tools connect</p>
+            <ol className="mt-8 grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-5">
+              {FLOW.map((step, i) => (
+                <li key={step.en} className="bg-ivory p-6">
+                  <span className="font-mono text-xs text-teal">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="mt-3 font-serif text-xl">{step.en}</p>
+                  <p lang="th" className="mt-1 font-thai text-sm text-stone">{step.th}</p>
+                </li>
+              ))}
+              <li className="bg-ivory-soft p-6 sm:col-span-2 lg:col-span-1">
+                <span className="font-mono text-xs text-teal">?</span>
+                <p className="mt-3 font-serif text-xl">Gap closed?</p>
+                <p className="mt-2 text-sm leading-relaxed text-stone">
+                  Yes: record the competency as achieved. No: add coaching or re-training, then re-assess.
+                </p>
+                <p lang="th" className="mt-2 font-thai text-sm leading-relaxed text-stone">
+                  ปิดช่องว่างได้แล้วหรือยัง ถ้ายัง ให้ Coaching หรือฝึกซ้ำ แล้วประเมินใหม่
+                </p>
+              </li>
+            </ol>
+          </Reveal>
+        </div>
+      </section>
+
+      <section data-testid="toolkit-legend" className="pb-12">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+          <div className="flex flex-col gap-4 border border-hairline bg-ivory-soft p-6 text-sm text-ink-soft sm:flex-row sm:gap-10">
+            <p>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-teal">Used in practice</span>
+              <span className="ml-3 font-thai text-stone">ใช้จริงในงาน</span>
+            </p>
+            <p>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-stone">Illustrative example</span>
+              <span className="ml-3 font-thai text-stone">ตัวอย่างสมมติ ไม่ใช่ผลที่รายงาน</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section data-testid="toolkit-modules" className="pb-20 sm:pb-28">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+          <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline md:grid-cols-2">
+            {MODULES.map((m, i) => (
+              <Reveal key={m.index} delay={(i % 2) * 0.05} className="flex flex-col bg-ivory p-8">
+                <article data-testid="toolkit-module">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="font-mono text-xs text-teal">{m.index}</span>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-teal">Used in practice</span>
+                  </div>
+                  <h2 className="mt-5 font-serif text-2xl tracking-tight">{m.en}</h2>
+                  <p lang="th" className="mt-1 font-thai text-sm text-stone">{m.th}</p>
+                  <p className="mt-5 text-sm leading-relaxed text-ink-soft">{m.purposeEn}</p>
+                  <p lang="th" className="mt-2 font-thai text-sm leading-relaxed text-stone">{m.purposeTh}</p>
+                  <p className="mt-5 border-t border-hairline pt-4 font-mono text-[10px] uppercase tracking-widest text-stone">
+                    Output: {m.output}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-stone">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-stone-light">Illustrative example · </span>
+                    {m.example}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section data-testid="toolkit-case-study" className="pb-20 sm:pb-28">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+          <Reveal className="border border-hairline bg-ivory-soft p-8 md:p-12">
+            <p className={LABEL}>Case study</p>
+            <h2 className="mt-5 max-w-3xl font-serif text-3xl tracking-tight">
+              Improving product knowledge and selling confidence
+            </h2>
+            <p lang="th" className="mt-2 font-thai text-base text-stone">
+              จากการรู้ข้อมูลสินค้าแต่ยังแนะนำสินค้าได้ไม่มั่นใจ ไปสู่การพัฒนาที่ครบวงจร
+            </p>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-soft">
+              Staff A knew the product but hesitated when recommending it. The sequence below shows
+              how the six tools were applied in order, from gap analysis to follow-up.
+            </p>
+            <ol className="mt-8 flex flex-wrap gap-2">
+              {CASE_STEPS.map((s) => (
+                <li key={s} className="border border-hairline bg-white px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+                  {s}
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone-light">
+              Illustrative example · Names anonymised · No results claimed here
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section data-testid="toolkit-cta" className="pb-24 sm:pb-32">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+          <Reveal className="flex flex-col items-start justify-between gap-8 border border-hairline bg-ivory-soft p-8 md:flex-row md:items-center md:p-12">
+            <div>
+              <p className={LABEL}>Next step</p>
+              <p className="mt-4 max-w-xl font-serif text-xl leading-snug tracking-tight sm:text-2xl">
+                Want to see how these tools fit your team? <span lang="th" className="font-thai text-stone">อยากเห็นว่าเครื่องมือเหล่านี้เข้ากับทีมของคุณอย่างไร</span>
+              </p>
+            </div>
+            <ArrowButton href="/contact" testId="toolkit-contact-button">
+              Start a conversation
+            </ArrowButton>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}

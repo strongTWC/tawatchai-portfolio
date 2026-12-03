@@ -35,7 +35,8 @@ Families:
 - `serif` (headings, pull quotes, project titles): Iowan Old Style, Baskerville, Georgia.
 - `sans` (body, UI, labels): Avenir Next, Segoe UI, system-ui.
 - `mono` (numbers in data tables only): SF Mono, Consolas.
-- **Language:** English only. No Thai text or font is loaded.
+- `thai` (Toolkit page only): Leelawadee UI, Thonburi, Tahoma, Noto Sans Thai. Uses system fonts, nothing is loaded from the network.
+- **Language:** English across the site. Exception: `/toolkit` is bilingual (Thai and English) with `lang="th"` on Thai text. No language switch.
 
 Scale (desktop / mobile):
 
@@ -112,7 +113,7 @@ Avoid: gradient text, glassmorphism, purple gradients, three identical centered 
 
 - Each result number needs a source line ("Source: store report, Q3 2025"). If no source exists, show it as a qualitative result, not a number.
 - Years of experience: use "15+" everywhere (decided by the owner).
-- English only. No language switch.
+- English across the site. The Toolkit page is the one bilingual exception (Thai summary under each English title). Example figures are labelled "Illustrative example" and use anonymised names (Staff A, B, C).
 
 ## 8. Dark mode checklist
 
