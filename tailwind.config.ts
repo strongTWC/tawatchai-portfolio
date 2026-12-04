@@ -10,6 +10,8 @@ const config: Config = {
           soft: "#F3EFEA",
         },
         hairline: "#E8E2D9",
+        gold: "#C5A059",
+        pine: "#4C956C",
         ink: {
           DEFAULT: "#121212",
           soft: "#2A2A2A",

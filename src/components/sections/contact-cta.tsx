@@ -1,10 +1,16 @@
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ArrowButton } from "@/components/ui/arrow-button";
 import { Reveal } from "@/components/layout/reveal";
+import { Seasonal } from "@/components/sections/seasonal";
+import { Lantern, MiniSleigh } from "@/components/sections/holiday-art";
 
 export function ContactCta() {
   return (
-    <section data-testid="contact-cta-section" className="bg-ink-deep text-ivory">
+    <section data-testid="contact-cta-section" className="relative overflow-hidden bg-ink-deep text-ivory">
+      <Seasonal>
+        <Lantern className="pointer-events-none absolute right-6 top-0 h-16 w-auto opacity-80 sm:right-16 sm:h-24" />
+        <MiniSleigh className="pointer-events-none absolute bottom-6 right-6 hidden h-10 w-auto opacity-70 sm:block lg:right-16" />
+      </Seasonal>
       <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10 sm:py-32 lg:px-16 lg:py-40">
         <SectionHeading
           dark
