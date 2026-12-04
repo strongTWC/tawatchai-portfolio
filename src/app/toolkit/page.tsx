@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/layout/reveal";
 import { ArrowButton } from "@/components/ui/arrow-button";
+import { CaseStepper } from "@/components/sections/case-stepper";
 
 export const metadata: Metadata = {
   title: "Toolkit",
@@ -79,16 +80,6 @@ const MODULES = [
     output: "Individual Development Record",
     example: "Cycle: Observe, Feedback, Practice, Follow-up, Re-assess.",
   },
-];
-
-const CASE_STEPS = [
-  "TNA",
-  "Learning material",
-  "Training",
-  "Assessment",
-  "Evaluation",
-  "Coaching",
-  "Follow-up",
 ];
 
 const LABEL = "font-mono text-xs uppercase tracking-widest2 text-teal";
@@ -202,13 +193,7 @@ export default function ToolkitPage() {
               In this example, a staff member knew the product but hesitated when recommending it. The sequence below shows
               how the six tools were applied in order, from gap analysis to follow-up.
             </p>
-            <ol className="mt-8 flex flex-wrap gap-2">
-              {CASE_STEPS.map((s) => (
-                <li key={s} className="border border-hairline bg-white px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-ink-soft">
-                  {s}
-                </li>
-              ))}
-            </ol>
+            <CaseStepper />
             <p className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone-light">
               Illustrative example · Names anonymised · No results claimed here
             </p>
