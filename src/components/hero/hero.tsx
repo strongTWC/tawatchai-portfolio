@@ -91,7 +91,7 @@ export function Hero() {
           >
             <Image
               src="/images/hero_boutique.jpg"
-              alt="Luxury beauty boutique interior with warm ivory walls and a travertine counter"
+              alt="Portrait of Tawatchai Jarchaiyaphum in front of a teal wall with flowers and perfume bottles"
               fill
               priority
               sizes="(min-width: 1024px) 40vw, 100vw"
@@ -99,14 +99,6 @@ export function Hero() {
               data-testid="hero-image"
             />
           </motion.div>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className="mt-3 font-mono text-[10px] uppercase tracking-widest text-stone-light"
-          >
-            The atelier — boutique & beauty editorial
-          </motion.p>
         </div>
       </div>
     </section>

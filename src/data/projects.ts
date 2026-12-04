@@ -80,9 +80,9 @@ export const projects: Project[] = [
       role:
         "Project Initiator & Owner. I initiated the approach, designed the activities and selling approach, independently created the learning videos from ideation through production and editing, coordinated sales information with TL, consulted Skincare Experts and the Training Team, briefed and coordinated with Retail Sales, and monitored and reported progress. Stakeholders contributed business information, subject expertise, consultation and operational coordination.",
       approach: [
-        "Selected N1 Lotion (2,500) as a practical lead product employees could confidently introduce.",
+        "Selected N1 Lotion as a practical lead product employees could confidently introduce.",
         "Created a learning video demonstrating how to link N1 Lotion with foundation in a customer recommendation.",
-        "Coordinated weekly team reporting through TL and used Dashbot as a supporting source for confidential sales information.",
+        "Coordinated weekly team reporting with the Team Lead.",
         "Consulted Skincare Experts for product knowledge and selling techniques, and the Training Team for training input.",
         "Observed employees try the approach; after reported successful sales, other team members adopted it and independently adapted product linking to serum and cream.",
         "Supported team engagement activities, including weekly competition and double-scoring mechanics, as described in the project record."
@@ -421,5 +421,44 @@ export const projects: Project[] = [
     skills: [],
     publicationStatus: "Private",
     projectType: "Historical Experience",
+  },
+  {
+    id: "p18",
+    title: "LEVEL UP L&D — Interactive Assessment System",
+    slug: "level-up-ld-interactive-assessment-system",
+    category: "Learning & Development",
+    summary:
+      "A digital assessment system for staff, designed and prototyped in Canva. It brings together a learning-needs survey, a product-knowledge check and the assessment rules behind them. Still in build and not yet released for employee use.",
+    role: "Learning systems designer: assessment logic, content, backup and QA planning",
+    outcomes:
+      "Backup copies and an evidence register for the build, a readiness review that lists what must be verified before launch, and a written QA plan. No launch, adoption or performance results are claimed.",
+    featured: false,
+    skills: ["Learning Systems Design", "Assessment Design", "Canva Prototyping", "QA Planning"],
+    publicationStatus: "Published",
+    projectType: "Proposed Framework",
+    caseStudy: {
+      overview:
+        "An interactive assessment system for L&D, covering a learning-needs survey and a post-learning product-knowledge check, built as a Canva prototype.",
+      businessContext:
+        "Learning needs were being inferred from observation alone. A structured survey and a knowledge check were designed to give L&D clearer evidence before planning training.",
+      objective:
+        "Turn the survey and knowledge check into a reliable system: documented, backed up, tested before use and ready to hand over.",
+      role:
+        "I designed the assessment logic, the question content and the backup and version-control approach, and wrote the readiness review and QA plan.",
+      approach: [
+        "Set up a baseline copy, a development copy and a QA backup copy of the Canva design",
+        "Recorded the current evidence and its location in one register",
+        "Reviewed readiness against clear launch criteria, including identification, privacy and response capture",
+        "Planned functional, interruption and cross-platform testing before any employee use",
+      ],
+      outcomes: [
+        "Backup and version copies of the design were created and stored",
+        "A readiness review identified the gaps that must close before launch",
+        "A QA plan defines the test categories and the launch decision rule",
+        "The system is not yet released; no results are claimed",
+      ],
+      relatedNotes:
+        "Status: in build, not released. The QA score is not yet assessed. Testing has been planned but not completed, so no outcome is claimed.",
+    },
   },
 ];
