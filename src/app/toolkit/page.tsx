@@ -212,9 +212,14 @@ export default function ToolkitPage() {
                 Try a retail and clinic practice scenario. <span lang="th" className="font-thai text-stone">ลองฝึกสถานการณ์หน้างานแบบเลือกคำตอบ</span>
               </p>
             </div>
-            <ArrowButton href="/practice" testId="toolkit-practice-button">
-              Open practice tool
-            </ArrowButton>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <ArrowButton href="/practice" testId="toolkit-practice-button">
+                Open practice tool
+              </ArrowButton>
+              <ArrowButton href="/planner" variant="outline" testId="toolkit-planner-button">
+                Skill gap planner
+              </ArrowButton>
+            </div>
           </Reveal>
         </div>
       </section>

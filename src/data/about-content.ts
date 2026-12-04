@@ -18,17 +18,18 @@ export const JOURNEY_IMAGES: Record<string, { src: string; alt: string; caption:
   },
 };
 
-export type Proof = { en: string; th: string; source: "owner" | "qualitative" };
+export type Proof = { en: string; th: string; source: "owner" | "cv" | "qualitative" };
 
 /**
  * หลักฐานต่อทักษะ (key ต้องตรงกับ profile.skills)
- * source "owner" = ตัวเลขที่เจ้าของเว็บไซต์ให้มาเอง (ยังไม่มีเอกสารยืนยันในโปรเจกต์)
+ * source "cv" = ตรงกับ Master CV ของเจ้าของ
+ * source "owner" = ตัวเลขที่เจ้าของให้มาเอง (150 VIP, SPT 1.7→3.1) ยังไม่มีเอกสารยืนยัน
  * source "qualitative" = บรรยายงานที่ทำ ไม่มีตัวเลข
  */
 export const SKILL_PROOF: Record<string, Proof> = {
   "Luxury Sales & Clienteling": {
-    en: "Lifted units per transaction (UPT) from 1.7 to 3.1 by linking products to the client's needs.",
-    th: "เพิ่มยอดขายต่อบิล (SPT) จาก 1.7 เป็น 3.1 ชิ้น ด้วยการเชื่อมโยงสินค้า",
+    en: "Raised sales per transaction (SPT) from 1.7 to 3.1 by linking products to the client's needs.",
+    th: "เพิ่มยอดขายรายบิล (SPT: Sales per Transaction) จาก 1.7 เป็น 3.1 ด้วยการเชื่อมโยงสินค้า",
     source: "owner",
   },
   "VIP Client Management": {
@@ -37,19 +38,19 @@ export const SKILL_PROOF: Record<string, Proof> = {
     source: "owner",
   },
   "Product Knowledge Development": {
-    en: "Designed a selling-points job aid and short videos that supported skincare sales in a team of 40 within one month.",
-    th: "ออกแบบคู่มือสรุปจุดขาย (Job Aid) และวิดีโอสั้น ช่วยดันยอดกลุ่มสกินแคร์ในทีม 40 คนภายใน 1 เดือน",
-    source: "owner",
+    en: "Designed a selling-points job aid and short videos to help the team present skincare with confidence.",
+    th: "ออกแบบคู่มือสรุปจุดขาย (Job Aid) และวิดีโอสั้น ช่วยให้ทีมนำเสนอสกินแคร์ได้มั่นใจขึ้น",
+    source: "qualitative",
   },
   "Coaching & OJT Support": {
-    en: "Coached a team of 30 across 4 counters with a 10-minute morning brief and on-the-floor shadowing.",
-    th: "ดูแลและโค้ชชิ่งทีมงาน 30 คน ใน 4 เคาน์เตอร์ ด้วย 10-minute morning brief และการประกบสอนหน้างาน",
-    source: "owner",
+    en: "Coached about 30 colleagues across four stores, with store visits around twice a month, a 10-minute morning brief and on-the-floor shadowing.",
+    th: "โค้ชทีมงานประมาณ 30 คนใน 4 ร้าน เยี่ยมร้านราวเดือนละ 2 ครั้ง พร้อม 10-minute morning brief และการประกบสอนหน้างาน",
+    source: "cv",
   },
   Onboarding: {
-    en: "Set up orientation and a practical rubric to assess new staff so they are ready to serve to luxury brand standard.",
-    th: "วางระบบปฐมนิเทศและประเมินทักษะพนักงานใหม่ (Practical Rubric) ให้พร้อมรับลูกค้าตามมาตรฐานแบรนด์ลักชัวรี",
-    source: "owner",
+    en: "Supported onboarding and OJT for nearly 50 new hires, with a practical rubric to check readiness to serve to luxury brand standard.",
+    th: "ดูแล onboarding และ OJT พนักงานใหม่เกือบ 50 คน พร้อม Practical Rubric ประเมินความพร้อมตามมาตรฐานแบรนด์ลักชัวรี",
+    source: "cv",
   },
   "Visual Merchandising": {
     en: "Refreshed counter displays to brand guidelines alongside daily sales work.",
