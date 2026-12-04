@@ -3,6 +3,8 @@ import Image from "next/image";
 import { Reveal } from "@/components/layout/reveal";
 import { ArrowButton } from "@/components/ui/arrow-button";
 import { profile } from "@/data/profile";
+import { CareerJourney } from "@/components/sections/career-journey";
+import { SkillProof } from "@/components/sections/skill-proof";
 
 export const metadata: Metadata = {
   title: "About",
@@ -56,46 +58,7 @@ export default function AboutPage() {
       </section>
 
       <section data-testid="about-journey-section" className="py-20 sm:py-28 lg:py-32">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:px-16">
-          <Reveal className="lg:col-span-4">
-            <div className="relative aspect-[4/5] overflow-hidden border border-hairline">
-              <Image
-                src="/images/about_detail.jpg"
-                alt="Luxury skincare products arranged on warm ivory linen"
-                fill
-                sizes="(min-width: 1024px) 33vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-stone-light">
-              Still life — beauty editorial
-            </p>
-          </Reveal>
-          <div className="lg:col-span-8">
-            <Reveal>
-              <h2 className="font-mono text-xs uppercase tracking-widest2 text-teal">
-                Career Journey
-              </h2>
-            </Reveal>
-            <div className="mt-8 border-t border-hairline">
-              {JOURNEY.map((step, i) => (
-                <Reveal
-                  key={step.index}
-                  delay={i * 0.05}
-                  className="grid grid-cols-[auto_1fr] gap-6 border-b border-hairline py-8 md:grid-cols-[80px_240px_1fr] md:gap-8"
-                >
-                  <span className="font-mono text-xs text-teal">{step.index}</span>
-                  <h3 className="col-start-2 font-serif text-2xl tracking-tight md:col-start-auto">
-                    {step.title}
-                  </h3>
-                  <p className="col-span-2 col-start-1 text-sm leading-relaxed text-stone md:col-span-1 md:col-start-auto">
-                    {step.body}
-                  </p>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
+        <CareerJourney steps={JOURNEY} />
       </section>
 
       <section data-testid="about-history-section" className="pb-20 sm:pb-28">
@@ -156,16 +119,8 @@ export default function AboutPage() {
             <h2 className="font-mono text-xs uppercase tracking-widest2 text-teal">
               Skills & Competencies
             </h2>
-            <div className="mt-8 flex flex-wrap gap-2 border-t border-hairline pt-8" data-testid="skills-chip-list">
-              {profile.skills.map((skill) => (
-                <span
-                  key={skill}
-                  data-testid="skill-chip"
-                  className="border border-hairline bg-white px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest text-ink-soft transition-colors duration-300 hover:border-teal hover:text-teal"
-                >
-                  {skill}
-                </span>
-              ))}
+            <div className="mt-8 border-t border-hairline pt-8">
+              <SkillProof skills={profile.skills} />
             </div>
           </Reveal>
         </div>
@@ -207,7 +162,12 @@ export default function AboutPage() {
 
       <section data-testid="about-cta-section" className="pb-24 sm:pb-32">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
-          <Reveal className="flex flex-col items-start justify-between gap-8 border border-hairline bg-ivory-soft p-8 md:flex-row md:items-center md:p-12">
+          <Reveal className="relative flex flex-col items-start justify-between gap-8 border border-gold/30 bg-ivory-soft p-8 md:flex-row md:items-center md:p-12">
+            {/* มุมการ์ดเชิญสีทอง */}
+            <span aria-hidden className="absolute -left-px -top-px h-5 w-5 border-l border-t border-gold" />
+            <span aria-hidden className="absolute -right-px -top-px h-5 w-5 border-r border-t border-gold" />
+            <span aria-hidden className="absolute -bottom-px -left-px h-5 w-5 border-b border-l border-gold" />
+            <span aria-hidden className="absolute -bottom-px -right-px h-5 w-5 border-b border-r border-gold" />
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest text-teal">
                 Career direction
@@ -216,9 +176,14 @@ export default function AboutPage() {
                 {profile.careerDirection}
               </p>
             </div>
-            <ArrowButton href="/contact" testId="about-contact-button">
-              Start a conversation
-            </ArrowButton>
+            <div className="flex flex-col gap-3 sm:flex-row md:shrink-0">
+              <ArrowButton href="/contact" className="whitespace-nowrap" testId="about-contact-button">
+                Start a conversation
+              </ArrowButton>
+              <ArrowButton href="/resume.pdf" variant="outline" external className="whitespace-nowrap" testId="about-resume-button">
+                Download resume (PDF)
+              </ArrowButton>
+            </div>
           </Reveal>
         </div>
       </section>
