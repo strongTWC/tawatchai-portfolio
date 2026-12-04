@@ -4,7 +4,7 @@ import { getPublishedProjects } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url;
-  const staticRoutes = ["", "/about", "/projects", "/toolkit", "/contact"].map((path) => ({
+  const staticRoutes = ["", "/about", "/projects", "/toolkit", "/practice", "/contact"].map((path) => ({
     url: `${base}${path}`,
     lastModified: new Date(),
   }));
