@@ -102,3 +102,21 @@ body {
 .link-sweep:hover {
   background-size: 100% 1px;
 }
+
+/* Christmas parade + fairy lights (ผูกกับปุ่ม Pause เดียวกับข้อความวิ่ง) */
+.parade-track {
+  animation: ribbon 80s linear infinite;
+  will-change: transform;
+}
+.ribbon:hover .parade-track {
+  animation-play-state: paused;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.twinkle-a { animation: twinkle 3.2s ease-in-out infinite; }
+.twinkle-b { animation: twinkle 3.2s ease-in-out 1.6s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .parade-track, .twinkle-a, .twinkle-b { animation: none; }
+}
