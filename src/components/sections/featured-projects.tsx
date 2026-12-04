@@ -1,9 +1,9 @@
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ArrowButton } from "@/components/ui/arrow-button";
 import { ProjectCard } from "@/components/project-card/project-card";
+import { ArticleCard } from "@/components/project-card/article-card";
 import { Reveal } from "@/components/layout/reveal";
 import { getFeaturedProjects } from "@/lib/projects";
-import { cn } from "@/lib/utils";
 
 export function FeaturedProjects() {
   const featured = getFeaturedProjects().slice(0, 3);
@@ -29,14 +29,13 @@ export function FeaturedProjects() {
 
         <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           {featured.map((project, i) => (
-            <Reveal
-              key={project.id}
-              delay={i * 0.08}
-              className={cn("lg:col-span-6", i === 2 && "lg:col-span-12")}
-            >
-              <ProjectCard project={project} wide={i === 2} />
+            <Reveal key={project.id} delay={i * 0.08} className="lg:col-span-6">
+              <ProjectCard project={project} />
             </Reveal>
           ))}
+          <Reveal delay={0.24} className="lg:col-span-6">
+            <ArticleCard />
+          </Reveal>
         </div>
       </div>
     </section>
