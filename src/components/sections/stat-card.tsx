@@ -9,6 +9,9 @@ type Props = {
   back: string;
 };
 
+// สลับความโปร่งใสที่กึ่งกลางการพลิก (250ms) เป็นตัวสำรองถ้าเบราว์เซอร์ไม่รองรับ backface-visibility
+const SWAP = "transition-opacity duration-0 delay-[250ms] motion-reduce:delay-0";
+
 // Flip card. Mouse: flips while hovering. Touch: tap to flip. Keyboard: Enter or Space.
 // Both faces share one grid cell, so the card height follows the taller face.
 export function StatCard({ value, label, note, back }: Props) {
@@ -33,13 +36,13 @@ export function StatCard({ value, label, note, back }: Props) {
       className="group flex w-full bg-ivory text-left [perspective:1000px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-teal"
     >
       <span
-        className={`grid w-full transition-transform duration-500 ease-out [transform-style:preserve-3d] motion-reduce:transition-none ${
+        className={`grid w-full transition-transform duration-500 ease-out [transform-style:preserve-3d] [-webkit-transform-style:preserve-3d] motion-reduce:transition-none ${
           flipped ? "[transform:rotateY(180deg)]" : ""
         }`}
       >
         <span
           aria-hidden={flipped}
-          className="relative col-start-1 row-start-1 block bg-ivory p-8 [backface-visibility:hidden] lg:p-10"
+          className={`relative col-start-1 row-start-1 block bg-ivory p-8 [backface-visibility:hidden] [-webkit-backface-visibility:hidden] lg:p-10 ${SWAP} ${flipped ? "opacity-0" : "opacity-100"}`}
         >
           <span className="block font-serif text-4xl font-light tracking-tight text-ink lg:text-5xl">
             {value}
@@ -52,7 +55,7 @@ export function StatCard({ value, label, note, back }: Props) {
         <span
           aria-hidden={!flipped}
           lang="th"
-          className="relative col-start-1 row-start-1 block bg-teal p-8 text-ivory [backface-visibility:hidden] [transform:rotateY(180deg)] lg:p-10"
+          className={`relative col-start-1 row-start-1 block bg-teal p-8 text-ivory [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)] lg:p-10 ${SWAP} ${flipped ? "opacity-100" : "opacity-0"}`}
         >
           <span className="block font-mono text-[10px] uppercase tracking-widest text-ivory/70">
             {label}

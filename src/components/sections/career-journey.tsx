@@ -34,7 +34,7 @@ export function CareerJourney({ steps }: { steps: Step[] }) {
     <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:px-16">
       <div className="lg:col-span-4">
         <div className="lg:sticky lg:top-28">
-          <div className="relative aspect-[4/5] overflow-hidden border border-hairline">
+          <div className="relative aspect-[16/10] overflow-hidden border border-hairline sm:aspect-[4/3] lg:aspect-[4/5]">
             {Object.entries(JOURNEY_IMAGES).map(([key, img]) => (
               <Image
                 key={key}
