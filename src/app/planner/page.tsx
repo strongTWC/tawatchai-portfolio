@@ -1,0 +1,158 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+
+// ทักษะ 5 ข้อ + ขั้นต่อไปที่แนะนำ (ลิงก์ไปเครื่องมือที่มีอยู่บนเว็บไซต์)
+const SKILLS = [
+  { id: "product", en: "Product knowledge", th: "ความรู้สินค้า", next: "Build a one-page job aid for the 3 products you explain most.", href: "/toolkit", link: "Toolkit: Training Presentation & Job Aid" },
+  { id: "needs", en: "Understanding client needs", th: "การค้นหาความต้องการลูกค้า", next: "Practise opening questions with a role-play partner, then rate each other on a short checklist.", href: "/practice", link: "Practice tool: retail scenario" },
+  { id: "recovery", en: "Service recovery and boundaries", th: "การแก้ปัญหาและขอบเขตวิชาชีพ", next: "Play the clinic scenario, then write when you would refer on instead of advise.", href: "/practice", link: "Practice tool: clinic scenario" },
+  { id: "coaching", en: "Coaching and feedback", th: "การโค้ชและให้ฟีดแบค", next: "Observe one colleague for 15 minutes, give one specific positive and one adjustment, record it.", href: "/toolkit", link: "Toolkit: Coaching & Follow-up Form" },
+  { id: "standards", en: "Standards and consistency", th: "มาตรฐานและความสม่ำเสมอ", next: "Turn the standard into a 1–5 observable rubric and score three real interactions.", href: "/toolkit", link: "Toolkit: Practical Skills Assessment" },
+] as const;
+
+const LEVELS = ["Not yet", "Learning", "With support", "Consistent", "Can coach others"];
+
+export default function PlannerPage() {
+  const [ratings, setRatings] = useState<Record<string, number>>({});
+  const [target, setTarget] = useState(4);
+  const [name, setName] = useState("");
+
+  const done = SKILLS.every((s) => ratings[s.id]);
+  const rows = SKILLS.map((s) => ({ ...s, cur: ratings[s.id] ?? 0, gap: Math.max(0, target - (ratings[s.id] ?? 0)) }));
+  const top = [...rows].sort((a, b) => b.gap - a.gap)[0];
+  const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+  return (
+    <section data-testid="planner-page" className="pb-24 pt-28 sm:pb-32 sm:pt-36">
+      <div className="mx-auto max-w-4xl px-6 sm:px-10">
+        <p className="font-mono text-xs uppercase tracking-widest2 text-teal">Illustrative · Self-assessment tool</p>
+        <h1 className="mt-6 font-serif text-4xl font-light leading-[1.1] tracking-tight sm:text-5xl">
+          Skill Gap &amp; <em className="italic text-teal">Coaching Planner</em>
+        </h1>
+        <p className="mt-6 max-w-2xl leading-relaxed text-stone">
+          Rate yourself 1–5 on five retail skills, choose a target level and see where the gaps are.
+          <span lang="th" className="font-thai"> ประเมินตนเอง 1–5 แล้วดูช่องว่างและขั้นตอนถัดไป</span>
+        </p>
+        <p className="no-print mt-3 text-sm text-stone-light">
+          Runs in your browser only. Nothing is saved or sent. A self-rating is a conversation starter, not a validated test.
+        </p>
+
+        <div className="no-print mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-y border-hairline py-5">
+          <label className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-ink">
+            Target level
+            <select
+              value={target}
+              onChange={(e) => setTarget(Number(e.target.value))}
+              className="border border-hairline bg-white px-3 py-2 text-sm normal-case tracking-normal"
+            >
+              {[3, 4, 5].map((n) => (
+                <option key={n} value={n}>{n} — {LEVELS[n - 1]}</option>
+              ))}
+            </select>
+          </label>
+          <label className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-ink">
+            Name (optional, for the printout)
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value.slice(0, 60))}
+              className="border border-hairline bg-white px-3 py-2 text-sm normal-case tracking-normal"
+            />
+          </label>
+        </div>
+
+        <ol className="no-print mt-8 space-y-6">
+          {SKILLS.map((s, i) => (
+            <li key={s.id} className="border border-hairline bg-white p-5 sm:p-6">
+              <p className="font-serif text-xl tracking-tight">
+                <span className="mr-3 font-mono text-xs text-teal">{String(i + 1).padStart(2, "0")}</span>
+                {s.en} <span lang="th" className="font-thai text-base text-stone">· {s.th}</span>
+              </p>
+              <div role="radiogroup" aria-label={s.en} className="mt-4 grid grid-cols-5 gap-2">
+                {LEVELS.map((label, n) => {
+                  const on = ratings[s.id] === n + 1;
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => setRatings((r) => ({ ...r, [s.id]: n + 1 }))}
+                      className={cn(
+                        "border px-1 py-3 text-center transition-colors",
+                        on ? "border-teal bg-teal text-ivory" : "border-hairline hover:border-teal hover:text-teal"
+                      )}
+                    >
+                      <span className="block font-serif text-lg">{n + 1}</span>
+                      <span className="mt-1 block font-mono text-[9px] uppercase leading-tight tracking-wider">{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-12 border border-gold/40 bg-ivory-soft p-6 sm:p-8" data-testid="planner-result">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-teal">
+            Summary{name ? ` · ${name}` : ""} · {today}
+          </p>
+          {!done ? (
+            <p className="mt-4 text-sm text-stone">
+              Rate all five skills to see your gaps ({Object.keys(ratings).length}/5 done).
+            </p>
+          ) : (
+            <>
+              <ul className="mt-6 space-y-5">
+                {rows.map((r) => (
+                  <li key={r.id}>
+                    <div className="flex items-baseline justify-between text-sm">
+                      <span>{r.en}</span>
+                      <span className="font-mono text-xs text-stone">
+                        {r.cur} / target {target}{r.gap > 0 ? ` · gap ${r.gap}` : " · on target"}
+                      </span>
+                    </div>
+                    <div className="relative mt-2 h-2 bg-hairline" role="img" aria-label={`${r.en}: level ${r.cur} of 5, target ${target}`}>
+                      <div className="h-full bg-teal" style={{ width: `${(r.cur / 5) * 100}%` }} />
+                      <span className="absolute -top-1 h-4 w-px bg-gold" style={{ left: `${(target / 5) * 100}%` }} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 border-t border-hairline pt-6">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-teal">Suggested next step</p>
+                {top.gap > 0 ? (
+                  <>
+                    <p className="mt-3 font-serif text-xl tracking-tight">
+                      Start with {top.en.toLowerCase()} (gap {top.gap})
+                    </p>
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-stone">{top.next}</p>
+                    <Link href={top.href} className="no-print mt-3 inline-block text-sm text-teal underline underline-offset-4">
+                      {top.link} →
+                    </Link>
+                    <p className="mt-4 text-sm text-stone">Plan: one 15-minute practice a week, then re-rate in four weeks.</p>
+                  </>
+                ) : (
+                  <p className="mt-3 text-sm leading-relaxed text-stone">
+                    All five skills are at or above the target. Next step: coach a colleague on your strongest skill and record it with the Coaching &amp; Follow-up Form.
+                  </p>
+                )}
+              </div>
+              <p className="mt-6 text-xs text-stone-light">Self-assessment · Illustrative · Not a validated test</p>
+              <div className="no-print mt-6 flex flex-wrap gap-3">
+                <button type="button" onClick={() => window.print()} className="border border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-ivory hover:bg-transparent hover:text-ink">
+                  Print / Save as PDF
+                </button>
+                <button type="button" onClick={() => { setRatings({}); setName(""); }} className="border border-hairline px-6 py-3 font-mono text-xs uppercase tracking-widest text-stone hover:text-ink">
+                  Reset
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
