@@ -33,7 +33,7 @@ export function QuickScan() {
     <section data-testid="highlights-section" aria-label="Professional highlights" className="border-y border-hairline">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-widest2 text-teal">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-teal">
             Professional Highlights
           </p>
           <div
