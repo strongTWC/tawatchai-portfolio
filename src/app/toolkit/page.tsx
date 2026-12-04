@@ -39,6 +39,7 @@ const MODULES = [
   },
   {
     index: "03",
+    exampleLabel: "How it works",
     en: "Trainer Guide",
     th: "คู่มือผู้สอน",
     purposeEn: "Tells a trainer how to run the session, not only what slides to show.",
@@ -48,6 +49,7 @@ const MODULES = [
   },
   {
     index: "04",
+    exampleLabel: "How it works",
     en: "Practical Skills Assessment",
     th: "การประเมินทักษะการปฏิบัติจริง",
     purposeEn: "Checks whether knowledge turns into observable behaviour, scored on a four-level scale.",
@@ -58,6 +60,7 @@ const MODULES = [
   },
   {
     index: "05",
+    exampleLabel: "How it works",
     en: "Training Evaluation Sheet",
     th: "แบบประเมินผลการอบรม",
     purposeEn: "Measures three levels: learning, practical application, and business impact.",
@@ -68,6 +71,7 @@ const MODULES = [
   },
   {
     index: "06",
+    exampleLabel: "How it works",
     en: "Coaching & Follow-up Form",
     th: "แบบติดตามและ Coaching",
     purposeEn: "Tracks whether the employee applies what was learned, over time.",
@@ -173,7 +177,7 @@ export default function ToolkitPage() {
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-stone">
                     <span className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
-                      {m.usedInPractice ? "From practice · " : "Illustrative example · "}
+                      {m.exampleLabel ?? (m.usedInPractice ? "From practice" : "Illustrative example")} ·{" "}
                     </span>
                     {m.example}
                   </p>
