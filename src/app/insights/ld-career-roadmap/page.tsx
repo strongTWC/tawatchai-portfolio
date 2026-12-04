@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import {
-  CATEGORIES, CIPD_STRUCTURES, DIRECTION_QUESTIONS, DIRECTION_ROUTES, HORIZONTAL_ROLES,
-  LEVELS, SKILLS, SKILL_GAPS, SOURCES, VERTICAL_ROLES, type SkillCat,
+  CIPD_STRUCTURES, COMPETENCIES, DIRECTION_QUESTIONS, DIRECTION_ROUTES, LEVELS, LEVEL_HINT,
+  PILLARS, SKILL_GAPS, SOURCES, VERTICAL_ROLES, type Pillar,
 } from "@/data/ld-guide";
 
 const TABS = [
   { id: "landscape", th: "ภาพรวม" },
   { id: "roles", th: "สายอาชีพ" },
-  { id: "skills", th: "ประเมินทักษะ" },
+  { id: "skills", th: "ประเมิน 12 สมรรถนะ" },
   { id: "direction", th: "ทิศทางของฉัน" },
   { id: "law", th: "กฎหมาย & ภาษี" },
 ] as const;
@@ -36,27 +36,24 @@ function Landscape() {
     <div className="space-y-10">
       <div>
         <p className={LABEL}>โครงสร้างงาน L&amp;D ในองค์กร (CIPD, Learning and Skills at Work 2020)</p>
-        <p className="mt-2 text-sm text-stone">แตะแต่ละแถวเพื่อดูว่าโครงสร้างนี้พาอาชีพไปทางไหน และพบได้ที่ไหนในไทย</p>
+        <p lang="th" className="mt-2 font-thai text-sm text-stone">แตะแต่ละแถวเพื่อดูความหมายต่อเส้นทางอาชีพ (ข้อความอธิบายเป็นความเห็นของผู้เขียน)</p>
         <ul className="mt-5 space-y-3">
           {CIPD_STRUCTURES.map((s) => (
             <li key={s.id} className={CARD}>
               <button type="button" aria-expanded={open === s.id} onClick={() => setOpen(open === s.id ? null : s.id)} className="w-full text-left">
                 <div className="flex items-baseline justify-between gap-4">
                   <span lang="th" className="font-thai text-base">{s.label}</span>
-                  {s.pct !== undefined && <span className="font-mono text-xs text-teal">{s.pct}%</span>}
+                  <span className="font-mono text-xs text-teal">{s.pct}%</span>
                 </div>
-                {s.pct !== undefined && <div className="mt-3"><Bar pct={s.pct} label={`${s.label} ${s.pct}%`} /></div>}
+                <div className="mt-3"><Bar pct={s.pct} max={30} label={`${s.label} ${s.pct}%`} /></div>
               </button>
-              {open === s.id && (
-                <div lang="th" className="mt-4 space-y-1 font-thai text-sm leading-relaxed text-stone">
-                  <p><span className="text-ink">เส้นทาง:</span> {s.career}</p>
-                  <p><span className="text-ink">ในไทย:</span> {s.thai}</p>
-                </div>
-              )}
+              {open === s.id && <p lang="th" className="mt-4 font-thai text-sm leading-relaxed text-stone">{s.note}</p>}
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-stone-light">ตัวเลข 45% และ 41% มาจากการสำรวจในสหราชอาณาจักร (ไม่ใช่ข้อมูลตลาดไทย) โครงสร้างอื่นแสดงเป็นรูปแบบที่พบ ไม่มีตัวเลข</p>
+        <p lang="th" className="mt-3 font-thai text-xs text-stone-light">
+          ทุกองค์กร n=1,217 ส่วนใหญ่อยู่ในสหราชอาณาจักร ไม่ใช่ข้อมูลตลาดไทย ในองค์กรขนาดเล็ก 36% ไม่มีฝ่าย L&amp;D (งานอยู่กับฝ่ายปฏิบัติการหรือผู้จัดการ) ส่วนองค์กรใหญ่ 41% มีฝ่ายเฉพาะทางภายใน HR
+        </p>
       </div>
 
       <div>
@@ -84,9 +81,9 @@ function Roles() {
   const r = VERTICAL_ROLES[lv];
   const maxSal = VERTICAL_ROLES[VERTICAL_ROLES.length - 1].max;
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       <div>
-        <p className={LABEL}>เติบโตแนวตั้ง 4 ระดับ</p>
+        <p className={LABEL}>เติบโตแนวตั้ง 3 ระดับ</p>
         <div role="tablist" aria-label="ระดับตำแหน่ง" className="mt-4 flex flex-wrap gap-2">
           {VERTICAL_ROLES.map((v, i) => (
             <button key={v.level} role="tab" aria-selected={lv === i} onClick={() => setLv(i)}
@@ -107,38 +104,30 @@ function Roles() {
             <div className="relative mt-2 h-2 bg-hairline" role="img" aria-label={`ช่วงเงินเดือน ${r.range}`}>
               <div className="absolute h-full bg-gold" style={{ left: `${(r.min / maxSal) * 100}%`, width: `${((r.max - r.min) / maxSal) * 100}%` }} />
             </div>
-            <p lang="th" className="mt-2 font-thai text-xs text-stone-light">ตัวเลขผู้เขียนรวบรวมจากหน้าเงินเดือนของ JobsDB และประกาศงาน ยังไม่ได้ตรวจซ้ำทีละตำแหน่ง ใช้เป็นช่วงคร่าว ๆ เท่านั้น</p>
+            <p lang="th" className="mt-2 font-thai text-xs text-stone-light">ช่วงตัวเลขที่ผู้เขียนรวบรวมจากหน้าเงินเดือนและประกาศงานบน JobsDB ยังไม่ได้ตรวจซ้ำทีละตำแหน่ง ใช้เป็นภาพคร่าว ๆ เท่านั้น ชื่อตำแหน่งและเงินเดือนต่างกันไปตามบริษัท</p>
           </div>
           <Link href={r.link.href} className="mt-5 inline-block text-sm text-teal underline underline-offset-4">{r.link.label} →</Link>
         </div>
       </div>
-      <div>
-        <p className={LABEL}>ขยายแนวนอน 8 ทางเฉพาะทาง</p>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {HORIZONTAL_ROLES.map((h) => (
-            <li key={h.name} className={CARD}>
-              <p className="font-serif text-lg tracking-tight">{h.name}</p>
-              <p lang="th" className="mt-1 font-thai text-sm leading-relaxed text-stone">{h.desc}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <p lang="th" className="font-thai text-sm leading-relaxed text-stone">
+        นอกจากการขึ้นระดับ ยังเติบโตแนวนอนได้ด้วยการเจาะลึกด้านที่ตลาดต้องการ เช่น การออกแบบการเรียนรู้ การเรียนรู้ดิจิทัล การโค้ช และการพัฒนาภาวะผู้นำ ลองดูว่าสนใจด้านไหนในแท็บ "ทิศทางของฉัน"
+      </p>
     </div>
   );
 }
 
-/* ---------- 3. ประเมินทักษะ (44 ข้อ) + เรดาร์ ---------- */
-function Radar({ values }: { values: { label: string; v: number }[] }) {
+/* ---------- 3. ประเมิน 12 สมรรถนะ + เรดาร์ ---------- */
+function Radar({ values, max }: { values: { label: string; v: number }[]; max: number }) {
   const n = values.length, cx = 150, cy = 150, R = 105;
   const pt = (i: number, r: number) => {
     const a = (Math.PI * 2 * i) / n - Math.PI / 2;
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)] as const;
   };
-  const poly = values.map((d, i) => pt(i, (d.v / 5) * R).join(",")).join(" ");
+  const poly = values.map((d, i) => pt(i, (d.v / max) * R).join(",")).join(" ");
   return (
     <svg viewBox="0 0 300 300" className="mx-auto w-full max-w-xs" role="img" aria-label={`เรดาร์ทักษะ: ${values.map((d) => `${d.label} ${d.v.toFixed(1)}`).join(", ")}`}>
-      {[1, 2, 3, 4, 5].map((l) => (
-        <polygon key={l} points={values.map((_, i) => pt(i, (l / 5) * R).join(",")).join(" ")} fill="none" stroke="#E6E1D6" strokeWidth="1" />
+      {Array.from({ length: max }, (_, k) => k + 1).map((l) => (
+        <polygon key={l} points={values.map((_, i) => pt(i, (l / max) * R).join(",")).join(" ")} fill="none" stroke="#E6E1D6" strokeWidth="1" />
       ))}
       {values.map((_, i) => <line key={i} x1={cx} y1={cy} x2={pt(i, R)[0]} y2={pt(i, R)[1]} stroke="#E6E1D6" />)}
       <polygon points={poly} fill="#005F60" fillOpacity="0.18" stroke="#005F60" strokeWidth="2" />
@@ -152,39 +141,44 @@ function Radar({ values }: { values: { label: string; v: number }[] }) {
 
 function Skills() {
   const [score, setScore] = useState<Record<string, number>>({});
-  const [cat, setCat] = useState<SkillCat | "all">("all");
+  const [pillar, setPillar] = useState<Pillar | "all">("all");
   const [copied, setCopied] = useState(false);
-  const get = (n: string) => score[n] ?? 3; // ค่าเริ่มต้นเป็นกลาง = 3
+  const get = (n: string) => score[n] ?? 2; // ค่าเริ่มต้นเป็นกลาง = Capable
 
-  const shown = SKILLS.filter((s) => cat === "all" || s.cat === cat);
-  const radar = CATEGORIES.map((c) => {
-    const list = SKILLS.filter((s) => s.cat === c.id);
-    return { label: c.label, v: list.reduce((a, s) => a + get(s.name), 0) / list.length };
+  const shown = COMPETENCIES.filter((c) => pillar === "all" || c.pillar === pillar);
+  const radar = PILLARS.map((p) => {
+    const list = COMPETENCIES.filter((c) => c.pillar === p.id);
+    return { label: p.label, v: list.reduce((a, c) => a + get(c.name), 0) / list.length };
   });
-  const ranked = useMemo(() => [...SKILLS].sort((a, b) => (score[a.name] ?? 3) - (score[b.name] ?? 3)), [score]);
   const touched = Object.keys(score).length;
-  const gaps = ranked.filter((s) => (score[s.name] ?? 3) <= 2).slice(0, 3);
-  const strengths = [...ranked].reverse().filter((s) => (score[s.name] ?? 3) >= 4).slice(0, 3);
+  const gaps = COMPETENCIES.filter((c) => get(c.name) === 1).slice(0, 3);
+  const strengths = COMPETENCIES.filter((c) => get(c.name) === 3).slice(0, 3);
   const plan = gaps.length
     ? `แผนพัฒนา 90 วัน (ร่าง)\n${gaps.map((g, i) => `${i + 1}. ${g.name}: เลือกหนึ่งกิจกรรมต่อสัปดาห์ แล้วประเมินซ้ำใน 4 สัปดาห์`).join("\n")}`
-    : "ยังไม่มีทักษะที่ให้คะแนนต่ำกว่า 3 ปรับคะแนนก่อนเพื่อสร้างแผน";
+    : "ยังไม่มีสมรรถนะที่ให้ระดับ Exploring ปรับคะแนนก่อนเพื่อสร้างแผน";
 
   return (
     <div className="space-y-8">
-      <p lang="th" className="font-thai text-sm leading-relaxed text-stone">รายการทักษะ 44 ข้อและสเกลคะแนนอ้างอิงจากคู่มือ Career Roadmap ของ The L&D Academy ให้คะแนน 1–5 (เริ่มต้นที่ 3 = กลาง ๆ) เป็นการประเมินตนเอง ไม่ใช่แบบทดสอบที่ผ่านการรับรอง ข้อมูลอยู่ในเบราว์เซอร์ ไม่ถูกบันทึกหรือส่งไปไหน</p>
+      <p lang="th" className="font-thai text-sm leading-relaxed text-stone">
+        จัดกลุ่ม 12 สมรรถนะโดยผู้เขียน อ้างแนวคิดจาก ATD Capability Model และ CIPD Profession Map ให้ระดับ 1–3 (เริ่มต้นที่ Capable) เป็นการประเมินตนเอง ไม่ใช่แบบทดสอบที่ผ่านการรับรอง ข้อมูลอยู่ในเบราว์เซอร์ ไม่ถูกบันทึกหรือส่งไปไหน
+      </p>
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => setCat("all")} className={cn(BTN, cat === "all" && "border-teal text-teal")}>ทั้งหมด 44</button>
-        {CATEGORIES.map((c) => <button key={c.id} type="button" onClick={() => setCat(c.id)} className={cn(BTN, cat === c.id && "border-teal text-teal")}>{c.label}</button>)}
+        <button type="button" onClick={() => setPillar("all")} className={cn(BTN, pillar === "all" && "border-teal text-teal")}>ทั้งหมด 12</button>
+        {PILLARS.map((p) => <button key={p.id} type="button" onClick={() => setPillar(p.id)} className={cn(BTN, pillar === p.id && "border-teal text-teal")}>{p.label}</button>)}
       </div>
       <div className="grid gap-8 lg:grid-cols-5">
         <ul className="space-y-2 lg:col-span-3">
-          {shown.map((s) => (
-            <li key={s.name} className="flex flex-wrap items-center justify-between gap-3 border border-hairline bg-white px-4 py-3">
-              <span className="text-sm">{s.name}{s.thaiPriority && <span lang="th" className="ml-2 font-thai text-[11px] text-gold">★ ไทยให้ความสำคัญ</span>}</span>
-              <div role="radiogroup" aria-label={s.name} className="flex gap-1">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <button key={n} type="button" role="radio" aria-checked={get(s.name) === n} aria-label={`${n} ${LEVELS[n - 1]}`} onClick={() => setScore((p) => ({ ...p, [s.name]: n }))}
-                    className={cn("h-8 w-8 border font-mono text-xs", get(s.name) === n ? "border-teal bg-teal text-ivory" : "border-hairline text-stone hover:border-teal")}>{n}</button>
+          {shown.map((c) => (
+            <li key={c.name} className="border border-hairline bg-white px-4 py-3">
+              <p className="text-sm">{c.name}{c.star && <span lang="th" className="ml-2 font-thai text-[11px] text-gold">★ ตรงกับช่องว่างที่ไทยรายงาน</span>}</p>
+              <p lang="th" className="mt-1 font-thai text-xs leading-relaxed text-stone">{c.desc}</p>
+              <div role="radiogroup" aria-label={c.name} className="mt-3 grid grid-cols-3 gap-1">
+                {[1, 2, 3].map((n) => (
+                  <button key={n} type="button" role="radio" aria-checked={get(c.name) === n} onClick={() => setScore((p) => ({ ...p, [c.name]: n }))}
+                    className={cn("border px-1 py-2 text-center", get(c.name) === n ? "border-teal bg-teal text-ivory" : "border-hairline text-stone hover:border-teal")}>
+                    <span className="block font-mono text-[10px] uppercase tracking-widest">{n} · {LEVELS[n - 1]}</span>
+                    <span lang="th" className="mt-0.5 block font-thai text-[10px] leading-tight">{LEVEL_HINT[n - 1]}</span>
+                  </button>
                 ))}
               </div>
             </li>
@@ -192,11 +186,11 @@ function Skills() {
         </ul>
         <aside className="space-y-5 lg:col-span-2">
           <div className={cn(CARD, "lg:sticky lg:top-24")}>
-            <p className={LABEL}>ภาพรวม · ปรับแล้ว {touched}/44</p>
-            <Radar values={radar} />
+            <p className={LABEL}>ภาพรวม · ปรับแล้ว {touched}/12</p>
+            <Radar values={radar} max={3} />
             <div lang="th" className="mt-4 space-y-2 font-thai text-sm text-stone">
-              <p><span className="text-ink">จุดแข็ง:</span> {strengths.length ? strengths.map((s) => s.name).join(", ") : "ยังไม่มี (ไม่มีข้อที่ได้ 4–5)"}</p>
-              <p><span className="text-ink">ช่องว่าง:</span> {gaps.length ? gaps.map((s) => s.name).join(", ") : "ยังไม่มี (ไม่มีข้อที่ได้ 1–2)"}</p>
+              <p><span className="text-ink">จุดแข็ง (Advanced):</span> {strengths.length ? strengths.map((s) => s.name).join(", ") : "ยังไม่มี"}</p>
+              <p><span className="text-ink">ควรเร่ง (Exploring):</span> {gaps.length ? gaps.map((s) => s.name).join(", ") : "ยังไม่มี"}</p>
             </div>
             <pre lang="th" className="mt-4 whitespace-pre-wrap border-t border-hairline pt-4 font-thai text-xs leading-relaxed text-stone">{plan}</pre>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -309,7 +303,7 @@ export default function LdRoadmapPage() {
           L&amp;D career roadmap, <em className="italic text-teal">Thailand</em>
         </h1>
         <p lang="th" className="mt-6 max-w-2xl font-thai leading-relaxed text-stone">
-          แผนที่เส้นทางอาชีพ Learning &amp; Development ในไทย สรุปจากคู่มือของ The L&amp;D Academy และข้อมูลที่ผู้เขียนรวบรวม ลองเล่นแต่ละส่วนเพื่อดูว่าตัวเองอยู่ตรงไหน
+          แผนที่เส้นทางอาชีพ Learning &amp; Development ในไทย สังเคราะห์จากกรอบ ATD และ CIPD รายงานสำรวจ และข้อมูลที่ผู้เขียนรวบรวม ลองเล่นแต่ละส่วนเพื่อดูว่าตัวเองอยู่ตรงไหน
         </p>
         <p lang="th" className="mt-3 max-w-2xl font-thai text-sm text-stone-light">
           ตัวเลขทุกชุดมาจากแหล่งที่ระบุท้ายหน้า เป็นสรุปเพื่อประกอบการตัดสินใจ ควรตรวจกับแหล่งต้นทางก่อนใช้จริง
