@@ -37,7 +37,7 @@ const CELLS = [
     icon: GraduationCap,
     span: "md:col-span-8",
     tone: "bg-white",
-    body: "I design learning from start to finish: observing on the floor, writing the curriculum, running workshops, and setting up coaching that continues after the course ends.",
+    body: "Designing learning journeys end to end — from floor observation to curricula, workshops and coaching rhythms that hold up in busy boutiques. This is the direction this portfolio is built to demonstrate.",
     tags: ["Curriculum Design", "Onboarding", "Facilitation"],
   },
 ];
@@ -50,7 +50,7 @@ export function Competencies() {
           eyebrow="Core Competencies"
           title={
             <>
-              Four areas I <em className="italic text-teal">work in</em>
+              Four disciplines, one <em className="italic text-teal">standard of craft</em>
             </>
           }
         />

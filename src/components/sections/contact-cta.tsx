@@ -11,7 +11,7 @@ export function ContactCta() {
           eyebrow="Contact"
           title={
             <>
-              Talk to me about your <em className="italic text-teal">training</em>
+              Let's shape how your teams <em className="italic text-teal">learn</em>
             </>
           }
         >
