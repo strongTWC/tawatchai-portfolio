@@ -26,8 +26,6 @@ export interface Project {
   outcomes?: string;
   detailUrl?: string;
   coverImage?: string;
-  /** Set when the cover is an illustrative picture, not a real photo or screenshot. */
-  coverIllustrative?: boolean;
   completedAt?: string | null;
   featured: boolean;
   skills: string[];
