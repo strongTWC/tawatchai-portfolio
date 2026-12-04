@@ -11,7 +11,7 @@ const ITEMS = [
   {
     value: "10",
     label: "Years with CHANEL",
-    note: "Beauty & skincare — exact dates under verification",
+    note: "Beauty & skincare, Aug 2016 – Aug 2026",
     back: "10 ปีกับแบรนด์ CHANEL พัฒนาจาก Makeup Specialist สู่ Senior Specialist และรักษาเป้ายอดขายเฉลี่ย 100% ต่อเนื่อง",
   },
   {
