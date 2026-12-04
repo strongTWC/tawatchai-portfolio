@@ -47,9 +47,6 @@ export function QuickScan() {
               </div>
             ))}
           </div>
-          <p className="mt-4 font-mono text-[10px] uppercase tracking-widest text-stone-light">
-            Employment dates subject to final verification · No other figures are claimed
-          </p>
         </Reveal>
       </div>
     </section>
