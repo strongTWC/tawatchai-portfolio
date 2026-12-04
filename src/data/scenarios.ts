@@ -1,14 +1,13 @@
-// Illustrative practice scenarios. Brand, customer and staff are fictional.
+// Practice scenarios. Brand, customer and staff are fictional.
 // Scores: 3 = excellent, 2 = acceptable but misses an important opening, 1 = needs work.
 // Each option has one competency and a three-part feedback: what worked, what to adjust, why.
 // Medical boundary: clinic scenarios stay on product advice and referral to a doctor.
 
 export type Competency =
-  | "Needs Discovery"
-  | "Product Knowledge"
-  | "Objection Handling"
-  | "Service Recovery"
-  | "Follow-up";
+  | "Service Recovery & Empathy"
+  | "Consultative Discovery"
+  | "Customer Experience & Education"
+  | "Clienteling & Relationship Building";
 
 export type Score = 1 | 2 | 3;
 
@@ -46,49 +45,49 @@ export type Scenario = {
 
 export const scenarios: Scenario[] = [
   {
-    id: "retail-just-looking",
+    id: "retail-service-excellence-01",
     setting: "retail",
-    title: "“Just looking” at the serum counter",
-    brand: "Maison Lumi (fictional)",
-    role: "Beauty advisor, serum counter",
-    customer: "Customer in her 30s, first visit to the counter",
-    goal: "Find the real need and keep the conversation open. Do not push a sale.",
+    title: "รับมือลูกค้าที่กลับมาคอมเพลนเรื่องผลลัพธ์สินค้า (โดยไม่มีใบเสร็จ)",
+    brand: "Maison Lumi (แบรนด์สมมติ)",
+    role: "Senior Beauty Advisor",
+    customer: "คุณแพรว (ลูกค้าประจำที่ซื้อสกินแคร์กลุ่มลดเลือนริ้วรอยไปเมื่อ 2 สัปดาห์ก่อน)",
+    goal: "รับฟังและลดอารมณ์ขุ่นมัวของลูกค้า รักษาความสัมพันธ์ระยะยาว และหาทางออกที่เหมาะสมตามมาตรฐานแบรนด์โดยไม่เสียความรู้สึก",
     startNodeId: "n1",
     nodes: [
       {
         id: "n1",
-        customerLine: "I'm just looking today. The serum is a bit expensive for me.",
+        customerLine: "น้องคะ พี่ซื้อเซรั่มขวดนี้ไปใช้ได้ 2 อาทิตย์แล้ว ไม่เห็นรู้สึกว่าหน้าดีขึ้นเลย แถมรู้สึกเหนอะหนะหน้าด้วย เสียดายเงินมาก แต่พี่ทำใบเสร็จหายไปแล้วนะ แบบนี้ทำอะไรได้บ้าง",
         options: [
           {
-            text: "That's fine. What were you hoping a product like this would do for your skin?",
-            competency: "Needs Discovery",
+            text: "ต้องขออภัยที่คุณแพรวรู้สึกไม่สบายผิวด้วยนะคะ ขอบคุณที่แวะมาบอกกันตรงๆ ค่ะ เดี๋ยวขออนุญาตดูสภาพผิวและวิธีใช้ร่วมกันก่อนนะคะ เพื่อหาทางออกที่ดีที่สุดให้คุณแพรวค่ะ",
+            competency: "Service Recovery & Empathy",
             score: 3,
             feedback: {
-              whatWorked: "You accepted the price concern without arguing and asked an open question.",
-              whatToAdjust: "Next, listen for the one concern she names and repeat it back to her.",
-              why: "Her goal is the real driver. A clear goal makes the price feel reasonable or shows that a different product fits better."
+              whatWorked: "รับฟัง ยอมรับความรู้สึก และดึงเข้าสู่การแก้ปัญหาทันทีโดยไม่เอาเรื่องใบเสร็จมาเป็นกำแพง",
+              whatToAdjust: "ไม่มี",
+              why: "ลูกค้าที่กำลังหงุดหงิดต้องการ \"การรับฟัง\" ก่อน \"กฎระเบียบ\""
             },
             nextNodeId: "n2"
           },
           {
-            text: "Of course. Let me show you the smaller size, it's more affordable.",
-            competency: "Objection Handling",
+            text: "ปกติตัวนี้ต้องใช้ต่อเนื่อง 1 เดือนถึงจะเห็นผลค่ะ ส่วนเรื่องใบเสร็จถ้าไม่มีอาจจะเปลี่ยนสินค้ายากหน่อย แต่เดี๋ยวเช็กประวัติในระบบสมาชิกให้ก่อนนะคะ",
+            competency: "Service Recovery & Empathy",
             score: 2,
             feedback: {
-              whatWorked: "You took her budget seriously and offered an option.",
-              whatToAdjust: "You solved the price before finding out what she needs. Ask one question first.",
-              why: "A smaller size may not match her goal. Discovering the goal first keeps the advice relevant."
+              whatWorked: "เสนอทางออกด้วยการเช็กประวัติสมาชิก",
+              whatToAdjust: "รีบอธิบายสรรพคุณและยกเรื่องเงื่อนไขการเปลี่ยนสินค้าขึ้นมาก่อนที่จะแสดงความเห็นอกเห็นใจ",
+              why: "การรีบแก้ต่างแทนสินค้าทันทีที่ลูกค้าบ่น จะทำให้ลูกค้ารู้สึกว่าเราไม่รับฟัง"
             },
             nextNodeId: "n2"
           },
           {
-            text: "It's worth it. The formula is very advanced and most customers love it.",
-            competency: "Objection Handling",
+            text: "ถ้าไม่มีใบเสร็จทางเคาน์เตอร์จะไม่สามารถเปลี่ยนหรือคืนสินค้าได้ทุกกรณีเลยค่ะ เป็นกฎของทางห้าง",
+            competency: "Service Recovery & Empathy",
             score: 1,
             feedback: {
-              whatWorked: "You stayed positive and kept the product in the conversation.",
-              whatToAdjust: "You argued against her concern and claimed a result you have not checked.",
-              why: "Arguing with a price concern closes the conversation. Unverified claims damage trust if she tests the product."
+              whatWorked: "แจ้งกฎระเบียบได้ชัดเจน",
+              whatToAdjust: "ปิดประตูใส่ลูกค้าทันทีตั้งแต่ประโยคแรก",
+              why: "การโยนความผิดให้กฎของห้างเป็นการทำลายความไว้วางใจและทำให้ลูกค้าเดินหนีถาวร"
             },
             nextNodeId: "n2"
           }
@@ -96,38 +95,38 @@ export const scenarios: Scenario[] = [
       },
       {
         id: "n2",
-        customerLine: "My skin gets dry around my nose in winter, I think. But I already have a lot of products.",
+        customerLine: "ก็พี่ทาเช้า-เย็นตามปกติเลยนะ ทาเสร็จแล้วลงครีมกันแดดต่อ มันก็เป็นขุยๆ เหนียวๆ หน้าไปหมด",
         options: [
           {
-            text: "Dry patches around the nose are common in winter. How long have you noticed it, and what are you using now?",
-            competency: "Needs Discovery",
+            text: "พอเห็นภาพเลยค่ะ คุณแพรวใช้ปริมาณกี่ปั๊มต่อครั้งคะ แล้วได้ลงตัวอื่นก่อนหน้านี้ด้วยไหมคะ เผื่อเนื้อสัมผัสของแต่ละตัวทำปฏิกิริยากันค่ะ",
+            competency: "Consultative Discovery",
             score: 3,
             feedback: {
-              whatWorked: "You turned her comment into two specific questions about timing and routine.",
-              whatToAdjust: "Once you know her routine, check whether she needs a new product at all.",
-              why: "Knowing what she already uses shows whether this serum adds value or overlaps with her current products."
+              whatWorked: "ตั้งคำถามปลายเปิดเพื่อหาสาเหตุทางเทคนิค (ปริมาณและการจับคู่สกินแคร์) โดยไม่ตำหนิว่าลูกค้าใช้ผิดวิธี",
+              whatToAdjust: "ไม่มี",
+              why: "ปัญหาเรื่องเนื้อสัมผัสเป็นขุยมักเกิดจากปริมาณหรือลำดับการลงผลิตภัณฑ์ การถามอย่างใส่ใจจะเปลี่ยนเราจาก \"คนขาย\" เป็น \"ผู้เชี่ยวชาญ\""
             },
             nextNodeId: "n3"
           },
           {
-            text: "This serum is very hydrating, so it could help. Would you like to try a sample?",
-            competency: "Product Knowledge",
+            text: "อ๋อ แบบนี้คุณแพรวน่าจะทาเยอะเกินไปค่ะ ตัวนี้เนื้อเข้มข้นมาก ต้องทาแค่ 1 ปั๊มก็พอค่ะ",
+            competency: "Consultative Discovery",
             score: 2,
             feedback: {
-              whatWorked: "You linked the product to her concern in one sentence and offered a low-pressure step.",
-              whatToAdjust: "You did not ask what she already uses, so you cannot tell if the product fits her routine.",
-              why: "A sample is a good step, but the offer works better after you know her current routine."
+              whatWorked: "ระบุวิธีใช้ที่ถูกต้องได้",
+              whatToAdjust: "ด่วนสรุปและตัดสินว่าลูกค้าทำผิดโดยยังไม่ได้ถามข้อมูล",
+              why: "ลูกค้าอาจรู้สึกเสียหน้าเหมือนโดนตำหนิว่าใช้ของไม่เป็น"
             },
             nextNodeId: "n3"
           },
           {
-            text: "Then you need a cleanser and a moisturiser too. Let me build a full set for you.",
-            competency: "Needs Discovery",
+            text: "กันแดดที่คุณแพรวใช้เป็นของแบรนด์ไหนคะ บางทีอาจจะไม่เข้ากับเซรั่มของเรา ลองเปลี่ยนมาใช้กันแดดของทางเราดูไหมคะ",
+            competency: "Consultative Discovery",
             score: 1,
             feedback: {
-              whatWorked: "You noticed a real concern and showed interest in her skin.",
-              whatToAdjust: "You moved to a full set before knowing what she uses now. That feels like a sales push.",
-              why: "She said she already has many products. A full set can feel like a burden and damages trust."
+              whatWorked: "พยายามเชื่อมโยงสินค้าในร้าน",
+              whatToAdjust: "รีบขายของเพิ่ม (Upsell) ในจังหวะที่ลูกค้ายังไม่พอใจกับของเดิม",
+              why: "การเสนอขายเพิ่มระหว่างทำ Service Recovery จะดูไม่จริงใจและมุ่งเน้นแต่ยอดขาย"
             },
             nextNodeId: "n3"
           }
@@ -135,38 +134,38 @@ export const scenarios: Scenario[] = [
       },
       {
         id: "n3",
-        customerLine: "I used a cream from another brand and my face went a bit red. I'm worried this will do the same.",
+        customerLine: "พี่กดไป 3 ปั๊มเลย เพราะอยากให้เห็นผลเร็วๆ แล้วก็ทากันแดดทับทันทีเลย",
         options: [
           {
-            text: "A patch test on a small area is a good idea. If the redness lasts or gets worse, please check with a doctor. Here is the ingredient list so you can compare.",
-            competency: "Service Recovery",
+            text: "เข้าใจเลยค่ะว่าอยากให้ผิวฟื้นตัวไว เดี๋ยวขออนุญาตสาธิตวิธีวอร์มเนื้อเซรั่ม 1 ปั๊มและเทคนิคการกดซับบนหลังมือให้คุณแพรวลองสัมผัสความต่างดูนะคะ รับรองว่าเบาสบายผิวขึ้นแน่นอนค่ะ",
+            competency: "Customer Experience & Education",
             score: 3,
             feedback: {
-              whatWorked: "You took her worry seriously, gave a safe next step, and referred her to a doctor for redness that lasts.",
-              whatToAdjust: "Ask which ingredients the other cream had, so you can compare the lists together.",
-              why: "She needs a clear, safe way to test the product. Referring to a doctor keeps you within your role."
+              whatWorked: "ชื่นชมความตั้งใจของลูกค้าก่อน แล้วเปลี่ยนเป็นการสาธิตจริง (Hands-on Demo) เพื่อพิสูจน์ผลลัพธ์",
+              whatToAdjust: "ไม่มี",
+              why: "การให้ลูกค้าสัมผัสจริงบนผิวช่วยลบล้างความรู้สึกไม่ดีเดิมได้ดีกว่าคำอธิบาย"
             },
             nextNodeId: "n4"
           },
           {
-            text: "This one is gentle and has no fragrance, so you should be fine.",
-            competency: "Product Knowledge",
+            text: "3 ปั๊มเยอะไปมากเลยค่ะ มิน่าถึงเหนียว คราวหน้าคุณแพรวลดเหลือ 1 ปั๊มแล้วรอสัก 2 นาทีค่อยทากันแดดนะคะ เดี๋ยวก็หายเป็นขุยค่ะ",
+            competency: "Customer Experience & Education",
             score: 2,
             feedback: {
-              whatWorked: "You answered quickly and kept the tone calm.",
-              whatToAdjust: "You promised she would be fine without asking about her skin or the other product.",
-              why: "No product can promise results for every skin. A patch test gives her control and protects your credibility."
+              whatWorked: "ให้คำแนะนำที่ถูกต้องและแก้ปัญหาได้ตรงจุด",
+              whatToAdjust: "จบแค่การบอกเล่าด้วยคำพูดโดยไม่สาธิตให้เห็นความต่าง",
+              why: "ลูกค้าที่เสียความมั่นใจไปแล้ว อาจไม่กล้ากลับไปลองเองถ้าไม่ได้เห็นผลลัพธ์จริงที่เคาน์เตอร์"
             },
             nextNodeId: "n4"
           },
           {
-            text: "Every skin is different. Maybe try something else.",
-            competency: "Service Recovery",
+            text: "งั้นเดี๋ยวแถมเทสเตอร์ตัวอื่นไปให้ลองใช้คู่กันดูนะคะ จะได้รู้สึกคุ้มค่ามากขึ้น",
+            competency: "Customer Experience & Education",
             score: 1,
             feedback: {
-              whatWorked: "You acknowledged that skin reacts differently.",
-              whatToAdjust: "You dismissed her worry and gave no next step.",
-              why: "Dismissing a reaction leaves her unsure what to do. She may leave worried and not come back."
+              whatWorked: "มีน้ำใจมอบของสมนาคุณ",
+              whatToAdjust: "แก้ปัญหาไม่ตรงจุด (ไม่ได้แก้เรื่องวิธีใช้ของเดิม)",
+              why: "การแจกของแถมเพื่อจบปัญหาทำให้ลูกค้ากลับไปเจอปัญหาเดิมซ้ำอีก"
             },
             nextNodeId: "n4"
           }
@@ -174,38 +173,38 @@ export const scenarios: Scenario[] = [
       },
       {
         id: "n4",
-        customerLine: "Okay, I'll think about it. Do you have a sample I can try?",
+        customerLine: "เออ จริงด้วย พอวอร์มแล้วทาบางๆ มันซึมไวมาก ไม่เหนียวเลย ขอบคุณมากนะน้อง พี่เกือบเลิกใช้ไปแล้ว",
         options: [
           {
-            text: "Yes, here is a sample. Shall we book a short check-in next week to see how your skin feels?",
-            competency: "Follow-up",
+            text: "ยินดีมากๆ เลยค่ะคุณแพรว เดี๋ยวอีก 7 วันขออนุญาตทักไปสอบถามผลลัพธ์หลังปรับวิธีใช้นะคะ หรือถ้าติดตรงไหนทักหาได้ตลอดเลยค่ะ",
+            competency: "Clienteling & Relationship Building",
             score: 3,
             feedback: {
-              whatWorked: "You gave the sample she asked for and set a follow-up with a clear purpose.",
-              whatToAdjust: "Write down what she wants to check, so the follow-up starts from her goal.",
-              why: "A follow-up turns a single visit into a relationship. It also gives her a reason to return."
+              whatWorked: "สร้างจุดนัดหมายติดตามผล (Follow-up) เพื่อแสดงความรับผิดชอบต่อเนื่อง",
+              whatToAdjust: "ไม่มี",
+              why: "Service Excellence ไม่ได้จบเมื่อลูกค้าเดินออกจากร้าน แต่คือการดูแลต่อเนื่องจนลูกค้าเห็นผลลัพธ์จริง"
             },
             nextNodeId: null
           },
           {
-            text: "Sure, here is a sample. Take care.",
-            competency: "Follow-up",
+            text: "ยินดีค่ะ ถ้าใช้หมดขวดนี้แล้วแวะมาให้ดูสภาพผิวอีกทีนะคะ เดือนหน้ามีโปรโมชันชุดเซตสุดคุ้มด้วยค่ะ",
+            competency: "Clienteling & Relationship Building",
             score: 2,
             feedback: {
-              whatWorked: "You gave the sample without making her wait.",
-              whatToAdjust: "You missed the chance to agree on a next step.",
-              why: "Without a follow-up, the sample stands alone and she has to remember to come back."
+              whatWorked: "ชวนลูกค้ากลับมาที่เคาน์เตอร์",
+              whatToAdjust: "รีบพูดถึงโปรโมชันเร็วเกินไป",
+              why: "ควรเว้นระยะให้ลูกค้าประทับใจกับการบริการก่อนที่จะพูดเรื่องการซื้อซ้ำ"
             },
             nextNodeId: null
           },
           {
-            text: "Please buy it today, the price changes next week.",
-            competency: "Follow-up",
+            text: "ยินดีค่ะ อย่าลืมใช้ให้ถูกวิธีนะคะ เสียดายของถ้าใช้เยอะเกินไป",
+            competency: "Clienteling & Relationship Building",
             score: 1,
             feedback: {
-              whatWorked: "You clearly wanted her to decide.",
-              whatToAdjust: "You created urgency that was not true for her.",
-              why: "False urgency makes customers distrust the advisor, even if they buy once."
+              whatWorked: "ย้ำเตือนวิธีใช้ที่ถูกต้อง",
+              whatToAdjust: "คำพูดทิ้งท้ายฟังดูเหมือนการสั่งสอน",
+              why: "ความประทับใจที่สร้างมาทั้งหมดอาจลดลงเพราะคำพูดปิดท้ายที่ไม่ระวัง"
             },
             nextNodeId: null
           }
