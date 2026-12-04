@@ -24,7 +24,7 @@ const MODULES = [
     purposeTh: "วิเคราะห์ว่าพนักงานต้องพัฒนาทักษะด้านใดและเพราะอะไร",
     output: "Individual Skill Gap Report",
     example:
-      "Staff A knows the product well but cannot link its benefits to a customer's need. The gap is recommendation and storytelling, not product knowledge.",
+      "A staff member knows the product well but cannot link its benefits to a customer's need. The gap is recommendation and storytelling, not product knowledge.",
   },
   {
     index: "02",
@@ -63,7 +63,7 @@ const MODULES = [
     purposeTh: "วัดผลสามระดับ: การเรียนรู้ การนำไปใช้ และผลต่อธุรกิจ",
     output: "Training Evaluation Report",
     example:
-      "Illustrative only: UPT 1.7 before coaching and 3.1 after. A real report must state the period, the group, and the comparison conditions.",
+      "A real report states the period, the group, and the comparison conditions before and after coaching. No figures are shown here.",
   },
   {
     index: "06",
@@ -140,10 +140,6 @@ export default function ToolkitPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <div className="flex flex-col gap-4 border border-hairline bg-ivory-soft p-6 text-sm text-ink-soft sm:flex-row sm:gap-10">
             <p>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-teal">Used in practice</span>
-              <span className="ml-3 font-thai text-stone">ใช้จริงในงาน</span>
-            </p>
-            <p>
               <span className="font-mono text-[10px] uppercase tracking-widest text-stone">Illustrative example</span>
               <span className="ml-3 font-thai text-stone">ตัวอย่างสมมติ ไม่ใช่ผลที่รายงาน</span>
             </p>
@@ -159,7 +155,6 @@ export default function ToolkitPage() {
                 <article data-testid="toolkit-module">
                   <div className="flex items-center justify-between gap-4">
                     <span className="font-mono text-xs text-teal">{m.index}</span>
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-teal">Used in practice</span>
                   </div>
                   <h2 className="mt-5 font-serif text-2xl tracking-tight">{m.en}</h2>
                   <p lang="th" className="mt-1 font-thai text-sm text-stone">{m.th}</p>
@@ -190,7 +185,7 @@ export default function ToolkitPage() {
               จากการรู้ข้อมูลสินค้าแต่ยังแนะนำสินค้าได้ไม่มั่นใจ ไปสู่การพัฒนาที่ครบวงจร
             </p>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-soft">
-              Staff A knew the product but hesitated when recommending it. The sequence below shows
+              In this example, a staff member knew the product but hesitated when recommending it. The sequence below shows
               how the six tools were applied in order, from gap analysis to follow-up.
             </p>
             <ol className="mt-8 flex flex-wrap gap-2">
