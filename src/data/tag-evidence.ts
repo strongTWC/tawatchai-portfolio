@@ -19,8 +19,8 @@ export const TAG_EVIDENCE: Record<string, TagEvidence> = {
     projects: ["skincare-sales-development-initiative", "fragrance-storytelling-guide"],
   },
   "Service Excellence": {
-    note: "A service-recovery module, plus a hands-on practice scenario you can play.",
-    projects: ["service-recovery-complaint-handling-module"],
+    note: "Service-standard scenarios you can play through, with feedback on each choice.",
+    projects: ["luxury-clienteling-playbook"],
     extra: [{ label: "Try the practice tool", href: "/practice" }],
   },
   "Knowledge Design": {
