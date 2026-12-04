@@ -48,7 +48,6 @@ export function StatCard({ value, label, note, back }: Props) {
             {label}
           </span>
           <span className="mt-2 block text-sm leading-relaxed text-stone">{note}</span>
-          <FlipHint />
         </span>
         <span
           aria-hidden={!flipped}
@@ -58,26 +57,9 @@ export function StatCard({ value, label, note, back }: Props) {
           <span className="block font-mono text-[10px] uppercase tracking-widest text-ivory/70">
             {label}
           </span>
-          <span className="mt-4 block font-thai text-base leading-relaxed">{back}</span>
-          <FlipHint light />
+          <span className="mt-4 block font-thai text-sm leading-relaxed">{back}</span>
         </span>
       </span>
     </button>
-  );
-}
-
-function FlipHint({ light = false }: { light?: boolean }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`absolute right-4 top-4 ${light ? "text-ivory/70" : "text-stone-light"}`}
-    >
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M20 12a8 8 0 0 1-14 5.3" />
-        <path d="M4 12a8 8 0 0 1 14-5.3" />
-        <path d="M18 3v4h-4" />
-        <path d="M6 21v-4h4" />
-      </svg>
-    </span>
   );
 }
