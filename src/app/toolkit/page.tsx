@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/layout/reveal";
 import { ArrowButton } from "@/components/ui/arrow-button";
 import { CaseStepper } from "@/components/sections/case-stepper";
+import { ModulePreview } from "@/components/sections/module-preview";
 
 export const metadata: Metadata = {
   title: "Toolkit",
@@ -172,6 +173,7 @@ export default function ToolkitPage() {
                     </span>
                     {m.example}
                   </p>
+                  <ModulePreview index={m.index} />
                 </article>
               </Reveal>
             ))}
