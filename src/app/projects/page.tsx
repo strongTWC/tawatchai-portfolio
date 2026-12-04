@@ -50,6 +50,9 @@ export default function ProjectsPage() {
       <section className="py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <ProjectGrid projects={published} />
+          <p className="mt-16 font-mono text-[10px] uppercase tracking-widest text-stone-light">
+            AI-generated illustration
+          </p>
         </div>
       </section>
     </>
