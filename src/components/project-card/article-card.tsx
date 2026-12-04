@@ -10,7 +10,7 @@ export function ArticleCard() {
         <div className="relative overflow-hidden border border-hairline bg-ivory-soft">
           <div className="relative aspect-[16/10]">
             <Image
-              src="/images/journey-03.jpg"
+              src="/images/cover_ld_roadmap.jpg"
               alt="Article cover: L&D career roadmap"
               fill
               sizes="(min-width: 640px) 33vw, 100vw"
