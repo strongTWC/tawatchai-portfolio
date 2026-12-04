@@ -28,8 +28,8 @@ export type Proof = { en: string; th: string; source: "owner" | "cv" | "qualitat
  */
 export const SKILL_PROOF: Record<string, Proof> = {
   "Luxury Sales & Clienteling": {
-    en: "Raised sales per transaction (SPT) from 1.7 to 3.1 by linking products to the client's needs.",
-    th: "เพิ่มยอดขายรายบิล (SPT: Sales per Transaction) จาก 1.7 เป็น 3.1 ด้วยการเชื่อมโยงสินค้า",
+    en: "Raised units per transaction (UPT) from 1.7 to 3.1 items per bill by linking products to the client's needs.",
+    th: "เพิ่มจำนวนชิ้นต่อบิล (UPT: Units per Transaction) จาก 1.7 เป็น 3.1 ชิ้น ด้วยการเชื่อมโยงสินค้า",
     source: "owner",
   },
   "VIP Client Management": {
