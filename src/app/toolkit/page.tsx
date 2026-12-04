@@ -224,6 +224,22 @@ export default function ToolkitPage() {
         </div>
       </section>
 
+      <section data-testid="toolkit-article" className="pb-12">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+          <Reveal className="flex flex-col items-start justify-between gap-8 border border-hairline bg-ivory-soft p-8 md:flex-row md:items-center md:p-12">
+            <div>
+              <p className={LABEL}>Related article</p>
+              <p className="mt-4 max-w-xl font-serif text-xl leading-snug tracking-tight sm:text-2xl">
+                Where do these tools sit in an L&amp;D career? <span lang="th" className="font-thai text-stone">แผนที่เส้นทางอาชีพ L&amp;D ในไทย</span>
+              </p>
+            </div>
+            <ArrowButton href="/insights/ld-career-roadmap" variant="outline" testId="toolkit-article-button">
+              Read the interactive guide
+            </ArrowButton>
+          </Reveal>
+        </div>
+      </section>
+
       <section data-testid="toolkit-cta" className="pb-24 sm:pb-32">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <Reveal className="flex flex-col items-start justify-between gap-8 border border-hairline bg-ivory-soft p-8 md:flex-row md:items-center md:p-12">
