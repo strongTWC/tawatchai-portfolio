@@ -26,7 +26,7 @@ export function ArticleCard() {
           L&amp;D career roadmap, Thailand
         </h3>
         <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-stone">
-          Roles, a 44-skill self-assessment, a direction finder and the training-law basics, in one interactive page. Mostly in Thai.
+          Roles, a 12-competency self-assessment, a direction finder and the training-law basics, in one interactive page. Mostly in Thai.
         </p>
         <span className="mt-auto inline-flex items-center gap-2 pt-5 font-mono text-[10px] uppercase tracking-widest text-ink">
           Open the guide

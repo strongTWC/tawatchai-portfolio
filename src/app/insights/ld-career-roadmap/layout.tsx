@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "L&D Career Roadmap (Thailand)",
   description:
-    "Interactive guide to Learning & Development career paths in Thailand: structures, roles, a 44-skill self-assessment, direction finder and training law calculator. Summaries to verify, not advice.",
+    "Interactive guide to Learning & Development career paths in Thailand: structures, roles, a 12-competency self-assessment, direction finder and training law calculator. Summaries to verify, not advice.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
