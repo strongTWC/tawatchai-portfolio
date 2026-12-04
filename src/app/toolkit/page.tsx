@@ -218,14 +218,14 @@ export default function ToolkitPage() {
 
       <section data-testid="toolkit-practice" className="pb-12">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
-          <Reveal className="flex flex-col items-start justify-between gap-6 border border-hairline p-8 md:flex-row md:items-center md:p-12">
+          <Reveal className="flex flex-col items-start justify-between gap-8 border border-hairline bg-ivory-soft p-8 md:flex-row md:items-center md:p-12">
             <div>
               <p className={LABEL}>Illustrative practice</p>
               <p className="mt-4 max-w-xl font-serif text-xl leading-snug tracking-tight sm:text-2xl">
                 Try a retail and clinic practice scenario. <span lang="th" className="font-thai text-stone">ลองฝึกสถานการณ์หน้างานแบบเลือกคำตอบ</span>
               </p>
             </div>
-            <ArrowButton href="/practice" variant="outline" testId="toolkit-practice-button">
+            <ArrowButton href="/practice" testId="toolkit-practice-button">
               Open practice tool
             </ArrowButton>
           </Reveal>
