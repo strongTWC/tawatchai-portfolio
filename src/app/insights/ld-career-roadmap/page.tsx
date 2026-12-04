@@ -35,7 +35,7 @@ function Landscape() {
   return (
     <div className="space-y-10">
       <div>
-        <p className={LABEL}>โครงสร้างงาน L&amp;D ในองค์กร (CIPD, Learning at Work 2023)</p>
+        <p className={LABEL}>โครงสร้างงาน L&amp;D ในองค์กร (CIPD, Learning and Skills at Work 2020)</p>
         <p className="mt-2 text-sm text-stone">แตะแต่ละแถวเพื่อดูว่าโครงสร้างนี้พาอาชีพไปทางไหน และพบได้ที่ไหนในไทย</p>
         <ul className="mt-5 space-y-3">
           {CIPD_STRUCTURES.map((s) => (
@@ -43,9 +43,9 @@ function Landscape() {
               <button type="button" aria-expanded={open === s.id} onClick={() => setOpen(open === s.id ? null : s.id)} className="w-full text-left">
                 <div className="flex items-baseline justify-between gap-4">
                   <span lang="th" className="font-thai text-base">{s.label}</span>
-                  <span className="font-mono text-xs text-teal">{s.pct}%</span>
+                  {s.pct !== undefined && <span className="font-mono text-xs text-teal">{s.pct}%</span>}
                 </div>
-                <div className="mt-3"><Bar pct={s.pct} max={30} label={`${s.label} ${s.pct}%`} /></div>
+                {s.pct !== undefined && <div className="mt-3"><Bar pct={s.pct} label={`${s.label} ${s.pct}%`} /></div>}
               </button>
               {open === s.id && (
                 <div lang="th" className="mt-4 space-y-1 font-thai text-sm leading-relaxed text-stone">
@@ -56,7 +56,7 @@ function Landscape() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-stone-light">สัดส่วนจากการสำรวจในสหราชอาณาจักร ใช้เป็นภาพกว้างเท่านั้น ไม่ใช่ข้อมูลตลาดไทย</p>
+        <p className="mt-3 text-xs text-stone-light">ตัวเลข 45% และ 41% มาจากการสำรวจในสหราชอาณาจักร (ไม่ใช่ข้อมูลตลาดไทย) โครงสร้างอื่นแสดงเป็นรูปแบบที่พบ ไม่มีตัวเลข</p>
       </div>
 
       <div>
@@ -171,7 +171,7 @@ function Skills() {
 
   return (
     <div className="space-y-8">
-      <p lang="th" className="font-thai text-sm leading-relaxed text-stone">ให้คะแนน 1–5 (เริ่มต้นที่ 3 = กลาง ๆ) เป็นการประเมินตนเอง ไม่ใช่แบบทดสอบที่ผ่านการรับรอง ข้อมูลอยู่ในเบราว์เซอร์ ไม่ถูกบันทึกหรือส่งไปไหน</p>
+      <p lang="th" className="font-thai text-sm leading-relaxed text-stone">รายการทักษะ 44 ข้อและสเกลคะแนนอ้างอิงจากคู่มือ Career Roadmap ของ The L&D Academy ให้คะแนน 1–5 (เริ่มต้นที่ 3 = กลาง ๆ) เป็นการประเมินตนเอง ไม่ใช่แบบทดสอบที่ผ่านการรับรอง ข้อมูลอยู่ในเบราว์เซอร์ ไม่ถูกบันทึกหรือส่งไปไหน</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={() => setCat("all")} className={cn(BTN, cat === "all" && "border-teal text-teal")}>ทั้งหมด 44</button>
         {CATEGORIES.map((c) => <button key={c.id} type="button" onClick={() => setCat(c.id)} className={cn(BTN, cat === c.id && "border-teal text-teal")}>{c.label}</button>)}

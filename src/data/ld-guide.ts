@@ -4,12 +4,12 @@
  * ตัวเลขทุกชุดอ้างตามแหล่งที่ระบุ ไม่ใช่ข้อมูลที่เว็บไซต์นี้สำรวจเอง
  */
 
-export const CIPD_STRUCTURES = [
-  { id: "hr-specialist", label: "ฝ่ายเฉพาะทางภายในแผนก HR", pct: 29, career: "เติบโตตามสาย HRD/Talent ไปสู่ HR Director หรือ CHRO", thai: "พบในบริษัทขนาดกลางถึงใหญ่ ใช้ชื่อตำแหน่ง HRD หรือ L&D ภายใต้ฝ่ายทรัพยากรบุคคล" },
-  { id: "separate", label: "แยกจาก HR ชัดเจน (Academy)", pct: 23, career: "บริหารในรูป Learning Academy หรือขึ้นตรงต่อฝ่ายบริหาร", thai: "พบในเครือธุรกิจใหญ่หรือธุรกิจการเงิน เช่น Head of Learning Academy" },
-  { id: "operations", label: "สังกัดฝ่ายปฏิบัติการ / สายงาน", pct: 18, career: "เน้นทักษะหน้างาน มาตรฐานบริการ และผลิตภาพ", thai: "พบในค้าปลีก ร้านอาหาร โรงงาน สาขาธนาคาร เช่น Operation Trainer" },
-  { id: "generalist", label: "เป็นส่วนหนึ่งของงาน HR ทั่วไป", pct: 16, career: "ทำงานแบบ HR Generalist ควบคู่สรรหาและสวัสดิการ", thai: "พบในธุรกิจขนาดย่อมหรือโรงงานที่ HR Officer ดูแลฝึกอบรมควบคู่" },
-  { id: "shared", label: "แบ่งบทบาทระหว่าง HR และฝ่ายอื่น", pct: 14, career: "ประสานระหว่างทีม HR กลางกับผู้เชี่ยวชาญสายงาน", thai: "พบในค้าปลีก พลังงาน และการผลิต" },
+// ตัวเลข 45/41 จาก CIPD Learning and Skills at Work 2020 (สรุปโดย TD Magazine) ส่วนโครงสร้างอื่นไม่มีตัวเลข
+export const CIPD_STRUCTURES: { id: string; label: string; pct?: number; career: string; thai: string }[] = [
+  { id: "hr-specialist", label: "อยู่ในทีม HR", pct: 45, career: "เติบโตตามสาย HRD/Talent ไปสู่ HR Director หรือ CHRO", thai: "พบในบริษัทขนาดกลางถึงใหญ่ ใช้ชื่อตำแหน่ง HRD หรือ L&D ภายใต้ฝ่ายทรัพยากรบุคคล" },
+  { id: "separate", label: "แยกจาก HR ชัดเจน", pct: 41, career: "บริหารในรูป Learning Academy หรือขึ้นตรงต่อฝ่ายบริหาร", thai: "พบในเครือธุรกิจใหญ่หรือธุรกิจการเงิน เช่น Head of Learning Academy" },
+  { id: "operations", label: "แบ่งงานกับฝ่ายปฏิบัติการ (เช่น Operations)", career: "เน้นทักษะหน้างาน มาตรฐานบริการ และผลิตภาพ", thai: "พบในค้าปลีก ร้านอาหาร โรงงาน สาขาธนาคาร เช่น Operation Trainer" },
+  { id: "generalist", label: "เป็นส่วนหนึ่งของงาน HR ทั่วไป (องค์กรเล็ก)", career: "ทำงานแบบ HR Generalist ควบคู่สรรหาและสวัสดิการ", thai: "พบในธุรกิจขนาดย่อมหรือโรงงานที่ HR Officer ดูแลฝึกอบรมควบคู่" },
 ];
 
 // PMAT / SHRM APAC Skill Intelligence (Thailand Spotlight): สัดส่วนองค์กรที่รายงานช่องว่างทักษะระดับสูง
@@ -102,11 +102,12 @@ export const DIRECTION_ROUTES: Record<string, { title: string; desc: string; hre
 };
 
 export const SOURCES = [
-  { label: "The L&D Academy — Career Roadmap for Learning and Development Workbook (ต้นฉบับคู่มือ)", href: "https://drive.google.com/open?id=1atvSri5qWEw_iISwvL8FchfNj9JKUESn" },
+  { label: "The L&D Academy — Career Roadmap for Learning and Development Workbook (ต้นฉบับคู่มือ ใช้อ้างอิงโครงสร้างบทบาทและรายการทักษะ)", href: "https://drive.google.com/open?id=1atvSri5qWEw_iISwvL8FchfNj9JKUESn" },
   { label: "PMAT / SHRM APAC Skill Intelligence — Thailand Spotlight", href: "https://www.pmat.or.th/blog/pmat-shrm-thailand-spotlight-asia-hrd-congress-2026" },
   { label: "JobsDB — Learning and Development Specialist salary", href: "https://th.jobsdb.com/career-advice/role/learning-and-development-specialist/salary" },
   { label: "JobsDB — Learning and Development Manager salary", href: "https://th.jobsdb.com/career-advice/role/learning-and-development-manager/salary" },
-  { label: "CIPD — Learning at Work 2023", href: "https://www.cipd.org/en/knowledge/reports/learning-at-work/" },
+  { label: "CIPD — Learning and Skills at Work 2020", href: "https://www.cipd.org/en/knowledge/reports/learning-skills-work/" },
+  { label: "TD Magazine — สรุปผลสำรวจ CIPD 2020 (ตัวเลข 45% / 41%)", href: "https://td.org/content/td-magazine/uk-companies-are-coming-up-short-in-confronting-skills-deficits" },
   { label: "STEMPlus — สิทธิประโยชน์ด้านการพัฒนากำลังคน", href: "https://www.stemplus.or.th/benefits" },
   { label: "กรมพัฒนาฝีมือแรงงาน (DSD) — พ.ร.บ.ส่งเสริมการพัฒนาฝีมือแรงงาน พ.ศ. 2545", href: "https://www.dsd.go.th" },
 ];
