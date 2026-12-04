@@ -52,11 +52,11 @@ const MODULES = [
     exampleLabel: "How it works",
     en: "Practical Skills Assessment",
     th: "การประเมินทักษะการปฏิบัติจริง",
-    purposeEn: "Checks whether knowledge turns into observable behaviour, scored on a four-level scale.",
+    purposeEn: "Checks whether knowledge turns into observable behaviour, scored on a five-level scale.",
     purposeTh: "ตรวจว่าความรู้ถูกนำไปใช้จริงหรือไม่ ให้คะแนนตามพฤติกรรมที่สังเกตได้",
     output: "Individual Competency Assessment",
     example:
-      "Scored on a 1 to 4 scale: Needs Improvement, Developing, Meets Expectations, Exceeds Expectations. Each level has a defined observable behaviour.",
+      "Scored on a 1 to 5 scale: Not yet demonstrated, Developing, Competent, Advanced, Role model. Not observed (N/O) is excluded, not scored as zero.",
   },
   {
     index: "05",
