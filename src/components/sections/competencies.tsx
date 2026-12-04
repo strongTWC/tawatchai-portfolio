@@ -1,6 +1,7 @@
 import { BookOpen, GraduationCap, Sparkles, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/layout/reveal";
+import { TagEvidence } from "@/components/sections/tag-evidence";
 import { cn } from "@/lib/utils";
 
 const CELLS = [
@@ -75,16 +76,7 @@ export function Competencies() {
                   <div className="mt-10">
                     <h3 className="font-serif text-2xl tracking-tight">{cell.title}</h3>
                     <p className="mt-3 text-sm leading-relaxed text-stone">{cell.body}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {cell.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="border border-hairline px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-stone"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                    <TagEvidence tags={cell.tags} />
                   </div>
                 </div>
               );
