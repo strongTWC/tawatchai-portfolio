@@ -1,10 +1,15 @@
+"use client";
+
+import { useState } from "react";
+
 const ITEMS = [
-  "15+ Years High-End Luxury Retail",
-  "10 Years CHANEL Atelier & Boutique Excellence",
-  "Service Architecture",
-  "Retail L&D Transformation",
-  "Behavioral Clienteling",
-  "Product Knowledge Craft",
+  "15+ Years in High-End Retail",
+  "10 Years at CHANEL",
+  "Onboarding & OJT Design",
+  "Curriculum Design",
+  "Product Knowledge Training",
+  "Coaching & Facilitation",
+  "Question Bank Design",
 ];
 
 function Row({ hidden = false }: { hidden?: boolean }) {
@@ -25,12 +30,28 @@ function Row({ hidden = false }: { hidden?: boolean }) {
 }
 
 export function RibbonMarquee() {
+  const [paused, setPaused] = useState(false);
+
   return (
-    <section data-testid="editorial-marquee" className="ribbon overflow-hidden border-b border-hairline bg-ivory-soft py-5">
-      <div className="ribbon-track flex w-max">
+    <section
+      data-testid="editorial-marquee"
+      className="ribbon relative overflow-hidden border-b border-hairline bg-ivory-soft py-5"
+    >
+      <div
+        className="ribbon-track flex w-max"
+        style={{ animationPlayState: paused ? "paused" : "running" }}
+      >
         <Row />
         <Row hidden />
       </div>
+      <button
+        type="button"
+        onClick={() => setPaused((p) => !p)}
+        aria-pressed={paused}
+        className="absolute right-4 top-1/2 -translate-y-1/2 bg-ivory-soft px-2 py-1 font-mono text-[11px] uppercase tracking-widest text-stone hover:text-ink"
+      >
+        {paused ? "Play" : "Pause"}
+      </button>
     </section>
   );
 }
