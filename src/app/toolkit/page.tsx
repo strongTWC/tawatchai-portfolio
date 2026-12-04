@@ -30,11 +30,12 @@ const MODULES = [
     index: "02",
     en: "Training Presentation & Job Aid",
     th: "สื่อการสอนและเครื่องมือช่วยทำงาน",
-    purposeEn: "Learning material that people can use on the floor, not only in class.",
-    purposeTh: "สื่อที่พนักงานเรียนแล้วนำไปใช้กับลูกค้าได้จริง",
+    purposeEn: "Learning material that people can use on the floor, not only in class. Includes product knowledge media such as training decks and job aids.",
+    purposeTh: "สื่อที่พนักงานเรียนแล้วนำไปใช้กับลูกค้าได้จริง รวมถึงสื่อสอนความรู้สินค้า เช่น สไลด์อบรมและใบช่วยงาน",
     output: "Learning Materials Library",
+    usedInPractice: true,
     example:
-      "Four parts: product knowledge, key selling points, customer benefits, and selling application.",
+      "Product training decks for beauty advisors, made in Thai and English with real product photos and icons. Each deck follows four parts: product knowledge, key selling points, customer benefits, and selling application.",
   },
   {
     index: "03",
@@ -140,6 +141,10 @@ export default function ToolkitPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <div className="flex flex-col gap-4 border border-hairline bg-ivory-soft p-6 text-sm text-ink-soft sm:flex-row sm:gap-10">
             <p>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-teal">Used in practice</span>
+              <span className="ml-3 font-thai text-stone">ใช้จริงในงาน</span>
+            </p>
+            <p>
               <span className="font-mono text-[10px] uppercase tracking-widest text-stone">Illustrative example</span>
               <span className="ml-3 font-thai text-stone">ตัวอย่างสมมติ ไม่ใช่ผลที่รายงาน</span>
             </p>
@@ -155,6 +160,9 @@ export default function ToolkitPage() {
                 <article data-testid="toolkit-module">
                   <div className="flex items-center justify-between gap-4">
                     <span className="font-mono text-xs text-teal">{m.index}</span>
+                    {m.usedInPractice ? (
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-teal">Used in practice</span>
+                    ) : null}
                   </div>
                   <h2 className="mt-5 font-serif text-2xl tracking-tight">{m.en}</h2>
                   <p lang="th" className="mt-1 font-thai text-sm text-stone">{m.th}</p>
@@ -164,7 +172,9 @@ export default function ToolkitPage() {
                     Output: {m.output}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-stone">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-stone-light">Illustrative example · </span>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
+                      {m.usedInPractice ? "From practice · " : "Illustrative example · "}
+                    </span>
                     {m.example}
                   </p>
                 </article>
