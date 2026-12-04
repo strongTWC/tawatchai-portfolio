@@ -313,8 +313,7 @@ export const projects: Project[] = [
   },
   {
     id: "p09",
-    title:
-      "The Beauty Advisor's Complete Guide to Structured Fragrance Storytelling, Client Conversation Frameworks and Long-Form Product Education in Prestige Retail",
+    title: "Fragrance Storytelling Guide for Beauty Advisors",
     slug: "fragrance-storytelling-guide",
     category: "Product Knowledge & Training",
     summary:
