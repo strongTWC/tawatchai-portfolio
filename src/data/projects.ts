@@ -53,7 +53,7 @@ export const projects: Project[] = [
     slug: "skincare-sales-development-initiative",
     category: "Sales Performance & Business Development",
     summary:
-      "A one-month, one-store initiative for a 40-person team. I initiated and drove a practical product-linking approach, using short learning videos to help employees build confidence in recommending the N1 skincare range.",
+      "A one-month, one-store initiative with about 30 employees across four counters. I initiated and drove a practical product-linking approach, using short learning videos to help employees build confidence in recommending the N1 skincare range.",
     role: "Project Initiator & Owner",
     outcomes:
       "Employees tried the lotion-to-foundation recommendation, reported successful sales, and began adapting the linking approach to serum and cream. Qualitative observations only; commercial figures remain confidential.",
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     projectType: "Historical Experience",
     caseStudy: {
       overview:
-        "A one-month workplace initiative in one store, involving 40 employees. I initiated and drove a practical response to the underperformance of the newly launched N1 skincare range, using product knowledge videos and product-linking examples to support more confident recommendations.",
+        "A one-month workplace initiative in one store, involving about 30 employees across four counters. I initiated and drove a practical response to the underperformance of the newly launched N1 skincare range, using product knowledge videos and product-linking examples to support more confident recommendations.",
       businessContext:
         "After launch, the N1 skincare range was below its sales target. Eye Cream was the lowest-performing product in the range. Employees were not yet confident recommending the products, and customers could perceive Eye Cream as non-essential. The initiative followed an initial brief from the Team Lead (TL) and RTS.",
       objective:
