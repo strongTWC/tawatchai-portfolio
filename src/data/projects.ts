@@ -351,6 +351,8 @@ export const projects: Project[] = [
     id: "p10",
     title: "Retail Coaching Observation Checklist",
     slug: "retail-coaching-observation-checklist",
+    coverImage: "/images/cover_coaching_checklist.jpg",
+    coverIllustrative: true,
     category: "Learning & Development",
     summary:
       "A lightweight observation checklist for coaching beauty advisors on the floor — what to watch, what to ask and how to give feedback that protects confidence.",
@@ -426,6 +428,8 @@ export const projects: Project[] = [
     id: "p18",
     title: "LEVEL UP L&D — Interactive Assessment System",
     slug: "level-up-ld-interactive-assessment-system",
+    coverImage: "/images/cover_levelup_ld.jpg",
+    coverIllustrative: true,
     category: "Learning & Development",
     summary:
       "A digital assessment system for staff, designed and prototyped in Canva. It brings together a learning-needs survey, a product-knowledge check and the assessment rules behind them. Still in build and not yet released for employee use.",

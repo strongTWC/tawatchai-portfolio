@@ -47,6 +47,11 @@ export function ProjectCard({
                 </span>
               </div>
             )}
+            {project.coverImage && project.coverIllustrative ? (
+              <span className="absolute bottom-3 left-3 bg-ivory/90 px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-stone">
+                Illustrative image
+              </span>
+            ) : null}
           </div>
         </div>
 
