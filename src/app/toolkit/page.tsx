@@ -3,7 +3,7 @@ import { Reveal } from "@/components/layout/reveal";
 import { ArrowButton } from "@/components/ui/arrow-button";
 import { CaseStepper } from "@/components/sections/case-stepper";
 import { ModulePreview } from "@/components/sections/module-preview";
-import { FormGallery } from "@/components/sections/form-gallery";
+import { AssessmentFormsShowcase } from "@/components/sections/assessment-forms-showcase";
 
 export const metadata: Metadata = {
   title: "Toolkit",
@@ -188,11 +188,11 @@ export default function ToolkitPage() {
             <p className={LABEL}>Form layouts</p>
             <h2 className="mt-5 max-w-3xl font-serif text-3xl tracking-tight">Four assessment forms, at a glance</h2>
             <p lang="th" className="mt-2 font-thai text-base text-stone">
-              ตัวอย่างหน้าตาแบบฟอร์มประเมิน 4 ใบ แตะที่ภาพเพื่อขยาย
+              ตัวอย่างหน้าตาแบบฟอร์มประเมิน 4 ใบ (แสดงหน้าแรก) แตะเพื่อเปิดอ่านครบทั้ง 2 หน้า
             </p>
-            <FormGallery />
+            <AssessmentFormsShowcase />
             <p className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone-light">
-              Actual work · AI-assisted visuals
+              Sample layouts from the Retail Assessment Toolkit · blank forms, no real data
             </p>
           </Reveal>
         </div>
