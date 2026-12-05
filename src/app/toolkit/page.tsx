@@ -3,6 +3,7 @@ import { Reveal } from "@/components/layout/reveal";
 import { ArrowButton } from "@/components/ui/arrow-button";
 import { CaseStepper } from "@/components/sections/case-stepper";
 import { ModulePreview } from "@/components/sections/module-preview";
+import { FormGallery } from "@/components/sections/form-gallery";
 
 export const metadata: Metadata = {
   title: "Toolkit",
@@ -178,6 +179,22 @@ export default function ToolkitPage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section data-testid="toolkit-form-gallery" className="pb-20 sm:pb-28">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+          <Reveal>
+            <p className={LABEL}>Form layouts</p>
+            <h2 className="mt-5 max-w-3xl font-serif text-3xl tracking-tight">Four assessment forms, at a glance</h2>
+            <p lang="th" className="mt-2 font-thai text-base text-stone">
+              ตัวอย่างหน้าตาแบบฟอร์มประเมิน 4 ใบ แตะที่ภาพเพื่อขยาย
+            </p>
+            <FormGallery />
+            <p className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone-light">
+              Actual work · AI-assisted visuals
+            </p>
+          </Reveal>
         </div>
       </section>
 
