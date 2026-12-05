@@ -15,9 +15,34 @@ const FORMS: { id: FormId; code: string; titleEn: string; titleTh: string }[] = 
 
 export function AssessmentFormsShowcase() {
   const [selected, setSelected] = useState<FormId | null>(null);
+  const [currentForm, setCurrentForm] = useState(0);
+  const galleryRef = useRef<HTMLUListElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
   const active = FORMS.find((f) => f.id === selected);
+
+  // Relative to the first card so the same offsets work with padded snap points.
+  function cardOffsets(gallery: HTMLUListElement) {
+    const first = gallery.firstElementChild?.getBoundingClientRect().left ?? 0;
+    return Array.from(gallery.children, (card) => card.getBoundingClientRect().left - first);
+  }
+
+  function updatePagination(gallery: HTMLUListElement) {
+    const offsets = cardOffsets(gallery);
+    const closest = offsets.reduce((best, left, index) =>
+      Math.abs(left - gallery.scrollLeft) < Math.abs(offsets[best] - gallery.scrollLeft) ? index : best,
+    0);
+    setCurrentForm(closest);
+  }
+
+  function goToForm(index: number) {
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+    gallery.scrollTo({
+      left: cardOffsets(gallery)[index],
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }
 
   // ปิดด้วย Esc, ล็อกการเลื่อนหน้าหลัก และคืนโฟกัสให้ปุ่มที่เปิด
   useEffect(() => {
@@ -36,9 +61,17 @@ export function AssessmentFormsShowcase() {
 
   return (
     <>
-      <ul className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+      <ul
+        ref={galleryRef}
+        onScroll={(event) => updatePagination(event.currentTarget)}
+        aria-label="Assessment forms"
+        className="mt-10 grid gap-3 max-sm:-mx-6 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-6 max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:px-6 max-sm:pb-3 max-sm:pt-1 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"
+      >
         {FORMS.map((form) => (
-          <li key={form.id}>
+          <li
+            key={form.id}
+            className="min-w-0 max-sm:basis-[calc(100%-2.25rem)] max-sm:shrink-0 max-sm:snap-start max-sm:last:mr-9"
+          >
             <button
               type="button"
               onClick={(e) => {
@@ -48,7 +81,7 @@ export function AssessmentFormsShowcase() {
               aria-label={`Open ${form.titleEn}, 2 pages`}
               className="group block w-full text-left"
             >
-              <div className="border border-hairline bg-ivory-soft p-2.5 transition-colors group-hover:border-teal sm:p-3.5">
+              <div className="rounded-[13px] border border-hairline bg-ivory-soft/[0.35] bg-gradient-to-br from-white/75 via-transparent to-white/50 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_3px_11px_rgba(18,18,18,0.05)] backdrop-blur-[7px] transition-colors group-hover:border-teal sm:p-3.5">
                 <div className="relative aspect-[1/1.414] overflow-hidden border border-hairline bg-white" aria-hidden="true">
                   <div className="pointer-events-none w-[294%] origin-top-left scale-[0.34] select-none p-5">
                     <FormDocument id={form.id} page={1} />
@@ -67,6 +100,28 @@ export function AssessmentFormsShowcase() {
           </li>
         ))}
       </ul>
+      <div className="flex items-center justify-between sm:hidden">
+        <span aria-hidden="true" className="font-mono text-xs tabular-nums tracking-widest text-stone">
+          {String(currentForm + 1).padStart(2, "0")} / {String(FORMS.length).padStart(2, "0")}
+        </span>
+        <div role="group" aria-label="Choose an assessment form" className="flex">
+          {FORMS.map((form, index) => (
+            <button
+              key={form.id}
+              type="button"
+              aria-label={form.titleEn}
+              aria-current={currentForm === index ? "true" : undefined}
+              className="grid h-11 w-11 place-items-center"
+              onClick={() => goToForm(index)}
+            >
+              <span
+                aria-hidden="true"
+                className={currentForm === index ? "h-2 w-4 rounded-full bg-teal" : "h-2 w-2 rounded-full bg-stone"}
+              />
+            </button>
+          ))}
+        </div>
+      </div>
 
       {selected && active && (
         <div
