@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import {
-  CIPD_STRUCTURES, COMPETENCIES, DIRECTION_QUESTIONS, DIRECTION_ROUTES, LEVELS, LEVEL_HINT,
+  ACADEMY_SKILLS, ACADEMY_SOURCE_URL, CIPD_STRUCTURES, COMPETENCIES, DIRECTION_QUESTIONS, DIRECTION_ROUTES, LEVELS, LEVEL_HINT,
   PILLARS, SKILL_GAPS, SOURCES, VERTICAL_ROLES, type Pillar,
 } from "@/data/ld-guide";
 
@@ -139,6 +139,46 @@ function Radar({ values, max }: { values: { label: string; v: number }[]; max: n
   );
 }
 
+/* ---------- รายการ 44 ทักษะ (The L&D Academy) ---------- */
+function AcademySkills() {
+  // 0 = ยังไม่ประเมิน, 1 = ควรพัฒนา, 2 = พอใช้, 3 = แข็งแรง
+  const [lv, setLv] = useState<Record<string, number>>({});
+  const tone = ["border-hairline text-stone", "border-gold text-gold", "border-teal/50 text-teal", "border-teal bg-teal text-ivory"];
+  const name = ["ยังไม่ประเมิน", "ควรพัฒนา", "พอใช้", "แข็งแรง"];
+  const count = (n: number) => ACADEMY_SKILLS.filter((k) => (lv[k] ?? 0) === n).length;
+  return (
+    <details className="border border-hairline bg-white p-5 sm:p-6">
+      <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-widest text-teal">
+        เช็กลิสต์ 44 ทักษะ L&D (The L&D Academy)
+      </summary>
+      <p lang="th" className="mt-4 font-thai text-sm leading-relaxed text-stone">
+        แตะแต่ละทักษะเพื่อสลับระดับ: ยังไม่ประเมิน → ควรพัฒนา → พอใช้ → แข็งแรง เป็นการประเมินตนเอง ข้อมูลอยู่ในเบราว์เซอร์เท่านั้น
+      </p>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {ACADEMY_SKILLS.map((k) => {
+          const n = lv[k] ?? 0;
+          return (
+            <li key={k}>
+              <button type="button" aria-label={`${k}: ${name[n]}`} onClick={() => setLv((p) => ({ ...p, [k]: (n + 1) % 4 }))}
+                className={cn("border px-3 py-2 text-left text-xs transition-colors", tone[n])}>
+                {k}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p lang="th" className="mt-4 font-thai text-xs text-stone">
+        แข็งแรง {count(3)} · พอใช้ {count(2)} · ควรพัฒนา {count(1)} · ยังไม่ประเมิน {count(0)}
+        <button type="button" onClick={() => setLv({})} className="ml-3 text-teal underline underline-offset-4">รีเซ็ต</button>
+      </p>
+      <p className="mt-4 border-t border-hairline pt-4 text-xs leading-relaxed text-stone">
+        Skill list adapted from &ldquo;Career Roadmap for Learning &amp; Development&rdquo;, p.16, &copy; The L&amp;D Academy, used with their written permission.{" "}
+        <a href={ACADEMY_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="text-teal underline underline-offset-4">Download the original workbook</a>.
+      </p>
+    </details>
+  );
+}
+
 function Skills() {
   const [score, setScore] = useState<Record<string, number>>({});
   const [pillar, setPillar] = useState<Pillar | "all">("all");
@@ -201,6 +241,7 @@ function Skills() {
           </div>
         </aside>
       </div>
+      <AcademySkills />
     </div>
   );
 }
