@@ -93,5 +93,21 @@ export const SOURCES = [
   { label: "JobsDB — Learning and Development Manager salary", href: "https://th.jobsdb.com/career-advice/role/learning-and-development-manager/salary" },
   { label: "STEMPlus — สิทธิประโยชน์ด้านการพัฒนากำลังคน", href: "https://www.stemplus.or.th/benefits" },
   { label: "กรมพัฒนาฝีมือแรงงาน (DSD) — พ.ร.บ.ส่งเสริมการพัฒนาฝีมือแรงงาน พ.ศ. 2545", href: "https://www.dsd.go.th" },
-  { label: "The L&D Academy — Career Roadmap Workbook (แนวคิดเส้นทางแนวตั้ง/แนวนอน ใช้เป็นแรงบันดาลใจ)", href: "https://www.thelndacademy.com" },
+];
+
+
+// รายการ 44 ทักษะและสมรรถนะสำหรับมืออาชีพสาย L&D จาก "Career Roadmap for L&D" หน้า 16 (© The L&D Academy)
+// ใช้โดยได้รับอนุญาตเป็นลายลักษณ์อักษร มีเงื่อนไขคือต้องให้เครดิตและลิงก์กลับไปที่ ACADEMY_SOURCE_URL
+export const ACADEMY_SOURCE_URL = "https://www.thelndacademy.com/product-page/career-roadmap-for-learning-and-development";
+export const ACADEMY_SKILLS: string[] = [
+  "Analytical skills", "Budgeting", "Business acumen", "Change management", "Coaching", "Communication",
+  "Conflict management", "Content curation", "Continuous professional development", "Creativity and innovation",
+  "Critical thinking", "Cross-cultural awareness", "Customer focus", "Decision-making", "eLearning creation",
+  "Emotional intelligence", "Facilitation", "Flexibility", "Giving effective feedback", "HR data analytics",
+  "Influence", "Instructional design", "Leadership theories", "Needs analysis", "Negotiations",
+  "Organisational awareness", "Organisational culture awareness", "People leadership", "People management",
+  "Performance consulting", "Planning", "Problem-solving", "Productivity tools (MS Office, etc.)",
+  "Programme planning and development", "Project management", "Receiving feedback", "Relationship building",
+  "Risk management", "Stakeholder management", "Strategy building", "Teamwork and collaboration",
+  "Time management", "Training design", "Vendor management",
 ];
