@@ -93,5 +93,5 @@ export const SOURCES = [
   { label: "JobsDB — Learning and Development Manager salary", href: "https://th.jobsdb.com/career-advice/role/learning-and-development-manager/salary" },
   { label: "STEMPlus — สิทธิประโยชน์ด้านการพัฒนากำลังคน", href: "https://www.stemplus.or.th/benefits" },
   { label: "กรมพัฒนาฝีมือแรงงาน (DSD) — พ.ร.บ.ส่งเสริมการพัฒนาฝีมือแรงงาน พ.ศ. 2545", href: "https://www.dsd.go.th" },
-  { label: "The L&D Academy — Career Roadmap Workbook (แนวคิดเส้นทางแนวตั้ง/แนวนอน ใช้เป็นแรงบันดาลใจ)", href: "https://www.thelndacademy.com" },
+  { label: "The L&D Academy — Career Roadmap for Learning and Development (อ้างอิงโดยได้รับอนุญาตจากผู้จัดทำ ดาวน์โหลดต้นฉบับได้ที่ลิงก์นี้)", href: "https://www.thelndacademy.com/product-page/career-roadmap-for-learning-and-development" },
 ];
