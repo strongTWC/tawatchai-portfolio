@@ -149,7 +149,7 @@ function AcademySkills() {
   return (
     <details className="border border-hairline bg-white p-5 sm:p-6">
       <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-widest text-teal">
-        เช็กลิสต์ 44 ทักษะ L&D (The L&D Academy)
+        เช็กลิสต์ 44 ทักษะ L&D
       </summary>
       <p lang="th" className="mt-4 font-thai text-sm leading-relaxed text-stone">
         แตะแต่ละทักษะเพื่อสลับระดับ: ยังไม่ประเมิน → ควรพัฒนา → พอใช้ → แข็งแรง เป็นการประเมินตนเอง ข้อมูลอยู่ในเบราว์เซอร์เท่านั้น
