@@ -192,7 +192,7 @@ export default function ToolkitPage() {
             </p>
             <FormGallery />
             <p className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone-light">
-              AI-generated mock-ups · Layout illustration only · Some text is not legible · Not real records
+              Actual work · AI-assisted visuals
             </p>
           </Reveal>
         </div>
