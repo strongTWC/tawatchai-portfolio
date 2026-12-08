@@ -1,0 +1,45 @@
+yarn run v1.22.22
+$ next build
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 2.8s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/26) ...
+   Generating static pages (6/26) 
+   Generating static pages (12/26) 
+   Generating static pages (19/26) 
+ ✓ Generating static pages (26/26)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                                 Size  First Load JS
+┌ ○ /                                                    17.8 kB         170 kB
+├ ○ /_not-found                                            139 B         103 kB
+├ ○ /about                                               4.38 kB         157 kB
+├ ○ /contact                                               547 B         148 kB
+├ ○ /hr                                                  1.93 kB         149 kB
+├ ○ /icon.svg                                                0 B            0 B
+├ ○ /insights/ld-career-roadmap                          10.5 kB         117 kB
+├ ○ /planner                                              3.3 kB         109 kB
+├ ○ /practice                                            14.2 kB         117 kB
+├ ○ /projects                                            3.15 kB         158 kB
+├ ● /projects/[slug]                                       554 B         153 kB
+├   ├ /projects/product-knowledge-development-programme
+├   ├ /projects/skincare-sales-development-initiative
+├   ├ /projects/customer-discovery-training-workshop
+├   └ [+8 more paths]
+├ ○ /robots.txt                                            139 B         103 kB
+├ ○ /sitemap.xml                                           139 B         103 kB
+└ ○ /toolkit                                             10.9 kB         158 kB
++ First Load JS shared by all                             103 kB
+  ├ chunks/255-73938ce8a8eac1ad.js                       46.6 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js                  54.2 kB
+  └ other shared chunks (total)                          1.92 kB
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+Done in 13.22s.
