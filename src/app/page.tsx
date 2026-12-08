@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero/hero";
+import { TryScenario } from "@/components/sections/try-scenario";
 import { QuickScan } from "@/components/sections/quick-scan";
 import { RibbonMarquee } from "@/components/sections/marquee";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
@@ -9,6 +10,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <TryScenario />
       <QuickScan />
       <RibbonMarquee />
       <FeaturedProjects />

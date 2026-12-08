@@ -2,7 +2,16 @@ import { Info } from "lucide-react";
 import { TYPE_NOTES, type ProjectType } from "@/types/project";
 import { cn } from "@/lib/utils";
 
-export function ProjectTypeNote({ type, className }: { type: ProjectType; className?: string }) {
+/** ป้ายที่มาของงาน: เป็นที่เดียวที่แสดงคำอธิบาย/ข้อจำกัดของ case (note = หมายเหตุเฉพาะ case ถ้ามี) */
+export function ProjectTypeNote({
+  type,
+  note,
+  className,
+}: {
+  type: ProjectType;
+  note?: string;
+  className?: string;
+}) {
   return (
     <div
       data-testid="project-type-note"
@@ -15,7 +24,10 @@ export function ProjectTypeNote({ type, className }: { type: ProjectType; classN
       )}
     >
       <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden />
-      <p className="text-sm leading-relaxed text-ink-soft">{TYPE_NOTES[type]}</p>
+      {/* ถ้า case มีหมายเหตุเฉพาะ ใช้แทนข้อความกลาง เพื่อไม่ให้พูดซ้ำ (ประเภทงานยังแสดงที่ป้าย TypeBadge) */}
+      <p className="text-sm leading-relaxed text-ink-soft" data-testid={note ? "project-type-note-extra" : undefined}>
+        {note ?? TYPE_NOTES[type]}
+      </p>
     </div>
   );
 }
