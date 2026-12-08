@@ -42,4 +42,4 @@ Route (app)                                                 Size  First Load JS
 ○  (Static)  prerendered as static content
 ●  (SSG)     prerendered as static HTML (uses generateStaticParams)
 
-Done in 13.22s.
+Done in 13.61s.

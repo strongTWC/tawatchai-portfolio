@@ -7,3 +7,6 @@ cd 800 hOverflow=false svgs=3
 skincare 1440 hOverflow=false svgs=3
 pk 1440 hOverflow=false svgs=3
 cd 1440 hOverflow=false svgs=3
+skincare-sales-development-initiative target-label-count=1
+product-knowledge-development-programme target-label-count=0
+customer-discovery-training-workshop target-label-count=0
