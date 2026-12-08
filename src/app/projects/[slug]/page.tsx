@@ -79,7 +79,13 @@ export default async function ProjectDetailPage({ params }: Props) {
             <ProjectTypeNote type={project.projectType} note={cs?.relatedNotes} className="mt-8 max-w-3xl" />
           </Reveal>
 
-          {cs?.glance && <CaseGlance glance={cs.glance} />}
+          {cs?.glance && (
+            <CaseGlance
+              glance={cs.glance}
+              // คำว่า "target" ในภาพ ใช้เฉพาะ case ที่มีเป้ายอดขายจริง
+              showTargetLabel={project.slug === "skincare-sales-development-initiative"}
+            />
+          )}
 
           <Reveal delay={0.05} className="mt-12">
             <div className="relative overflow-hidden border border-hairline bg-ivory-soft" data-testid="project-hero-media">

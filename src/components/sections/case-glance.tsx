@@ -15,20 +15,26 @@ const STEPS = [
 const ERROR_RED = "#9B2C2C";
 const svgClass = "mb-4 block h-[84px] w-full";
 
-const ILLUSTRATIONS: Record<(typeof STEPS)[number]["key"], React.ReactNode> = {
-  // ปัญหา: กราฟแท่งต่ำกว่าเส้นเป้าหมาย แท่งสุดท้ายต่ำสุดเป็นสีแดง
-  problem: (
+// ปัญหา: กราฟแท่งต่ำกว่าเส้นเป้าหมาย แท่งสุดท้ายต่ำสุดเป็นสีแดง
+// คำว่า "target" แสดงเฉพาะ case ที่พูดถึงเป้ายอดขายจริง (Tong เลือก option B, 2026-12-08)
+function ProblemIllustration({ showTargetLabel }: { showTargetLabel: boolean }) {
+  return (
     <svg viewBox="0 0 200 84" className={svgClass} aria-hidden focusable="false">
       <rect x="10" y="60" width="28" height="18" rx="3" className="fill-hairline" />
       <rect x="48" y="44" width="28" height="34" rx="3" className="fill-hairline" />
       <rect x="86" y="52" width="28" height="26" rx="3" className="fill-hairline" />
       <rect x="124" y="70" width="28" height="8" rx="3" fill={ERROR_RED} opacity=".7" />
       <line x1="4" y1="30" x2="196" y2="30" className="stroke-teal" strokeDasharray="4 4" />
-      <text x="196" y="24" textAnchor="end" fontSize="11" className="fill-stone">
-        target
-      </text>
+      {showTargetLabel && (
+        <text x="196" y="24" textAnchor="end" fontSize="11" className="fill-stone">
+          target
+        </text>
+      )}
     </svg>
-  ),
+  );
+}
+
+const ILLUSTRATIONS: Record<"action" | "change", React.ReactNode> = {
   // สิ่งที่ทำ: กรอบวิดีโอพร้อมปุ่ม play + จุดสองจุดเชื่อมกัน
   action: (
     <svg viewBox="0 0 200 84" className={svgClass} aria-hidden focusable="false">
@@ -50,7 +56,13 @@ const ILLUSTRATIONS: Record<(typeof STEPS)[number]["key"], React.ReactNode> = {
   ),
 };
 
-export function CaseGlance({ glance }: { glance: NonNullable<CaseStudy["glance"]> }) {
+export function CaseGlance({
+  glance,
+  showTargetLabel = false,
+}: {
+  glance: NonNullable<CaseStudy["glance"]>;
+  showTargetLabel?: boolean;
+}) {
   return (
     <Reveal delay={0.04} className="mt-10">
       <section data-testid="case-glance" aria-label="Case at a glance">
@@ -62,7 +74,11 @@ export function CaseGlance({ glance }: { glance: NonNullable<CaseStudy["glance"]
               data-testid={`case-glance-${step.key}`}
               className="border-hairline p-6 max-md:border-b max-md:last:border-b-0 md:border-r md:last:border-r-0"
             >
-              {ILLUSTRATIONS[step.key]}
+              {step.key === "problem" ? (
+                <ProblemIllustration showTargetLabel={showTargetLabel} />
+              ) : (
+                ILLUSTRATIONS[step.key]
+              )}
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-xs text-teal" aria-hidden>
                   {String(i + 1).padStart(2, "0")}
