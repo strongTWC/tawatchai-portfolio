@@ -14,6 +14,15 @@ export interface CaseStudy {
   /** Qualitative outcomes only — no invented metrics. */
   outcomes: string[];
   relatedNotes?: string;
+  /**
+   * สรุป 3 ช่อง (ปัญหา → สิ่งที่ทำ → สิ่งที่เปลี่ยน) สำหรับ HR ที่ scan
+   * ต้องย่อจากเนื้อหาใน case study นี้เท่านั้น ห้ามเพิ่มข้อเท็จจริงหรือตัวเลขใหม่
+   */
+  glance?: {
+    problem: string[];
+    action: string[];
+    change: string[];
+  };
 }
 
 export interface Project {

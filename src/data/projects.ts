@@ -45,6 +45,21 @@ export const projects: Project[] = [
       ],
       relatedNotes:
         "Experience referenced here is historical and described qualitatively; no business metrics are attached.",
+      glance: {
+        problem: [
+          "Product knowledge decays quickly with every new launch",
+          "Advisors must relearn claims while keeping each conversation personal",
+        ],
+        action: [
+          "Mapped recurring knowledge gaps from real client interactions",
+          "Built short modules on categories, key ingredients and rituals",
+          "Reinforced on the floor through shadowing and short debriefs",
+        ],
+        change: [
+          "A module structure that absorbs each new launch without redesign",
+          "More consistent, confident product storytelling across the team",
+        ],
+      },
     },
   },
   {
@@ -94,7 +109,24 @@ export const projects: Project[] = [
         "Actual sales figures are confidential. The available record does not establish a quantified result or prove that this initiative alone caused a sales change."
       ],
       relatedNotes:
-        "Historical experience, reconstructed as a portfolio case study. At the time, I had not yet studied formal L&D frameworks; the original initiative was driven by retail experience, commercial understanding and practical problem-solving, not a formal ADDIE or TNA process. Any Project Charter, TNA, learning objectives, assessment, evaluation or other formal L&D artefacts created now must be labelled as retrospective portfolio demonstrations, not documents used in the original project. Exact project dates, full product naming and detailed double-scoring rules remain unconfirmed."
+        "Based on my professional retail experience, with formal L&D materials developed retrospectively for this portfolio. Outcomes reflect qualitative workplace observations.",
+      glance: {
+        problem: [
+          "The newly launched N1 skincare range was below its sales target",
+          "Eye Cream was the lowest performer; customers saw it as non-essential",
+          "Employees were not yet confident recommending the range",
+        ],
+        action: [
+          "Chose N1 Lotion as an easy lead product to introduce",
+          "Created a learning video showing how to link N1 Lotion with foundation",
+          "Consulted Skincare Experts and the Training Team; reported weekly with the Team Lead",
+        ],
+        change: [
+          "Employees tried the approach and reported successful sales",
+          "Other team members adopted it",
+          "The team adapted product linking to serum and cream on their own",
+        ],
+      },
     },
   },
   {
@@ -131,6 +163,21 @@ export const projects: Project[] = [
         "A discovery question framework adaptable to any beauty category",
         "Peer-reviewed design — developed as a portfolio demonstration, not yet delivered in a company setting",
       ],
+      glance: {
+        problem: [
+          "Discovery is the highest-leverage skill in beauty retail",
+          "It is usually picked up informally; new advisors imitate what they see",
+        ],
+        action: [
+          "Structured a half-day workshop around listen, diagnose, recommend",
+          "Built a question bank on skin, routine, lifestyle and occasion",
+          "Designed paired role-plays with observer checklists",
+        ],
+        change: [
+          "A ready-to-run kit: agenda, facilitator notes, practice activities",
+          "A discovery question framework adaptable to any beauty category",
+        ],
+      },
     },
   },
   {

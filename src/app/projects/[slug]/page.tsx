@@ -7,6 +7,7 @@ import { Reveal } from "@/components/layout/reveal";
 import { ProjectCard } from "@/components/project-card/project-card";
 import { ProjectTypeNote } from "@/components/ui/project-type-note";
 import { TypeBadge } from "@/components/ui/tag";
+import { CaseGlance } from "@/components/sections/case-glance";
 import { getPublishedProjects, getProjectBySlug, getNextProject, getRelatedProjects } from "@/lib/projects";
 import { formatDate } from "@/lib/utils";
 
@@ -75,8 +76,10 @@ export default async function ProjectDetailPage({ params }: Props) {
               {project.title}
             </h1>
 
-            <ProjectTypeNote type={project.projectType} className="mt-8 max-w-3xl" />
+            <ProjectTypeNote type={project.projectType} note={cs?.relatedNotes} className="mt-8 max-w-3xl" />
           </Reveal>
+
+          {cs?.glance && <CaseGlance glance={cs.glance} />}
 
           <Reveal delay={0.05} className="mt-12">
             <div className="relative overflow-hidden border border-hairline bg-ivory-soft" data-testid="project-hero-media">
@@ -176,14 +179,6 @@ export default async function ProjectDetailPage({ params }: Props) {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone-light">
-                    Qualitative outcomes only — no metrics are invented
-                  </p>
-                  {cs.relatedNotes && (
-                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-stone">
-                      {cs.relatedNotes}
-                    </p>
-                  )}
                 </Reveal>
               </div>
             </div>
