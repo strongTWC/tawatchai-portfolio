@@ -29,12 +29,16 @@ const PROOF = [
 ];
 
 // แปลง target เป็นลิงก์จริง และตัดรายการที่ project ไม่ได้ Published ออก
+// Experience Type ของ project มาจาก projectType ใน projects.ts (แหล่งเดียว ไม่กำหนดซ้ำ)
 const ROWS: HrEvidenceRow[] = HR_EVIDENCE.flatMap((e) => {
+  const base = { skill: e.skill, format: e.format, validation: e.validation, roles: e.roles };
   if (e.target.startsWith("/")) {
-    return [{ skill: e.skill, href: e.target, label: e.label ?? e.target, kind: e.kind, roles: e.roles }];
+    return [{ ...base, href: e.target, label: e.label ?? e.target, experienceType: e.experienceType }];
   }
   const p = getProjectBySlug(e.target);
-  return p ? [{ skill: e.skill, href: `/projects/${p.slug}`, label: e.label ?? p.title, kind: e.kind, roles: e.roles }] : [];
+  return p
+    ? [{ ...base, href: `/projects/${p.slug}`, label: e.label ?? p.title, experienceType: p.projectType }]
+    : [];
 });
 
 export default function HrPage() {
@@ -93,6 +97,12 @@ export default function HrPage() {
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone">
               Pick the role you are hiring for. Each link opens existing work on this site.
             </p>
+            <dl className="mt-4 grid max-w-2xl grid-cols-1 gap-2 text-sm leading-relaxed sm:grid-cols-[9rem_1fr]" data-testid="hr-evidence-legend">
+              <dt className="font-medium text-ink">Experience type</dt>
+              <dd className="text-stone">Where the work comes from: a real work setting, a self-initiated demonstration or a framework for future use.</dd>
+              <dt className="font-medium text-ink">Validation</dt>
+              <dd className="text-stone">How far the work has been tested or reviewed. Shown only where there is a record of it.</dd>
+            </dl>
             <div className="mt-6">
               <HrEvidenceTable rows={ROWS} />
             </div>

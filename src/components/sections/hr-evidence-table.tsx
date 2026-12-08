@@ -2,18 +2,21 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { HR_ROLES, type HrRole } from "@/data/hr-evidence";
+import { EXPERIENCE_TYPE_HINT, HR_ROLES, type HrRole, type ValidationStatus } from "@/data/hr-evidence";
+import type { ProjectType } from "@/types/project";
 import { cn } from "@/lib/utils";
 
 export type HrEvidenceRow = {
   skill: string;
   href: string;
   label: string;
-  kind: string;
+  format: string;
+  experienceType?: ProjectType;
+  validation?: ValidationStatus;
   roles: HrRole[];
 };
 
-/** ตารางทักษะ ↔ หลักฐาน กรองตามตำแหน่งงานได้ */
+/** ตารางทักษะ ↔ หลักฐาน กรองตามตำแหน่งงานได้ แยกประเภทงานกับสถานะการตรวจสอบเป็นคนละคอลัมน์ */
 export function HrEvidenceTable({ rows }: { rows: HrEvidenceRow[] }) {
   const [role, setRole] = useState<HrRole | "all">("all");
   const shown = role === "all" ? rows : rows.filter((r) => r.roles.includes(role));
@@ -42,11 +45,12 @@ export function HrEvidenceTable({ rows }: { rows: HrEvidenceRow[] }) {
       </div>
 
       <table className="mt-6 w-full border-collapse text-sm" data-testid="hr-evidence-table">
-        <thead className="max-sm:sr-only">
+        <thead className="max-md:sr-only">
           <tr className="border-b border-hairline text-left">
             <th scope="col" className="py-3 pr-4 font-normal text-stone">Skill in a typical JD</th>
             <th scope="col" className="py-3 pr-4 font-normal text-stone">Where to see it</th>
-            <th scope="col" className="py-3 font-normal text-stone">Type</th>
+            <th scope="col" className="py-3 pr-4 font-normal text-stone">Experience type</th>
+            <th scope="col" className="py-3 font-normal text-stone">Validation</th>
           </tr>
         </thead>
         <tbody aria-live="polite">
@@ -54,16 +58,31 @@ export function HrEvidenceTable({ rows }: { rows: HrEvidenceRow[] }) {
             <tr
               key={r.skill}
               data-testid="hr-evidence-row"
-              className="border-b border-hairline max-sm:grid max-sm:gap-1 max-sm:py-4"
+              className="border-b border-hairline align-top max-md:grid max-md:gap-1.5 max-md:py-4"
             >
-              <td className="py-3 pr-4 font-medium text-ink max-sm:py-0">{r.skill}</td>
-              <td className="py-3 pr-4 max-sm:py-0">
+              <td className="py-3 pr-4 font-medium text-ink max-md:py-0">{r.skill}</td>
+              <td className="py-3 pr-4 max-md:py-0">
                 <Link href={r.href} className="text-teal underline-offset-4 hover:underline">
                   {r.label} →
                 </Link>
+                <span className="mt-1 block text-xs text-stone">{r.format}</span>
               </td>
-              <td className="py-3 max-sm:py-0">
-                <span className="rounded-full bg-teal-wash px-3 py-1 text-xs text-teal">{r.kind}</span>
+              <td className="py-3 pr-4 max-md:py-0" data-testid="hr-experience-type">
+                {r.experienceType ? (
+                  <span title={EXPERIENCE_TYPE_HINT[r.experienceType]}>
+                    <span className="text-ink-soft">{r.experienceType}</span>
+                    <span className="mt-1 block text-xs text-stone">{EXPERIENCE_TYPE_HINT[r.experienceType]}</span>
+                  </span>
+                ) : (
+                  <span className="text-stone max-md:hidden" aria-label="Not classified">–</span>
+                )}
+              </td>
+              <td className="py-3 max-md:py-0" data-testid="hr-validation">
+                {r.validation ? (
+                  <span className="inline-block whitespace-nowrap rounded-full bg-teal-wash px-3 py-1 text-xs text-teal">{r.validation}</span>
+                ) : (
+                  <span className="text-stone max-md:hidden" aria-label="No review record">–</span>
+                )}
               </td>
             </tr>
           ))}
