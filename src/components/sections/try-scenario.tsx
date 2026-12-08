@@ -29,15 +29,20 @@ export function TryScenario() {
             <div className="lg:col-span-4">
               <p className="font-mono text-[10px] uppercase tracking-widest text-teal">Try it · 20 seconds</p>
               <h2 id="try-scenario-title" className="mt-4 font-serif text-2xl tracking-tight sm:text-3xl">
-                Answer one real-floor scenario I designed
+                Try a retail training scenario I designed
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-stone">
-                {scenario.brand.en} · You are the {scenario.role.en}. Pick a reply to see the score, the
-                competency and three-part feedback, the same way the full practice tool works.
+                An interactive learning exercise inspired by frontline retail experience.
+              </p>
+              <p data-testid="try-scenario-note" className="mt-4 border-l-2 border-hairline pl-3 text-xs leading-relaxed text-stone">
+                Fictional scenario for skills practice, not a validated assessment.
               </p>
             </div>
 
             <div className="lg:col-span-8">
+              <p className="mb-3 text-xs text-stone">
+                {scenario.brand.en} · You are the {scenario.role.en}
+              </p>
               <blockquote className="border-l-2 border-teal bg-ivory px-5 py-4 text-base leading-relaxed text-ink-soft">
                 &ldquo;{node.customerLine.en}&rdquo;
               </blockquote>
@@ -98,9 +103,6 @@ export function TryScenario() {
                         Try another reply
                       </button>
                     </div>
-                    <p className="mt-4 text-xs text-stone">
-                      Fictional brand and customer · practice aid, not a validated assessment
-                    </p>
                   </div>
                 )}
               </div>

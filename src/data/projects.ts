@@ -109,7 +109,7 @@ export const projects: Project[] = [
         "Actual sales figures are confidential. The available record does not establish a quantified result or prove that this initiative alone caused a sales change."
       ],
       relatedNotes:
-        "Historical experience, reconstructed as a portfolio case study. Actual sales figures are confidential, so outcomes are qualitative observations.",
+        "Based on my professional retail experience, with formal L&D materials developed retrospectively for this portfolio. Outcomes reflect qualitative workplace observations.",
       glance: {
         problem: [
           "The newly launched N1 skincare range was below its sales target",
