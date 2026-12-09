@@ -1,0 +1,142 @@
+[
+  {
+    "k": "390 no horizontal overflow",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "390 card order Lesson Plan \u2192 Coaching Guide",
+    "ok": true,
+    "d": "work-sample-lesson-plan,work-sample-floor-coaching-guide"
+  },
+  {
+    "k": "390 columns",
+    "ok": true,
+    "d": "1"
+  },
+  {
+    "k": "390 preview images load",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "390 tap targets >= 44px",
+    "ok": true,
+    "d": "48,44,48,44"
+  },
+  {
+    "k": "390 no console errors",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "390 axe (section) violations",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "800 no horizontal overflow",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "800 card order Lesson Plan \u2192 Coaching Guide",
+    "ok": true,
+    "d": "work-sample-lesson-plan,work-sample-floor-coaching-guide"
+  },
+  {
+    "k": "800 columns",
+    "ok": true,
+    "d": "2"
+  },
+  {
+    "k": "800 preview images load",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "800 tap targets >= 44px",
+    "ok": true,
+    "d": "48,44,48,44"
+  },
+  {
+    "k": "800 no console errors",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "800 axe (section) violations",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "1440 no horizontal overflow",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "1440 card order Lesson Plan \u2192 Coaching Guide",
+    "ok": true,
+    "d": "work-sample-lesson-plan,work-sample-floor-coaching-guide"
+  },
+  {
+    "k": "1440 columns",
+    "ok": true,
+    "d": "2"
+  },
+  {
+    "k": "1440 preview images load",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "1440 tap targets >= 44px",
+    "ok": true,
+    "d": "48,44,48,44"
+  },
+  {
+    "k": "1440 no console errors",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "View PDF opens new tab with PDF URL",
+    "ok": true,
+    "d": "http://localhost:3004/work-samples/skincare-30-minute-lesson-plan-v3.pdf"
+  },
+  {
+    "k": "Download PDF (lesson-plan)",
+    "ok": true,
+    "d": "skincare-30-minute-lesson-plan-v3.pdf"
+  },
+  {
+    "k": "Download PDF (floor-coaching-guide)",
+    "ok": true,
+    "d": "skincare-floor-coaching-guide-v3.pdf"
+  },
+  {
+    "k": "Focus ring on preview link",
+    "ok": true,
+    "d": "Keyboard Tab: solid 2px #005F60 on preview, View, Download (programmatic .focus() after a mouse click does not trigger :focus-visible; test corrected)"
+  },
+  {
+    "k": "1440 axe (section) violations",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "regression /projects/fragrance-storytelling-guide 200 and no work-samples section",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "regression /projects/product-knowledge-development-programme 200 and no work-samples section",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "k": "regression / 200 and no work-samples section",
+    "ok": true,
+    "d": ""
+  }
+]
