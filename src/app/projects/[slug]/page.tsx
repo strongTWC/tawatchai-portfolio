@@ -8,6 +8,8 @@ import { ProjectCard } from "@/components/project-card/project-card";
 import { ProjectTypeNote } from "@/components/ui/project-type-note";
 import { TypeBadge } from "@/components/ui/tag";
 import { CaseGlance } from "@/components/sections/case-glance";
+import { TrainingWorkSamples } from "@/components/sections/training-work-samples";
+import { WORK_SAMPLES } from "@/data/work-samples";
 import { getPublishedProjects, getProjectBySlug, getNextProject, getRelatedProjects } from "@/lib/projects";
 import { formatDate } from "@/lib/utils";
 
@@ -44,6 +46,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const related = getRelatedProjects(project, 2);
   const next = getNextProject(project);
   const cs = project.caseStudy;
+  const workSamples = WORK_SAMPLES[project.slug] ?? [];
 
   return (
     <>
@@ -193,6 +196,9 @@ export default async function ProjectDetailPage({ params }: Props) {
           )}
         </div>
       </article>
+
+      {/* Portfolio Demonstration: แยกจากเนื้อหา case study (Historical Experience) ด้านบน */}
+      {workSamples.length > 0 && <TrainingWorkSamples samples={workSamples} />}
 
       {related.length > 0 && (
         <section data-testid="related-projects-section" className="pb-24 sm:pb-32">
