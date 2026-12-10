@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   scenarios,
   type Competency,
-  type Lang,
   type Localized,
   type Scenario,
 } from "@/data/scenarios";
+import { useLang } from "@/lib/i18n/provider";
+import { contentLabel } from "@/i18n/labels";
 
 // Practice tool. Client-only state: nothing is saved, no login, no database.
 
@@ -21,7 +22,8 @@ type Answer = {
 
 const COPY = {
   th: {
-    tag: "Illustrative · เครื่องมือฝึกซ้อม",
+    // "Illustrative" แสดงด้วยคำที่อนุมัติ (N7: ตัวอย่างประกอบ)
+    tag: `${contentLabel.illustrative.th} · เครื่องมือฝึกซ้อม`,
     title: "ฝึกรับมือสถานการณ์หน้างาน",
     lead: "อ่านบทสนทนาจากหน้าเคาน์เตอร์ เลือกคำตอบที่คุณจะพูด แล้วดูจุดที่ทำได้ดีและจุดที่ควรปรับ",
     note: "คะแนนเป็นเครื่องมือฝึกซ้อม ไม่ใช่การประเมินพนักงานที่ผ่านการตรวจสอบ แบรนด์และลูกค้าในสถานการณ์เป็นเรื่องสมมติ",
@@ -56,7 +58,6 @@ const COPY = {
     s1: "ควรปรับปรุง ทำให้ลูกค้ากังวลหรือเสียความไว้วางใจ",
     howBody: "แต่ละคำตอบมีคะแนนเพียงหนึ่งค่า ไม่ได้มีถูกหรือผิดแบบสองทาง คำตอบที่สมเหตุสมผลก็ยังอาจพลาดจังหวะสำคัญได้",
     notValidated: "คะแนนนี้ไม่ใช่การประเมินที่ผ่านการตรวจสอบทางสถิติ และไม่ควรใช้ตัดสินพนักงาน",
-    switchLang: "English",
     stepLabel: "ทักษะ",
   },
   en: {
@@ -95,7 +96,6 @@ const COPY = {
     s1: "Needs work. Makes the customer worried or weakens trust.",
     howBody: "Each reply carries one score. It is not a simple right or wrong. A reasonable reply can still miss an important opening.",
     notValidated: "These scores are not a statistically validated assessment and should not be used to judge staff.",
-    switchLang: "ไทย",
     stepLabel: "Skill",
   },
 } as const;
@@ -106,7 +106,8 @@ const labelCls = "font-mono text-[10px] uppercase tracking-widest text-stone-lig
 const cardCls = "border border-hairline bg-white/60 p-6 md:p-8";
 
 export default function PracticePage() {
-  const [lang, setLang] = useState<Lang>("th");
+  // D2: ใช้ภาษาจากตัวสลับกลาง (ค่าเริ่มต้น EN) ไม่มีตัวสลับในหน้าแล้ว (E2, E3)
+  const { lang } = useLang();
   const [view, setView] = useState<View>("library");
   const [scenario, setScenario] = useState<Scenario | null>(null);
   const [nodeId, setNodeId] = useState("");
@@ -115,7 +116,8 @@ export default function PracticePage() {
 
   const c = COPY[lang];
   const tx = (l: Localized) => l[lang];
-  const thai = lang === "th" ? "font-thai" : "";
+  // ชื่อทักษะ (competency) คงเป็นภาษาอังกฤษ (D4) ในโหมด TH ระบุ lang="en" (AC-6)
+  const enTerm = (x: ReactNode) => (lang === "th" ? <span lang="en">{x}</span> : x);
 
   const node = scenario?.nodes.find((n) => n.id === nodeId) ?? null;
 
@@ -163,17 +165,9 @@ export default function PracticePage() {
   ];
 
   return (
-    <div className={`mx-auto max-w-3xl px-6 pb-24 pt-28 md:pt-36 ${thai}`}>
+    <div lang={lang === "th" ? "th" : undefined} className="mx-auto max-w-3xl px-6 pb-24 pt-28 md:pt-36">
       <div className="flex items-center justify-between gap-4">
         <p className={labelCls}>{c.tag}</p>
-        <button
-          type="button"
-          onClick={() => setLang(lang === "th" ? "en" : "th")}
-          aria-pressed={lang === "en"}
-          className="font-mono text-[10px] uppercase tracking-widest text-teal underline-offset-4 hover:underline"
-        >
-          {c.switchLang}
-        </button>
       </div>
 
       {view === "library" && (
@@ -293,7 +287,7 @@ export default function PracticePage() {
             <div aria-live="polite" className={`${cardCls} mt-8 grid gap-6`}>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className={labelCls}>
-                  {c.stepLabel}: {node.options[picked].competency}
+                  {c.stepLabel}: {enTerm(node.options[picked].competency)}
                 </p>
                 <p className="font-mono text-xs text-teal">
                   {c.chosen}: {node.options[picked].score} / 3
@@ -344,7 +338,7 @@ export default function PracticePage() {
               return (
                 <li key={skill}>
                   <div className="flex items-baseline justify-between gap-4 text-base">
-                    <span>{skill}</span>
+                    <span>{enTerm(skill)}</span>
                     <span className="font-mono text-xs">{avg.toFixed(1)} / 3</span>
                   </div>
                   <div className="mt-2 h-1.5 w-full bg-hairline">
@@ -365,7 +359,7 @@ export default function PracticePage() {
             <ul className="mt-4 grid gap-4">
               {toWork.map((a, i) => (
                 <li key={i} className={cardCls}>
-                  <p className={labelCls}>{a.competency}</p>
+                  <p className={labelCls}>{enTerm(a.competency)}</p>
                   <p className="mt-2 text-base leading-relaxed">{tx(a.adjust)}</p>
                 </li>
               ))}

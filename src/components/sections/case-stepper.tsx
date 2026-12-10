@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { EnOnly, T } from "@/lib/i18n/t";
 
 // Illustrative case: each step restates what the matching toolkit card already says.
 // No figures, durations or results are claimed here.
@@ -117,10 +118,12 @@ export function CaseStepper() {
         <p className="font-mono text-[10px] uppercase tracking-widest text-teal">
           Step {active + 1} of {STEPS.length} · {step.key}
         </p>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft">{step.en}</p>
-        <p lang="th" className="mt-3 max-w-2xl font-thai text-base leading-relaxed text-stone">
-          {step.th}
-        </p>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft"><T en={step.en} th={step.th} /></p>
+        <EnOnly>
+          <p lang="th" className="mt-3 max-w-2xl font-thai text-base leading-relaxed text-stone">
+            {step.th}
+          </p>
+        </EnOnly>
         <div className="mt-6 flex gap-3">
           <button
             type="button"

@@ -35,8 +35,13 @@ Families:
 - `serif` (headings, pull quotes, project titles): Iowan Old Style, Baskerville, Georgia.
 - `sans` (body, UI, labels): Avenir Next, Segoe UI, system-ui.
 - `mono` (numbers in data tables only): SF Mono, Consolas.
-- `thai` (Toolkit page only): Leelawadee UI, Thonburi, Tahoma, Noto Sans Thai. Uses system fonts, nothing is loaded from the network.
-- **Language:** English across the site. Exception: `/toolkit` is bilingual (Thai and English) with `lang="th"` on Thai text. No language switch.
+- `thai`: IBM Plex Sans Thai 400/500, self-hosted (woff2 in the repo, SIL OFL), limited to Thai
+  characters with unicode-range, used only in Thai mode. English typography is unchanged.
+  System Thai fonts stay as fallback. No font is loaded from a third-party network.
+- **Language:** English (default) and Thai, chosen with one global `EN | TH` switch. Switching keeps
+  the same URL and page state. The choice is saved in the browser. There are no language URLs.
+  English mode looks exactly as before the switch was added. PDFs and the CV are English only;
+  in Thai mode their buttons say "(ภาษาอังกฤษ)". Page titles and social previews are English.
 
 Scale (desktop / mobile):
 
@@ -50,6 +55,10 @@ Scale (desktop / mobile):
 | `body` | 16 / 26 | Default text, sans |
 | `small` | 14 / 22 | Captions, tags, metadata |
 | `label` | 12 / 16, uppercase, tracking 0.25em | Eyebrow labels (use sparingly) |
+
+Thai mode: no letter-spacing and no uppercase on Thai; headings line-height ≥ 1.35, body ≥ 1.7;
+Thai labels never below 13px. `<html lang>` always matches the language on screen; English inside
+Thai mode has `lang="en"`, Thai inside English mode has `lang="th"`.
 
 Weights in use: 400 (body), 500 (buttons, labels), 600 (rare, h3 in sans only).
 Measure: body text max 68ch. Body at 16px minimum; do not go below 14px.
@@ -93,6 +102,12 @@ One elevation for floating UI (menus, mobile nav):
 
 **Navigation**: header 72px, sticky, ivory bg with hairline bottom border. Links `sans` 15px. Active link: `teal` + 1px underline. Mobile: full-screen sheet, 48px tap targets.
 
+Language switch: `EN | TH`, mono 12px, current = ink + 1px underline, other = stone, no teal.
+Desktop: rightmost nav control, after a hairline divider. Mobile: in the header bar left of the
+menu button, visible with the menu open or closed. 44px targets, `aria-pressed`.
+If the desktop nav overflows at `lg`, the nav gap may drop from 32px to 24px at `lg` only.
+Thai nav: ผลงาน · ชุดเครื่องมือ · ทดลองฝึก · เกี่ยวกับฉัน · ติดต่อ · สำหรับ HR · 30 วิ
+
 **Footer**: `ivory-soft` bg, 3 columns desktop / stacked mobile. Include email, LinkedIn, location (Bangkok).
 
 **Case-study metric block** (for STAR and other results): number in `h2` serif, one-line label in `small` `stone`. Only numbers you can source (see Section 7).
@@ -113,7 +128,16 @@ Avoid: gradient text, glassmorphism, purple gradients, three identical centered 
 
 - Each result number needs a source line ("Source: store report, Q3 2025"). If no source exists, show it as a qualitative result, not a number.
 - Years of experience: use "15+" everywhere (decided by the owner).
-- English across the site. The Toolkit page is the one bilingual exception (Thai summary under each English title). Example figures are labelled "Illustrative example" and use anonymised names (Staff A, B, C).
+- Every page is available in English and Thai. Thai is a faithful translation: no new facts,
+  no new or rounded numbers, no stronger or weaker claims. Competency names, form codes and
+  brand names stay English.
+- Project Type, Validation Status and Publication Status are separate fixed keys. Translation
+  never changes which type or status an item has. Thai display terms:
+  Illustrative = ตัวอย่างประกอบ · From practice = จากประสบการณ์ปฏิบัติงาน ·
+  Portfolio Demonstration = ตัวอย่างผลงานสำหรับ Portfolio ·
+  Internally Reviewed Learning Design = งานออกแบบการเรียนรู้ที่ผ่านการตรวจทานภายใน.
+  Any other term needs approval before use.
+- Example figures are labelled "Illustrative example" and use a generic, anonymised staff member.
 
 ## 8. Dark mode checklist
 
@@ -127,4 +151,36 @@ Avoid: gradient text, glassmorphism, purple gradients, three identical centered 
 - Focus ring on every interactive element.
 - Tap targets 44px minimum.
 - Motion: respect `prefers-reduced-motion` (ribbon and reveal animations off).
-- Alt text on all project images, written in English.
+- Alt text on all project images, in the language on screen.
+
+## 10. Bilingual regression exceptions (BL03, approved by Tong 2026-12-10)
+
+English mode must match the pre-bilingual site (`main` @ `2f53508`) on every route, except:
+
+| ID | Authorized exception | Allowed difference |
+|---|---|---|
+| E1 | Global language switcher | switcher + divider in the desktop nav; switcher in the mobile bar |
+| E2 | Removal of the Practice local toggle | the in-page "ไทย / English" button on `/practice` is gone |
+| E3 | English as Practice default | `/practice` first view is English |
+| E4 | S-a nav gap | nav gap 24px at `lg` (1024–1279px), applied because overflow was measured at 1024px in both modes |
+| E5 | Approved translation changes in later phases | only the approved items: roadmap English, quick-scan English backs |
+
+Any other English-mode difference is a deviation and must be reported before merge.
+Approved V1 Thai display terms (classification assignments unchanged): Historical Experience =
+ประสบการณ์การทำงานจริง · Proposed Framework = กรอบการทำงานที่นำเสนอ · Sandbox-Tested Prototype =
+ต้นแบบที่ผ่านการทดสอบในสภาพแวดล้อมจำลอง · Tested Manual Workflow = กระบวนการทำงานแบบ Manual ที่ผ่านการทดสอบ ·
+Prototype in Development = ต้นแบบที่อยู่ระหว่างการพัฒนา · Development Preview = ตัวอย่างระบบระหว่างการพัฒนา ·
+Used in practice = เคยนำไปใช้ในการปฏิบัติงาน · Illustrative example = ตัวอย่างเพื่อประกอบความเข้าใจ ·
+How it works = วิธีการทำงาน · Illustrative practice = แบบฝึกหัดจำลอง · Not a validated test =
+ไม่ใช่แบบทดสอบที่ผ่านการตรวจสอบความตรง · Illustrative template = เทมเพลตตัวอย่าง · Fictional brand = แบรนด์สมมติ ·
+Not a real record = ไม่ใช่บันทึกข้อมูลจริง. The source of truth in code is `src/i18n/labels.ts`.
+
+**Deferred bilingual work (recorded for PR #67, P1-R03; nothing here is dropped).** Phase 2:
+`(ภาษาอังกฤษ)` note on PDF/CV buttons (C-18); Thai overlays with allowlists for page content
+(C-17); HR validation and experience badges through the label maps; Thai for page bodies (home, CTA,
+contact, about, HR, projects, toolkit descriptions, planner body, module preview "Close",
+TYPE_NOTES, EXPERIENCE_TYPE_HINT, form-showcase aria labels); remaining stable keys (C-15) in
+quick-scan, HR, about and roadmap. Phase 3: roadmap English (C-19), quick-scan English backs (C-20),
+roadmap `lang` marks and Thai typography on the roadmap. Removed when coverage is complete: the
+temporary `lang="en"` on `<main>` in Thai mode (DV-4). Open question: whether the toolkit legend's
+Thai line is redundant. Release gates G1–G7 apply before `feat/bilingual` goes to `main`.

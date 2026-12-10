@@ -9,6 +9,40 @@
   --font-serif: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
   --font-sans: "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-thai: "Leelawadee UI", Thonburi, Tahoma, "Noto Sans Thai", sans-serif;
+}
+
+/* ---------- Thai mode (BL03 Phase 1, DESIGN.md §2) ----------
+   ทุกกฎอยู่ใต้ html[data-lang="th"] เท่านั้น โหมด EN จึงไม่เปลี่ยน (AC-1)
+   IBM Plex Sans Thai มี unicode-range เฉพาะอักษรไทย จึงวางไว้หน้าสุดได้:
+   ตัวละตินยังใช้ฟอนต์เดิม ตัวไทยใช้ Plex */
+html[data-lang="th"] {
+  --font-serif: var(--font-plex-thai), "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+  --font-sans: var(--font-plex-thai), "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+  --font-mono: var(--font-plex-thai), "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-thai: var(--font-plex-thai), "Leelawadee UI", Thonburi, Tahoma, "Noto Sans Thai", sans-serif;
+}
+
+/* ภาษาไทย: ไม่มี letter-spacing ไม่มี uppercase (ตัวสลับภาษายกเว้น) */
+html[data-lang="th"] :lang(th):not(.lang-switch, .lang-switch *) {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+/* P1-R05: กฎด้านล่างใช้กับ (1) element ที่เป็นภาษาไทยเอง และ (2) element ที่มี span ภาษาไทย
+   เป็นลูกโดยตรง (เช่น <T> ใน <h2>/<p>/ป้าย) เพราะ line-height และขนาดตัวอักษรของบรรทัดมาจาก parent */
+
+/* หัวข้อ line-height ≥ 1.35, เนื้อความ ≥ 1.7 */
+html[data-lang="th"] :is(h1, h2, h3, h4):is(:lang(th), :has(> [lang="th"])) {
+  line-height: 1.35 !important;
+}
+html[data-lang="th"] :is(p, li, dd, blockquote, td, .leading-relaxed):is(:lang(th), :has(> [lang="th"])) {
+  line-height: 1.7;
+}
+
+/* ป้ายภาษาไทยไม่เล็กกว่า 13px */
+html[data-lang="th"] :is(.text-xs, .text-\[10px\], .text-\[9px\]):is(:lang(th), :has(> [lang="th"])):not(.lang-switch, .lang-switch *) {
+  font-size: 13px !important;
 }
 
 html {

@@ -4,6 +4,11 @@ import { ArrowButton } from "@/components/ui/arrow-button";
 import { CaseStepper } from "@/components/sections/case-stepper";
 import { ModulePreview } from "@/components/sections/module-preview";
 import { AssessmentFormsShowcase } from "@/components/sections/assessment-forms-showcase";
+import { EnOnly, Label, T } from "@/lib/i18n/t";
+import { contentLabel } from "@/i18n/labels";
+
+// คำไทยที่เป็นคำอังกฤษอยู่แล้ว (เช่น "Coaching") ต้องระบุ lang="en" (AC-6)
+const thText = (en: string, th: string) => (th === en ? <span lang="en">{th}</span> : th);
 
 export const metadata: Metadata = {
   title: "Toolkit",
@@ -12,10 +17,10 @@ export const metadata: Metadata = {
 };
 
 const FLOW = [
-  { en: "Skill gap", th: "ช่องว่างทักษะ" },
-  { en: "Training", th: "การอบรม" },
-  { en: "Assessment", th: "การประเมิน" },
-  { en: "Coaching", th: "Coaching" },
+  { id: "gap", en: "Skill gap", th: "ช่องว่างทักษะ" },
+  { id: "training", en: "Training", th: "การอบรม" },
+  { id: "assessment", en: "Assessment", th: "การประเมิน" },
+  { id: "coaching", en: "Coaching", th: "Coaching" },
 ];
 
 const MODULES = [
@@ -113,10 +118,11 @@ export default function ToolkitPage() {
             <p className={LABEL}>How the tools connect</p>
             <ol className="mt-8 grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-5">
               {FLOW.map((step, i) => (
-                <li key={step.en} className="bg-ivory p-6">
+                <li key={step.id} className="bg-ivory p-6">
                   <span className="font-mono text-xs text-teal">{String(i + 1).padStart(2, "0")}</span>
-                  <p className="mt-3 font-serif text-xl">{step.en}</p>
-                  <p lang="th" className="mt-1 font-thai text-sm text-stone">{step.th}</p>
+                  {/* D4: โหมด TH แสดงไทยเป็นหลัก ซ่อนบรรทัดไทยรองที่ซ้ำ; D3: โหมด EN เหมือนเดิม */}
+                  <p className="mt-3 font-serif text-xl"><T en={step.en} th={thText(step.en, step.th)} /></p>
+                  <EnOnly><p lang="th" className="mt-1 font-thai text-sm text-stone">{step.th}</p></EnOnly>
                 </li>
               ))}
               <li className="bg-ivory-soft p-6 sm:col-span-2 lg:col-span-1">
@@ -138,12 +144,12 @@ export default function ToolkitPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <div className="flex flex-col gap-4 border border-hairline bg-ivory-soft p-6 text-sm text-ink-soft sm:flex-row sm:gap-10">
             <p>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-teal">Used in practice</span>
-              <span className="ml-3 font-thai text-stone">ใช้จริงในงาน</span>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-teal"><Label entry={contentLabel.usedInPractice} /></span>
+              <span lang="th" className="ml-3 font-thai text-stone">ใช้จริงในงาน</span>
             </p>
             <p>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-stone">Illustrative example</span>
-              <span className="ml-3 font-thai text-stone">ตัวอย่างสมมติ ไม่ใช่ผลที่รายงาน</span>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-stone"><Label entry={contentLabel.illustrativeExample} /></span>
+              <span lang="th" className="ml-3 font-thai text-stone">ตัวอย่างสมมติ ไม่ใช่ผลที่รายงาน</span>
             </p>
           </div>
         </div>
@@ -158,19 +164,28 @@ export default function ToolkitPage() {
                   <div className="flex items-center justify-between gap-4">
                     <span className="font-mono text-xs text-teal">{m.index}</span>
                     {m.usedInPractice ? (
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-teal">Used in practice</span>
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-teal"><Label entry={contentLabel.usedInPractice} /></span>
                     ) : null}
                   </div>
-                  <h2 className="mt-5 font-serif text-2xl tracking-tight">{m.en}</h2>
-                  <p lang="th" className="mt-1 font-thai text-sm text-stone">{m.th}</p>
-                  <p className="mt-5 text-sm leading-relaxed text-ink-soft">{m.purposeEn}</p>
-                  <p lang="th" className="mt-2 font-thai text-sm leading-relaxed text-stone">{m.purposeTh}</p>
+                  <h2 className="mt-5 font-serif text-2xl tracking-tight"><T en={m.en} th={m.th} /></h2>
+                  <EnOnly><p lang="th" className="mt-1 font-thai text-sm text-stone">{m.th}</p></EnOnly>
+                  <p className="mt-5 text-sm leading-relaxed text-ink-soft"><T en={m.purposeEn} th={m.purposeTh} /></p>
+                  <EnOnly><p lang="th" className="mt-2 font-thai text-sm leading-relaxed text-stone">{m.purposeTh}</p></EnOnly>
                   <p className="mt-5 border-t border-hairline pt-4 font-mono text-[10px] uppercase tracking-widest text-stone">
                     Output: {m.output}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-stone">
                     <span className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
-                      {m.exampleLabel ?? (m.usedInPractice ? "From practice" : "Illustrative example")} ·{" "}
+                      <Label
+                        entry={
+                          m.exampleLabel === "How it works"
+                            ? contentLabel.howItWorks
+                            : m.usedInPractice
+                              ? contentLabel.fromPractice
+                              : contentLabel.illustrativeExample
+                        }
+                      />{" "}
+                      ·{" "}
                     </span>
                     {m.example}
                   </p>
@@ -224,7 +239,7 @@ export default function ToolkitPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <Reveal className="flex flex-col items-start justify-between gap-8 border border-hairline bg-ivory-soft p-8 md:flex-row md:items-center md:p-12">
             <div>
-              <p className={LABEL}>Illustrative practice</p>
+              <p className={LABEL}><Label entry={contentLabel.illustrativePractice} /></p>
               <p className="mt-4 max-w-xl font-serif text-xl leading-snug tracking-tight sm:text-2xl">
                 Try a retail and clinic practice scenario. <span lang="th" className="font-thai text-stone">ลองฝึกสถานการณ์หน้างานแบบเลือกคำตอบ</span>
               </p>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { SKILL_PROOF } from "@/data/about-content";
 import { cn } from "@/lib/utils";
+import { EnOnly, T } from "@/lib/i18n/t";
 
 /** ปุ่มทักษะ → กล่องหลักฐานด้านล่าง (กดซ้ำเพื่อปิด) */
 export function SkillProof({ skills }: { skills: string[] }) {
@@ -39,10 +40,12 @@ export function SkillProof({ skills }: { skills: string[] }) {
           proof && (
             <div className="border-l-2 border-gold bg-ivory-soft px-6 py-5" data-testid="skill-proof">
               <p className="font-mono text-[10px] uppercase tracking-widest text-teal">{open}</p>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">{proof.en}</p>
-              <p lang="th" className="mt-2 max-w-2xl font-thai text-sm leading-relaxed text-stone">
-                {proof.th}
-              </p>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft"><T en={proof.en} th={proof.th} /></p>
+              <EnOnly>
+                <p lang="th" className="mt-2 max-w-2xl font-thai text-sm leading-relaxed text-stone">
+                  {proof.th}
+                </p>
+              </EnOnly>
             </div>
           )
         ) : (

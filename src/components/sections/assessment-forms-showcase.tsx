@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Maximize2, X } from "lucide-react";
+import { EnOnly, T } from "@/lib/i18n/t";
 
 // แบบฟอร์มประเมิน 4 ใบ สร้างด้วย HTML จริง (ไม่ใช่ภาพ) แสดงหน้า 1 เป็น preview และเปิดอ่านครบ 2 หน้าใน modal
 type FormId = "tna" | "knowledge" | "practical" | "evaluation";
@@ -92,10 +93,10 @@ export function AssessmentFormsShowcase() {
                 </div>
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-2">
-                <p className="font-serif text-base leading-snug tracking-tight">{form.titleEn}</p>
+                <p className="font-serif text-base leading-snug tracking-tight"><T en={form.titleEn} th={form.titleTh} /></p>
                 <span className="shrink-0 font-mono text-[10px] uppercase tracking-widest text-stone">2 pp</span>
               </div>
-              <p lang="th" className="font-thai text-xs text-stone">{form.titleTh}</p>
+              <EnOnly><p lang="th" className="font-thai text-xs text-stone">{form.titleTh}</p></EnOnly>
             </button>
           </li>
         ))}

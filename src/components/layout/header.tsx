@@ -7,21 +7,26 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EASE } from "@/components/layout/reveal";
+import { LanguageSwitch } from "@/components/layout/language-switch";
+import { T, useT } from "@/lib/i18n/t";
+import { ui } from "@/i18n/ui";
 
+// label ภาษาอังกฤษใช้สร้าง data-testid เดิม (ห้ามเปลี่ยน) ส่วนข้อความที่แสดงมาจาก dictionary (N5)
 const LINKS = [
-  { href: "/projects", label: "Projects", index: "01" },
-  { href: "/toolkit", label: "Toolkit", index: "02" },
-  { href: "/practice", label: "Try it", index: "03" },
-  { href: "/about", label: "About", index: "04" },
-  { href: "/contact", label: "Contact", index: "05" },
+  { href: "/projects", label: "Projects", text: ui.nav.projects, index: "01" },
+  { href: "/toolkit", label: "Toolkit", text: ui.nav.toolkit, index: "02" },
+  { href: "/practice", label: "Try it", text: ui.nav.practice, index: "03" },
+  { href: "/about", label: "About", text: ui.nav.about, index: "04" },
+  { href: "/contact", label: "Contact", text: ui.nav.contact, index: "05" },
 ];
 
 // ทางลัดสำหรับ HR: สรุปหน้าเดียว แยกจากเมนูหลัก
-const HR_LINK = { href: "/hr", label: "HR view · 30s" };
+const HR_LINK = { href: "/hr", label: "HR view · 30s", text: ui.nav.hr };
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const t = useT();
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -43,13 +48,14 @@ export function Header() {
             href="/"
             data-testid="header-logo-link"
             className="flex items-baseline gap-1.5"
-            aria-label="Tawatchai — home"
+            aria-label={t(ui.header.homeAria)}
           >
-            <span className="font-serif text-2xl leading-none tracking-tight">Tawatchai</span>
+            <span lang="en" className="font-serif text-2xl leading-none tracking-tight">Tawatchai</span>
             <span className="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden />
           </Link>
 
-          <nav className="hidden items-center gap-8 lg:flex xl:gap-10" aria-label="Primary">
+          {/* E4 (S-a): ช่องว่างเมนู 32→24px เฉพาะช่วง lg เพราะวัดได้ว่าล้นที่ 1024px ทั้งสองโหมด (AC-9) */}
+          <nav className="hidden items-center gap-6 lg:flex xl:gap-10" aria-label={t(ui.header.primaryNav)}>
             {LINKS.map((l) => (
               <Link
                 key={l.href}
@@ -62,7 +68,7 @@ export function Header() {
                 )}
               >
                 <span className="mr-1.5 text-teal">{l.index}</span>
-                {l.label}
+                <T en={l.text.en} th={l.text.th} />
               </Link>
             ))}
             <Link
@@ -76,20 +82,27 @@ export function Header() {
                   : "border-teal text-teal hover:bg-teal hover:text-ivory"
               )}
             >
-              {HR_LINK.label}
+              <T en={HR_LINK.text.en} th={HR_LINK.text.th} />
             </Link>
+            {/* E1: ตัวสลับภาษาอยู่ขวาสุดของเมนู หลังเส้นคั่นบาง */}
+            <span className="h-5 w-px bg-hairline" aria-hidden />
+            <LanguageSwitch testId="lang-switch-desktop" />
           </nav>
 
-          <button
-            type="button"
-            data-testid="mobile-menu-toggle"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-11 w-11 items-center justify-center text-ink lg:hidden"
-          >
-            {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
-          </button>
+          {/* E1: มือถือ ตัวสลับภาษาอยู่ซ้ายปุ่มเมนู เห็นทั้งตอนเปิดและปิดเมนู */}
+          <div className="flex items-center gap-1 lg:hidden">
+            <LanguageSwitch testId="lang-switch-mobile" />
+            <button
+              type="button"
+              data-testid="mobile-menu-toggle"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-label={open ? t(ui.header.closeMenu) : t(ui.header.openMenu)}
+              className="inline-flex h-11 w-11 items-center justify-center text-ink lg:hidden"
+            >
+              {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -103,7 +116,7 @@ export function Header() {
             className="fixed inset-x-0 bottom-0 top-16 z-40 bg-ivory sm:top-20 lg:hidden"
             data-testid="mobile-menu-overlay"
           >
-            <nav aria-label="Mobile" className="flex h-full flex-col justify-center gap-2 px-6">
+            <nav aria-label={t(ui.header.mobileNav)} className="flex h-full flex-col justify-center gap-2 px-6">
               {LINKS.map((l, i) => (
                 <motion.div
                   key={l.href}
@@ -120,7 +133,7 @@ export function Header() {
                     )}
                   >
                     <span className="font-mono text-xs text-teal">{l.index}</span>
-                    <span className="font-serif text-4xl font-light tracking-tight">{l.label}</span>
+                    <span className="font-serif text-4xl font-light tracking-tight"><T en={l.text.en} th={l.text.th} /></span>
                   </Link>
                 </motion.div>
               ))}
@@ -135,11 +148,11 @@ export function Header() {
                   data-testid="mobile-nav-link-hr-view"
                   className="inline-flex min-h-[48px] items-center border border-teal px-5 font-mono text-xs uppercase tracking-widest text-teal"
                 >
-                  {HR_LINK.label}
+                  <T en={HR_LINK.text.en} th={HR_LINK.text.th} />
                 </Link>
               </motion.div>
               <p className="mt-10 font-mono text-[10px] uppercase tracking-widest text-stone-light">
-                Luxury Retail & Learning Development
+                <T en={ui.header.tagline.en} th={ui.header.tagline.th} />
               </p>
             </nav>
           </motion.div>
