@@ -1,0 +1,282 @@
+[
+ {
+  "route": "/",
+  "w": 1440,
+  "before": {
+   "y": 2417,
+   "top": -700
+  },
+  "th": {
+   "y": 2417,
+   "top": -700
+  },
+  "backEn": {
+   "y": 2417,
+   "top": -700
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/toolkit",
+  "w": 1440,
+  "before": {
+   "y": 2413,
+   "top": 144
+  },
+  "th": {
+   "y": 2260,
+   "top": 66
+  },
+  "backEn": {
+   "y": 2256,
+   "top": 301
+  },
+  "anchorDriftTh": -78,
+  "anchorDriftBack": 157,
+  "jumpedToTop": false,
+  "ok": false
+ },
+ {
+  "route": "/about",
+  "w": 1440,
+  "before": {
+   "y": 1312,
+   "top": 298
+  },
+  "th": {
+   "y": 1312,
+   "top": 298
+  },
+  "backEn": {
+   "y": 1312,
+   "top": 298
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/practice",
+  "w": 1440,
+  "before": {
+   "y": 229,
+   "top": 428
+  },
+  "th": {
+   "y": 244,
+   "top": 440
+  },
+  "backEn": {
+   "y": 229,
+   "top": 428
+  },
+  "anchorDriftTh": 12,
+  "anchorDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": false
+ },
+ {
+  "route": "/planner",
+  "w": 1440,
+  "before": {
+   "y": 658,
+   "top": 398
+  },
+  "th": {
+   "y": 658,
+   "top": 398
+  },
+  "backEn": {
+   "y": 658,
+   "top": 398
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/projects/skincare-sales-development-initiative",
+  "w": 1440,
+  "before": {
+   "y": 2922,
+   "top": 410
+  },
+  "th": {
+   "y": 2922,
+   "top": 410
+  },
+  "backEn": {
+   "y": 2922,
+   "top": 410
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/insights/ld-career-roadmap",
+  "w": 1440,
+  "before": {
+   "y": 1077,
+   "top": 344
+  },
+  "th": {
+   "y": 1087,
+   "top": 360
+  },
+  "backEn": {
+   "y": 1077,
+   "top": 344
+  },
+  "anchorDriftTh": 16,
+  "anchorDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": false
+ },
+ {
+  "route": "/",
+  "w": 390,
+  "before": {
+   "y": 3659,
+   "top": 276
+  },
+  "th": {
+   "y": 3665,
+   "top": 276
+  },
+  "backEn": {
+   "y": 3659,
+   "top": 276
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/toolkit",
+  "w": 390,
+  "before": {
+   "y": 4159,
+   "top": 118
+  },
+  "th": {
+   "y": 3640,
+   "top": 117
+  },
+  "backEn": {
+   "y": 4159,
+   "top": 118
+  },
+  "anchorDriftTh": -1,
+  "anchorDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/about",
+  "w": 390,
+  "before": {
+   "y": 1972,
+   "top": 170
+  },
+  "th": {
+   "y": 1972,
+   "top": 170
+  },
+  "backEn": {
+   "y": 1972,
+   "top": 170
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/practice",
+  "w": 390,
+  "before": {
+   "y": 378,
+   "top": 426
+  },
+  "th": {
+   "y": 381,
+   "top": 450
+  },
+  "backEn": {
+   "y": 378,
+   "top": 426
+  },
+  "anchorDriftTh": 24,
+  "anchorDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": false
+ },
+ {
+  "route": "/planner",
+  "w": 390,
+  "before": {
+   "y": 908,
+   "top": 407
+  },
+  "th": {
+   "y": 881,
+   "top": 351
+  },
+  "backEn": {
+   "y": 936,
+   "top": 379
+  },
+  "anchorDriftTh": -56,
+  "anchorDriftBack": -28,
+  "jumpedToTop": false,
+  "ok": false
+ },
+ {
+  "route": "/projects/skincare-sales-development-initiative",
+  "w": 390,
+  "before": {
+   "y": 4468,
+   "top": 429
+  },
+  "th": {
+   "y": 4468,
+   "top": 429
+  },
+  "backEn": {
+   "y": 4468,
+   "top": 429
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/insights/ld-career-roadmap",
+  "w": 390,
+  "before": {
+   "y": 1464,
+   "top": 427
+  },
+  "th": {
+   "y": 1416,
+   "top": 438
+  },
+  "backEn": {
+   "y": 1464,
+   "top": 427
+  },
+  "anchorDriftTh": 11,
+  "anchorDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": false
+ }
+]

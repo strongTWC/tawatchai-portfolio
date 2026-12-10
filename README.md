@@ -15,5 +15,5 @@ The round-1 versions stay in this branch's history (commit 6b80d02).
 - `results/r2/results-r2.json`: AC suite, 23/25 (AC-6 roadmap = P3; AC-11 home@390 contrast = animation timing, 0 after settle, same as baseline)
 - `results/r2/ac1.json`: EN parity, text 80/80, pixels 79/80 (same 0.101% capture noise as round 1)
 - `results/r2/coverage.json`: 11/11 + 7 approved strings exact + no `draft` left
-- `results/r2/scroll.json`: P1-R04, 7 routes x 1440/390
+- `results/r2/scroll.json`: P1-R04 on b086289, 7 routes x 1440/390 (`scroll-pre-r05.json` = same test before the typography fix)
 - `results/r2/typo-before.json` / `typo-after.json`: P1-R05 computed Thai typography, 174 -> 40 failures (28 roadmap = P3, 12 toolkit mixed paragraphs)
