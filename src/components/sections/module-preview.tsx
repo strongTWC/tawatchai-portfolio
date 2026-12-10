@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { Label, T } from "@/lib/i18n/t";
+import { contentLabel } from "@/i18n/labels";
 
 // Sample previews for the six toolkit cards. Every sample is rebuilt here with a fictional
 // brand (Maison Lumi). No real company file, product photo or record is shown.
@@ -170,7 +172,10 @@ export function ModulePreview({ index }: { index: string }) {
         onClick={() => ref.current?.showModal()}
         className="mt-5 self-start font-mono text-[10px] uppercase tracking-widest text-teal underline-offset-4 hover:underline"
       >
-        Preview sample <span lang="th" className="font-thai normal-case tracking-normal">· ดูตัวอย่าง</span>
+        <T
+          en={<>Preview sample <span lang="th" className="font-thai normal-case tracking-normal">· ดูตัวอย่าง</span></>}
+          th="ดูตัวอย่าง"
+        />
       </button>
       <dialog
         ref={ref}
@@ -184,7 +189,8 @@ export function ModulePreview({ index }: { index: string }) {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
-                Illustrative template · Fictional brand · Not a real record
+                <Label entry={contentLabel.illustrativeTemplate} /> · <Label entry={contentLabel.fictionalBrand} /> ·{" "}
+                <Label entry={contentLabel.notRealRecord} />
               </p>
               <h3 className="mt-3 font-serif text-2xl tracking-tight">{sample.title}</h3>
             </div>

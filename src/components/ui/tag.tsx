@@ -1,5 +1,7 @@
 import { cn } from "@/lib/utils";
 import type { ProjectType } from "@/types/project";
+import { Label } from "@/lib/i18n/t";
+import { projectTypeLabel } from "@/i18n/labels";
 
 const TYPE_STYLES: Record<ProjectType, string> = {
   "Historical Experience": "border-ink/25 text-ink",
@@ -24,7 +26,8 @@ export function TypeBadge({
       )}
     >
       <span className="h-1 w-1 rounded-full bg-current" aria-hidden />
-      {type}
+      {/* type คือ key (ห้ามแปล) แสดงผลผ่าน label map (N7/V1) */}
+      <Label entry={projectTypeLabel[type]} />
     </span>
   );
 }

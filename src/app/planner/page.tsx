@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { T } from "@/lib/i18n/t";
 
 // ทักษะ 5 ข้อ + ขั้นต่อไปที่แนะนำ (ลิงก์ไปเครื่องมือที่มีอยู่บนเว็บไซต์)
 const SKILLS = [
@@ -68,14 +69,15 @@ export default function PlannerPage() {
             <li key={s.id} className="border border-hairline bg-white p-5 sm:p-6">
               <p className="font-serif text-xl tracking-tight">
                 <span className="mr-3 font-mono text-xs text-teal">{String(i + 1).padStart(2, "0")}</span>
-                {s.en} <span lang="th" className="font-thai text-base text-stone">· {s.th}</span>
+                {/* D4: โหมด TH แสดงชื่อทักษะภาษาไทยอย่างเดียว; โหมด EN เหมือนเดิม (D3) */}
+                <T en={<>{s.en} <span lang="th" className="font-thai text-base text-stone">· {s.th}</span></>} th={s.th} />
               </p>
               <div role="radiogroup" aria-label={s.en} className="mt-4 grid grid-cols-5 gap-2">
                 {LEVELS.map((label, n) => {
                   const on = ratings[s.id] === n + 1;
                   return (
                     <button
-                      key={label}
+                      key={n}
                       type="button"
                       role="radio"
                       aria-checked={on}
@@ -109,7 +111,7 @@ export default function PlannerPage() {
                 {rows.map((r) => (
                   <li key={r.id}>
                     <div className="flex items-baseline justify-between text-sm">
-                      <span>{r.en}</span>
+                      <span><T en={r.en} th={r.th} /></span>
                       <span className="font-mono text-xs text-stone">
                         {r.cur} / target {target}{r.gap > 0 ? ` · gap ${r.gap}` : " · on target"}
                       </span>
