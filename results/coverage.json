@@ -1,0 +1,231 @@
+{
+ "static": {
+  "uiDictionary": {
+   "total": 29,
+   "withThai": 29,
+   "missing": []
+  },
+  "labelMaps": {
+   "total": 18,
+   "withThai": 18,
+   "missing": []
+  },
+  "approvedTermsExact": {
+   "checked": 18,
+   "mismatch": [],
+   "missingFromMaps": []
+  },
+  "n5Exact": [],
+  "enumKeys": {
+   "projectType": true,
+   "validation": true
+  },
+  "practiceCopy": {
+   "th": 36,
+   "en": 36,
+   "onlyEn": [],
+   "onlyTh": []
+  },
+  "scenarios": {
+   "localizedStrings": 114,
+   "incomplete": [],
+   "numberMismatchEnTh": [],
+   "reviewedFalsePositives": [
+    "scenarios.0.nodes.1.options.1.text: en[1,1] th[1]",
+    "scenarios.1.nodes.2.options.2.text: en[1] th[]"
+   ]
+  },
+  "bilingualPairs": {
+   "src/app/toolkit/page.tsx": {
+    "pairs": 16,
+    "emptyThai": 0
+   },
+   "src/components/sections/case-stepper.tsx": {
+    "pairs": 7,
+    "emptyThai": 0
+   },
+   "src/app/planner/page.tsx": {
+    "pairs": 5,
+    "emptyThai": 0
+   },
+   "src/components/sections/assessment-forms-showcase.tsx": {
+    "pairs": 4,
+    "emptyThai": 0
+   },
+   "src/data/about-content.ts": {
+    "pairs": 9,
+    "emptyThai": 0
+   }
+  }
+ },
+ "runtime": {
+  "/@1440": {
+   "thaiNodes": 11,
+   "fallbacks": [],
+   "ariaNotThai": [],
+   "skipLink": "ข้ามไปที่เนื้อหา"
+  },
+  "/practice@1440": {
+   "thaiNodes": 11,
+   "fallbacks": [],
+   "ariaNotThai": [],
+   "skipLink": "ข้ามไปที่เนื้อหา"
+  },
+  "/toolkit@1440": {
+   "thaiNodes": 11,
+   "fallbacks": [],
+   "ariaNotThai": [],
+   "skipLink": "ข้ามไปที่เนื้อหา"
+  },
+  "/x404@1440": {
+   "thaiNodes": 11,
+   "fallbacks": [],
+   "ariaNotThai": [],
+   "skipLink": "ข้ามไปที่เนื้อหา"
+  },
+  "practice-library@1440": {
+   "latinNotMarked": []
+  },
+  "/@390": {
+   "thaiNodes": 18,
+   "fallbacks": [],
+   "ariaNotThai": [],
+   "skipLink": "ข้ามไปที่เนื้อหา"
+  },
+  "/practice@390": {
+   "thaiNodes": 18,
+   "fallbacks": [],
+   "ariaNotThai": [],
+   "skipLink": "ข้ามไปที่เนื้อหา"
+  },
+  "/toolkit@390": {
+   "thaiNodes": 18,
+   "fallbacks": [],
+   "ariaNotThai": [],
+   "skipLink": "ข้ามไปที่เนื้อหา"
+  },
+  "/x404@390": {
+   "thaiNodes": 18,
+   "fallbacks": [],
+   "ariaNotThai": [],
+   "skipLink": "ข้ามไปที่เนื้อหา"
+  },
+  "practice-library@390": {
+   "latinNotMarked": []
+  }
+ },
+ "approvals": {
+  "N5": 9,
+  "draft": 18,
+  "design": 3,
+  "V1": 14,
+  "N7": 4
+ },
+ "draftKeys": [
+  {
+   "key": "header.homeAria",
+   "en": "Tawatchai — home",
+   "th": "Tawatchai — หน้าแรก"
+  },
+  {
+   "key": "header.primaryNav",
+   "en": "Primary",
+   "th": "เมนูหลัก"
+  },
+  {
+   "key": "header.mobileNav",
+   "en": "Mobile",
+   "th": "เมนูบนมือถือ"
+  },
+  {
+   "key": "header.openMenu",
+   "en": "Open menu",
+   "th": "เปิดเมนู"
+  },
+  {
+   "key": "header.closeMenu",
+   "en": "Close menu",
+   "th": "ปิดเมนู"
+  },
+  {
+   "key": "header.tagline",
+   "en": "Luxury Retail & Learning Development",
+   "th": "ค้าปลีกสินค้าลักชัวรีและการพัฒนาการเรียนรู้"
+  },
+  {
+   "key": "skipLink",
+   "en": "Skip to content",
+   "th": "ข้ามไปที่เนื้อหา"
+  },
+  {
+   "key": "switcher.announceEn",
+   "en": "English selected",
+   "th": "English selected"
+  },
+  {
+   "key": "switcher.announceTh",
+   "en": "เลือกภาษาไทยแล้ว",
+   "th": "เลือกภาษาไทยแล้ว"
+  },
+  {
+   "key": "footer.home",
+   "en": "Home",
+   "th": "หน้าแรก"
+  },
+  {
+   "key": "footer.nav",
+   "en": "Footer",
+   "th": "ส่วนท้าย"
+  },
+  {
+   "key": "footer.tagline",
+   "en": "Luxury Retail & Learning Development — building product knowledge, coaching and clienteling capability for luxury teams.",
+   "th": "ค้าปลีกสินค้าลักชัวรีและการพัฒนาการเรียนรู้ — เสริมความรู้สินค้า การโค้ช และทักษะการดูแลลูกค้าระยะยาว (clienteling) ให้ทีมแบรนด์ลักชัวรี"
+  },
+  {
+   "key": "notFound.eyebrow",
+   "en": "Error 404",
+   "th": "ข้อผิดพลาด 404"
+  },
+  {
+   "key": "notFound.titleA",
+   "en": "This page is ",
+   "th": "หน้านี้"
+  },
+  {
+   "key": "notFound.titleEm",
+   "en": "not on display",
+   "th": "ไม่ได้จัดแสดง"
+  },
+  {
+   "key": "notFound.titleB",
+   "en": "",
+   "th": "อยู่"
+  },
+  {
+   "key": "notFound.body",
+   "en": "The page you are looking for may have been moved, or the link is out of date.",
+   "th": "หน้าที่คุณกำลังหาอาจถูกย้ายไปแล้ว หรือลิงก์อาจไม่เป็นปัจจุบัน"
+  },
+  {
+   "key": "notFound.back",
+   "en": "Back to home",
+   "th": "กลับหน้าแรก"
+  }
+ ],
+ "verdict": {
+  "UI dictionary 100% Thai": true,
+  "label maps 100% Thai": true,
+  "approved terms (N7 + V1) exact": true,
+  "N5 nav exact": true,
+  "label map keys = enum values": true,
+  "practice COPY th/en keys match": true,
+  "scenarios complete + numbers equal": true,
+  "bilingual pairs non-empty": true,
+  "runtime chrome: 0 English fallbacks in TH": true,
+  "runtime chrome: aria labels Thai in TH": true,
+  "runtime practice: no unmarked English in TH": true
+ },
+ "chromeFallbacks": [],
+ "chromeAria": []
+}

@@ -1,0 +1,135 @@
+{
+ "summary": {
+  "en /": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "en /about": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "en /projects": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "en /toolkit": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "en /practice": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "en /planner": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "en /insights/ld-career-roadmap": {
+   "thaiNotTh": 14,
+   "latinNotEn": 0,
+   "samples": [
+    "โครงสร้างงาน L&D ในองค์กร (CIPD, Learnin",
+    "ช่องว่างทักษะ: ไทย เทียบเอเชียแปซิฟิก (P",
+    "ไทย"
+   ]
+  },
+  "en /hr": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "en /contact": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "en /projects/product-knowledge-development-programme": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "en /this-page-does-not-exist": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "th /": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "th /about": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "th /projects": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "th /toolkit": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "th /practice": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "th /planner": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "th /insights/ld-career-roadmap": {
+   "thaiNotTh": 14,
+   "latinNotEn": 0,
+   "samples": [
+    "โครงสร้างงาน L&D ในองค์กร (CIPD, Learnin",
+    "ช่องว่างทักษะ: ไทย เทียบเอเชียแปซิฟิก (P",
+    "ไทย"
+   ]
+  },
+  "th /hr": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "th /contact": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "th /projects/product-knowledge-development-programme": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  },
+  "th /this-page-does-not-exist": {
+   "thaiNotTh": 0,
+   "latinNotEn": 0,
+   "samples": []
+  }
+ },
+ "base": {
+  "/": 0,
+  "/about": 0,
+  "/projects": 0,
+  "/toolkit": 2,
+  "/practice": 12,
+  "/planner": 0,
+  "/insights/ld-career-roadmap": 14,
+  "/hr": 0,
+  "/contact": 0,
+  "/projects/product-knowledge-development-programme": 0,
+  "/this-page-does-not-exist": 0
+ }
+}

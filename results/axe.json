@@ -1,0 +1,80 @@
+{
+ "390": {
+  "base": {
+   "/@390 color-contrast": 1,
+   "/about@390 color-contrast": 2,
+   "/projects@390 color-contrast": 3,
+   "/projects@390 label-content-name-mismatch": 12,
+   "/practice@390 color-contrast": 2,
+   "/planner@390 color-contrast": 1,
+   "/contact@390 color-contrast": 2,
+   "/insights/ld-career-roadmap@390 color-contrast": 2,
+   "/projects/skincare-sales-development-initiative@390 color-contrast": 2
+  },
+  "en": {
+   "/@390 color-contrast": 3,
+   "/about@390 color-contrast": 2,
+   "/projects@390 color-contrast": 3,
+   "/projects@390 label-content-name-mismatch": 12,
+   "/practice@390 color-contrast": 2,
+   "/planner@390 color-contrast": 1,
+   "/contact@390 color-contrast": 2,
+   "/insights/ld-career-roadmap@390 color-contrast": 2,
+   "/projects/skincare-sales-development-initiative@390 color-contrast": 2
+  },
+  "th": {
+   "/@390 color-contrast": 3,
+   "/about@390 color-contrast": 2,
+   "/projects@390 color-contrast": 3,
+   "/projects@390 label-content-name-mismatch": 12,
+   "/practice@390 color-contrast": 2,
+   "/planner@390 color-contrast": 1,
+   "/contact@390 color-contrast": 2,
+   "/insights/ld-career-roadmap@390 color-contrast": 2,
+   "/projects/skincare-sales-development-initiative@390 color-contrast": 2
+  },
+  "newEn": [
+   "/@390 color-contrast"
+  ],
+  "newTh": [
+   "/@390 color-contrast"
+  ]
+ },
+ "1440": {
+  "base": {
+   "/@1440 color-contrast": 3,
+   "/about@1440 color-contrast": 2,
+   "/projects@1440 color-contrast": 3,
+   "/projects@1440 label-content-name-mismatch": 12,
+   "/practice@1440 color-contrast": 2,
+   "/planner@1440 color-contrast": 1,
+   "/contact@1440 color-contrast": 2,
+   "/insights/ld-career-roadmap@1440 color-contrast": 2,
+   "/projects/skincare-sales-development-initiative@1440 color-contrast": 2
+  },
+  "en": {
+   "/@1440 color-contrast": 1,
+   "/about@1440 color-contrast": 2,
+   "/projects@1440 color-contrast": 3,
+   "/projects@1440 label-content-name-mismatch": 12,
+   "/practice@1440 color-contrast": 2,
+   "/planner@1440 color-contrast": 1,
+   "/contact@1440 color-contrast": 2,
+   "/insights/ld-career-roadmap@1440 color-contrast": 2,
+   "/projects/skincare-sales-development-initiative@1440 color-contrast": 2
+  },
+  "th": {
+   "/@1440 color-contrast": 3,
+   "/about@1440 color-contrast": 2,
+   "/projects@1440 color-contrast": 3,
+   "/projects@1440 label-content-name-mismatch": 12,
+   "/practice@1440 color-contrast": 2,
+   "/planner@1440 color-contrast": 1,
+   "/contact@1440 color-contrast": 2,
+   "/insights/ld-career-roadmap@1440 color-contrast": 2,
+   "/projects/skincare-sales-development-initiative@1440 color-contrast": 2
+  },
+  "newEn": [],
+  "newTh": []
+ }
+}

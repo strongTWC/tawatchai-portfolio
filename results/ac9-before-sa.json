@@ -1,0 +1,82 @@
+{
+ "1024 en": {
+  "navScroll": 0,
+  "innerScroll": 0,
+  "logoToNavGap": 0,
+  "navRight": -49,
+  "rows": 1,
+  "maxLinkH": 34,
+  "gap": "32px",
+  "docOverflow": 0
+ },
+ "1024 th": {
+  "navScroll": 0,
+  "innerScroll": 0,
+  "logoToNavGap": 0,
+  "navRight": -21,
+  "rows": 1,
+  "maxLinkH": 34,
+  "gap": "32px",
+  "docOverflow": 0
+ },
+ "1152 en": {
+  "navScroll": 0,
+  "innerScroll": 0,
+  "logoToNavGap": 79,
+  "navRight": 0,
+  "rows": 1,
+  "maxLinkH": 34,
+  "gap": "32px",
+  "docOverflow": 0
+ },
+ "1152 th": {
+  "navScroll": 0,
+  "innerScroll": 0,
+  "logoToNavGap": 107,
+  "navRight": 0,
+  "rows": 1,
+  "maxLinkH": 34,
+  "gap": "32px",
+  "docOverflow": 0
+ },
+ "1280 en": {
+  "navScroll": 0,
+  "innerScroll": 0,
+  "logoToNavGap": 151,
+  "navRight": 0,
+  "rows": 1,
+  "maxLinkH": 34,
+  "gap": "40px",
+  "docOverflow": 0
+ },
+ "1280 th": {
+  "navScroll": 0,
+  "innerScroll": 0,
+  "logoToNavGap": 179,
+  "navRight": 0,
+  "rows": 1,
+  "maxLinkH": 34,
+  "gap": "40px",
+  "docOverflow": 0
+ },
+ "1440 en": {
+  "navScroll": 0,
+  "innerScroll": 0,
+  "logoToNavGap": 151,
+  "navRight": 0,
+  "rows": 1,
+  "maxLinkH": 34,
+  "gap": "40px",
+  "docOverflow": 0
+ },
+ "1440 th": {
+  "navScroll": 0,
+  "innerScroll": 0,
+  "logoToNavGap": 179,
+  "navRight": 0,
+  "rows": 1,
+  "maxLinkH": 34,
+  "gap": "40px",
+  "docOverflow": 0
+ }
+}
