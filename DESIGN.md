@@ -174,3 +174,13 @@ Used in practice = เคยนำไปใช้ในการปฏิบั�
 How it works = วิธีการทำงาน · Illustrative practice = แบบฝึกหัดจำลอง · Not a validated test =
 ไม่ใช่แบบทดสอบที่ผ่านการตรวจสอบความตรง · Illustrative template = เทมเพลตตัวอย่าง · Fictional brand = แบรนด์สมมติ ·
 Not a real record = ไม่ใช่บันทึกข้อมูลจริง. The source of truth in code is `src/i18n/labels.ts`.
+
+**Deferred bilingual work (recorded for PR #67, P1-R03; nothing here is dropped).** Phase 2:
+`(ภาษาอังกฤษ)` note on PDF/CV buttons (C-18); Thai overlays with allowlists for page content
+(C-17); HR validation and experience badges through the label maps; Thai for page bodies (home, CTA,
+contact, about, HR, projects, toolkit descriptions, planner body, module preview "Close",
+TYPE_NOTES, EXPERIENCE_TYPE_HINT, form-showcase aria labels); remaining stable keys (C-15) in
+quick-scan, HR, about and roadmap. Phase 3: roadmap English (C-19), quick-scan English backs (C-20),
+roadmap `lang` marks and Thai typography on the roadmap. Removed when coverage is complete: the
+temporary `lang="en"` on `<main>` in Thai mode (DV-4). Open question: whether the toolkit legend's
+Thai line is redundant. Release gates G1–G7 apply before `feat/bilingual` goes to `main`.
