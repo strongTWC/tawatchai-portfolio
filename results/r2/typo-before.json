@@ -1,0 +1,1150 @@
+{
+ "/@1440": {
+  "checked": 15,
+  "fails": [
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   }
+  ]
+ },
+ "/about@1440": {
+  "checked": 12,
+  "fails": []
+ },
+ "/projects@1440": {
+  "checked": 24,
+  "fails": [
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "กรอบการทำงานที่นำเสนอ",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "กรอบการทำงานที่นำเสนอ",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "กรอบการทำงานที่นำเสนอ",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "กรอบการทำงานที่นำเสนอ",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   }
+  ]
+ },
+ "/toolkit@1440": {
+  "checked": 57,
+  "fails": [
+   {
+    "text": "ช่องว่างทักษะ",
+    "el": "span.",
+    "block": "p.mt-3.font-serif.text-xl",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "การอบรม",
+    "el": "span.",
+    "block": "p.mt-3.font-serif.text-xl",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "การประเมิน",
+    "el": "span.",
+    "block": "p.mt-3.font-serif.text-xl",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "เคยนำไปใช้ในการปฏิบัติงาน",
+    "el": "span.",
+    "block": "p.",
+    "issue": "font-size 10px; body line-height 1.43 (el 2.00) on <p>"
+   },
+   {
+    "text": "ใช้จริงในงาน",
+    "el": "span.ml-3.font-thai.text-stone",
+    "block": "p.",
+    "issue": "body line-height 1.43 (el 1.43) on <p>"
+   },
+   {
+    "text": "ตัวอย่างเพื่อประกอบความเข้าใจ",
+    "el": "span.",
+    "block": "p.",
+    "issue": "font-size 10px; body line-height 1.43 (el 2.00) on <p>"
+   },
+   {
+    "text": "ตัวอย่างสมมติ ไม่ใช่ผลที่รายงา",
+    "el": "span.ml-3.font-thai.text-stone",
+    "block": "p.",
+    "issue": "body line-height 1.43 (el 1.43) on <p>"
+   },
+   {
+    "text": "การวิเคราะห์ความต้องการพัฒนา",
+    "el": "span.",
+    "block": "h2.mt-5.font-serif.text-2xl.tracking-tight",
+    "issue": "heading line-height 1.33 (el 1.33) on <h2>"
+   },
+   {
+    "text": "วิเคราะห์ว่าพนักงานต้องพัฒนาทั",
+    "el": "span.",
+    "block": "p.mt-5.text-sm.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ตัวอย่างเพื่อประกอบความเข้าใจ",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "font-size 10px; body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ดูตัวอย่าง",
+    "el": "span.",
+    "block": "article.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "เคยนำไปใช้ในการปฏิบัติงาน",
+    "el": "span.",
+    "block": "span.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "สื่อการสอนและเครื่องมือช่วยทำง",
+    "el": "span.",
+    "block": "h2.mt-5.font-serif.text-2xl.tracking-tight",
+    "issue": "heading line-height 1.33 (el 1.33) on <h2>"
+   },
+   {
+    "text": "สื่อที่พนักงานเรียนแล้วนำไปใช้",
+    "el": "span.",
+    "block": "p.mt-5.text-sm.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "จากประสบการณ์ปฏิบัติงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "font-size 10px; body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ดูตัวอย่าง",
+    "el": "span.",
+    "block": "article.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "คู่มือผู้สอน",
+    "el": "span.",
+    "block": "h2.mt-5.font-serif.text-2xl.tracking-tight",
+    "issue": "heading line-height 1.33 (el 1.33) on <h2>"
+   },
+   {
+    "text": "กำหนดวิธีสอนให้เป็นระบบ ไม่ใช่",
+    "el": "span.",
+    "block": "p.mt-5.text-sm.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "font-size 10px; body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ดูตัวอย่าง",
+    "el": "span.",
+    "block": "article.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "การประเมินทักษะการปฏิบัติจริง",
+    "el": "span.",
+    "block": "h2.mt-5.font-serif.text-2xl.tracking-tight",
+    "issue": "heading line-height 1.33 (el 1.33) on <h2>"
+   },
+   {
+    "text": "ตรวจว่าความรู้ถูกนำไปใช้จริงหร",
+    "el": "span.",
+    "block": "p.mt-5.text-sm.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "font-size 10px; body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ดูตัวอย่าง",
+    "el": "span.",
+    "block": "article.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "แบบประเมินผลการอบรม",
+    "el": "span.",
+    "block": "h2.mt-5.font-serif.text-2xl.tracking-tight",
+    "issue": "heading line-height 1.33 (el 1.33) on <h2>"
+   },
+   {
+    "text": "วัดผลสามระดับ: การเรียนรู้ การ",
+    "el": "span.",
+    "block": "p.mt-5.text-sm.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "font-size 10px; body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ดูตัวอย่าง",
+    "el": "span.",
+    "block": "article.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "แบบติดตามและ Coaching",
+    "el": "span.",
+    "block": "h2.mt-5.font-serif.text-2xl.tracking-tight",
+    "issue": "heading line-height 1.33 (el 1.33) on <h2>"
+   },
+   {
+    "text": "ติดตามว่าพนักงานนำสิ่งที่เรียน",
+    "el": "span.",
+    "block": "p.mt-5.text-sm.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "font-size 10px; body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ดูตัวอย่าง",
+    "el": "span.",
+    "block": "article.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "แบบประเมินความจำเป็นในการอบรม",
+    "el": "span.",
+    "block": "p.font-serif.text-base.leading-snug.tracking-tight",
+    "issue": "body line-height 1.38 (el 1.38) on <p>"
+   },
+   {
+    "text": "แบบประเมินความรู้สินค้า",
+    "el": "span.",
+    "block": "p.font-serif.text-base.leading-snug.tracking-tight",
+    "issue": "body line-height 1.38 (el 1.38) on <p>"
+   },
+   {
+    "text": "แบบประเมินทักษะปฏิบัติ",
+    "el": "span.",
+    "block": "p.font-serif.text-base.leading-snug.tracking-tight",
+    "issue": "body line-height 1.38 (el 1.38) on <p>"
+   },
+   {
+    "text": "รายงานประเมินผลการอบรม",
+    "el": "span.",
+    "block": "p.font-serif.text-base.leading-snug.tracking-tight",
+    "issue": "body line-height 1.38 (el 1.38) on <p>"
+   },
+   {
+    "text": "ผลที่พบ: พนักงานรู้จักสินค้าดี",
+    "el": "span.",
+    "block": "p.mt-4.max-w-2xl.text-base.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "แบบฝึกหัดจำลอง",
+    "el": "span.",
+    "block": "p.font-mono.text-xs.uppercase.tracking-widest2.text-teal",
+    "issue": "font-size 12px; body line-height 1.33 (el 1.33) on <p>"
+   },
+   {
+    "text": "ลองฝึกสถานการณ์หน้างานแบบเลือก",
+    "el": "span.font-thai.text-stone",
+    "block": "p.mt-4.max-w-xl.font-serif.text-xl.leading-snug",
+    "issue": "body line-height 1.33 (el 1.33) on <p>"
+   },
+   {
+    "text": "แผนที่เส้นทางอาชีพ L&D ในไทย",
+    "el": "span.font-thai.text-stone",
+    "block": "p.mt-4.max-w-xl.font-serif.text-xl.leading-snug",
+    "issue": "body line-height 1.33 (el 1.33) on <p>"
+   },
+   {
+    "text": "อยากเห็นว่าเครื่องมือเหล่านี้เ",
+    "el": "span.font-thai.text-stone",
+    "block": "p.mt-4.max-w-xl.font-serif.text-xl.leading-snug",
+    "issue": "body line-height 1.33 (el 1.33) on <p>"
+   }
+  ]
+ },
+ "/practice@1440": {
+  "checked": 30,
+  "fails": [
+   {
+    "text": "ต้องขออภัยที่คุณแพรวรู้สึกไม่ส",
+    "el": "button.w-full.border.px-5.py-4",
+    "block": "li.",
+    "issue": "body line-height 1.70 (el 1.63) on <li>"
+   },
+   {
+    "text": "ปกติตัวนี้ต้องใช้ต่อเนื่อง 1 เ",
+    "el": "button.w-full.border.px-5.py-4",
+    "block": "li.",
+    "issue": "body line-height 1.70 (el 1.63) on <li>"
+   },
+   {
+    "text": "ถ้าไม่มีใบเสร็จทางเคาน์เตอร์จะ",
+    "el": "button.w-full.border.px-5.py-4",
+    "block": "li.",
+    "issue": "body line-height 1.70 (el 1.63) on <li>"
+   }
+  ]
+ },
+ "/planner@1440": {
+  "checked": 18,
+  "fails": [
+   {
+    "text": "ประเมินตนเอง 1–5 แล้วดูช่องว่า",
+    "el": "span.font-thai",
+    "block": "p.mt-6.max-w-2xl.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ความรู้สินค้า",
+    "el": "span.",
+    "block": "p.font-serif.text-xl.tracking-tight",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "การค้นหาความต้องการลูกค้า",
+    "el": "span.",
+    "block": "p.font-serif.text-xl.tracking-tight",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "การแก้ปัญหาและขอบเขตวิชาชีพ",
+    "el": "span.",
+    "block": "p.font-serif.text-xl.tracking-tight",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "การโค้ชและให้ฟีดแบค",
+    "el": "span.",
+    "block": "p.font-serif.text-xl.tracking-tight",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "มาตรฐานและความสม่ำเสมอ",
+    "el": "span.",
+    "block": "p.font-serif.text-xl.tracking-tight",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   }
+  ]
+ },
+ "/hr@1440": {
+  "checked": 12,
+  "fails": []
+ },
+ "/contact@1440": {
+  "checked": 12,
+  "fails": []
+ },
+ "/x404@1440": {
+  "checked": 17,
+  "fails": [
+   {
+    "text": "ข้อผิดพลาด 404",
+    "el": "span.",
+    "block": "p.font-mono.text-xs.uppercase.tracking-widest2.text-teal",
+    "issue": "font-size 12px; body line-height 1.33 (el 1.33) on <p>"
+   },
+   {
+    "text": "ไม่พบ",
+    "el": "span.",
+    "block": "h1.mt-6.font-serif.text-4xl.font-light.tracking-tight",
+    "issue": "heading line-height 1.00 (el 1.00) on <h1>"
+   },
+   {
+    "text": "หน้าที่คุณต้องการ",
+    "el": "em.text-teal",
+    "block": "h1.mt-6.font-serif.text-4xl.font-light.tracking-tight",
+    "issue": "heading line-height 1.00 (el 1.00) on <h1>"
+   },
+   {
+    "text": "หน้าที่คุณกำลังหาอาจถูกย้ายไปแ",
+    "el": "span.",
+    "block": "p.mt-6.max-w-md.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "กลับหน้าแรก",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 12px"
+   }
+  ]
+ },
+ "/projects/product-knowledge-development-programme@1440": {
+  "checked": 15,
+  "fails": [
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   }
+  ]
+ },
+ "/insights/ld-career-roadmap@1440": {
+  "checked": 47,
+  "fails": [
+   {
+    "text": "โครงสร้างงาน L&D ในองค์กร (CIP",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "ช่องว่างทักษะ: ไทย เทียบเอเชีย",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "ไทย",
+    "el": "span.w-12",
+    "block": "span.w-12",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase"
+   },
+   {
+    "text": "ไทย",
+    "el": "span.w-12",
+    "block": "span.w-12",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase"
+   },
+   {
+    "text": "ไทย",
+    "el": "span.w-12",
+    "block": "span.w-12",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase"
+   },
+   {
+    "text": "ลงมือต่อ",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "เปิด Toolkit",
+    "el": "a.border.border-ink.bg-ink.px-6",
+    "block": "a.border.border-ink.bg-ink.px-6.py-3",
+    "issue": "font-size 12px; letter-spacing 1.2px; text-transform uppercase"
+   },
+   {
+    "text": "ฝึกสถานการณ์",
+    "el": "a.border.border-hairline.px-6.py-3",
+    "block": "a.border.border-hairline.px-6.py-3.font-mono",
+    "issue": "font-size 12px; letter-spacing 1.2px; text-transform uppercase"
+   },
+   {
+    "text": "แหล่งข้อมูล",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "CIPD — Learning and Skills at ",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "ATD — Talent Development Capab",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "CIPD — Profession Map (ความรู้",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "STEMPlus — สิทธิประโยชน์ด้านกา",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "กรมพัฒนาฝีมือแรงงาน (DSD) — พ.",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   }
+  ]
+ },
+ "/@390": {
+  "checked": 16,
+  "fails": [
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   }
+  ]
+ },
+ "/about@390": {
+  "checked": 6,
+  "fails": []
+ },
+ "/projects@390": {
+  "checked": 18,
+  "fails": [
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "กรอบการทำงานที่นำเสนอ",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "กรอบการทำงานที่นำเสนอ",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "กรอบการทำงานที่นำเสนอ",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "กรอบการทำงานที่นำเสนอ",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   }
+  ]
+ },
+ "/toolkit@390": {
+  "checked": 51,
+  "fails": [
+   {
+    "text": "ช่องว่างทักษะ",
+    "el": "span.",
+    "block": "p.mt-3.font-serif.text-xl",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "การอบรม",
+    "el": "span.",
+    "block": "p.mt-3.font-serif.text-xl",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "การประเมิน",
+    "el": "span.",
+    "block": "p.mt-3.font-serif.text-xl",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "เคยนำไปใช้ในการปฏิบัติงาน",
+    "el": "span.",
+    "block": "p.",
+    "issue": "font-size 10px; body line-height 1.43 (el 2.00) on <p>"
+   },
+   {
+    "text": "ใช้จริงในงาน",
+    "el": "span.ml-3.font-thai.text-stone",
+    "block": "p.",
+    "issue": "body line-height 1.43 (el 1.43) on <p>"
+   },
+   {
+    "text": "ตัวอย่างเพื่อประกอบความเข้าใจ",
+    "el": "span.",
+    "block": "p.",
+    "issue": "font-size 10px; body line-height 1.43 (el 2.00) on <p>"
+   },
+   {
+    "text": "ตัวอย่างสมมติ ไม่ใช่ผลที่รายงา",
+    "el": "span.ml-3.font-thai.text-stone",
+    "block": "p.",
+    "issue": "body line-height 1.43 (el 1.43) on <p>"
+   },
+   {
+    "text": "การวิเคราะห์ความต้องการพัฒนา",
+    "el": "span.",
+    "block": "h2.mt-5.font-serif.text-2xl.tracking-tight",
+    "issue": "heading line-height 1.33 (el 1.33) on <h2>"
+   },
+   {
+    "text": "วิเคราะห์ว่าพนักงานต้องพัฒนาทั",
+    "el": "span.",
+    "block": "p.mt-5.text-sm.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ตัวอย่างเพื่อประกอบความเข้าใจ",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "font-size 10px; body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ดูตัวอย่าง",
+    "el": "span.",
+    "block": "article.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "เคยนำไปใช้ในการปฏิบัติงาน",
+    "el": "span.",
+    "block": "span.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "สื่อการสอนและเครื่องมือช่วยทำง",
+    "el": "span.",
+    "block": "h2.mt-5.font-serif.text-2xl.tracking-tight",
+    "issue": "heading line-height 1.33 (el 1.33) on <h2>"
+   },
+   {
+    "text": "สื่อที่พนักงานเรียนแล้วนำไปใช้",
+    "el": "span.",
+    "block": "p.mt-5.text-sm.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "จากประสบการณ์ปฏิบัติงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "font-size 10px; body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ดูตัวอย่าง",
+    "el": "span.",
+    "block": "article.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "คู่มือผู้สอน",
+    "el": "span.",
+    "block": "h2.mt-5.font-serif.text-2xl.tracking-tight",
+    "issue": "heading line-height 1.33 (el 1.33) on <h2>"
+   },
+   {
+    "text": "กำหนดวิธีสอนให้เป็นระบบ ไม่ใช่",
+    "el": "span.",
+    "block": "p.mt-5.text-sm.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "font-size 10px; body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ดูตัวอย่าง",
+    "el": "span.",
+    "block": "article.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "การประเมินทักษะการปฏิบัติจริง",
+    "el": "span.",
+    "block": "h2.mt-5.font-serif.text-2xl.tracking-tight",
+    "issue": "heading line-height 1.33 (el 1.33) on <h2>"
+   },
+   {
+    "text": "ตรวจว่าความรู้ถูกนำไปใช้จริงหร",
+    "el": "span.",
+    "block": "p.mt-5.text-sm.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "font-size 10px; body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ดูตัวอย่าง",
+    "el": "span.",
+    "block": "article.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "แบบประเมินผลการอบรม",
+    "el": "span.",
+    "block": "h2.mt-5.font-serif.text-2xl.tracking-tight",
+    "issue": "heading line-height 1.33 (el 1.33) on <h2>"
+   },
+   {
+    "text": "วัดผลสามระดับ: การเรียนรู้ การ",
+    "el": "span.",
+    "block": "p.mt-5.text-sm.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "font-size 10px; body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ดูตัวอย่าง",
+    "el": "span.",
+    "block": "article.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "แบบติดตามและ Coaching",
+    "el": "span.",
+    "block": "h2.mt-5.font-serif.text-2xl.tracking-tight",
+    "issue": "heading line-height 1.33 (el 1.33) on <h2>"
+   },
+   {
+    "text": "ติดตามว่าพนักงานนำสิ่งที่เรียน",
+    "el": "span.",
+    "block": "p.mt-5.text-sm.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "font-size 10px; body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ดูตัวอย่าง",
+    "el": "span.",
+    "block": "article.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "แบบประเมินความจำเป็นในการอบรม",
+    "el": "span.",
+    "block": "p.font-serif.text-base.leading-snug.tracking-tight",
+    "issue": "body line-height 1.38 (el 1.38) on <p>"
+   },
+   {
+    "text": "แบบประเมินความรู้สินค้า",
+    "el": "span.",
+    "block": "p.font-serif.text-base.leading-snug.tracking-tight",
+    "issue": "body line-height 1.38 (el 1.38) on <p>"
+   },
+   {
+    "text": "แบบประเมินทักษะปฏิบัติ",
+    "el": "span.",
+    "block": "p.font-serif.text-base.leading-snug.tracking-tight",
+    "issue": "body line-height 1.38 (el 1.38) on <p>"
+   },
+   {
+    "text": "รายงานประเมินผลการอบรม",
+    "el": "span.",
+    "block": "p.font-serif.text-base.leading-snug.tracking-tight",
+    "issue": "body line-height 1.38 (el 1.38) on <p>"
+   },
+   {
+    "text": "ผลที่พบ: พนักงานรู้จักสินค้าดี",
+    "el": "span.",
+    "block": "p.mt-4.max-w-2xl.text-base.leading-relaxed.text-ink-soft",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "แบบฝึกหัดจำลอง",
+    "el": "span.",
+    "block": "p.font-mono.text-xs.uppercase.tracking-widest2.text-teal",
+    "issue": "font-size 12px; body line-height 1.33 (el 1.33) on <p>"
+   },
+   {
+    "text": "ลองฝึกสถานการณ์หน้างานแบบเลือก",
+    "el": "span.font-thai.text-stone",
+    "block": "p.mt-4.max-w-xl.font-serif.text-xl.leading-snug",
+    "issue": "body line-height 1.38 (el 1.38) on <p>"
+   },
+   {
+    "text": "แผนที่เส้นทางอาชีพ L&D ในไทย",
+    "el": "span.font-thai.text-stone",
+    "block": "p.mt-4.max-w-xl.font-serif.text-xl.leading-snug",
+    "issue": "body line-height 1.38 (el 1.38) on <p>"
+   },
+   {
+    "text": "อยากเห็นว่าเครื่องมือเหล่านี้เ",
+    "el": "span.font-thai.text-stone",
+    "block": "p.mt-4.max-w-xl.font-serif.text-xl.leading-snug",
+    "issue": "body line-height 1.38 (el 1.38) on <p>"
+   }
+  ]
+ },
+ "/practice@390": {
+  "checked": 24,
+  "fails": [
+   {
+    "text": "ต้องขออภัยที่คุณแพรวรู้สึกไม่ส",
+    "el": "button.w-full.border.px-5.py-4",
+    "block": "li.",
+    "issue": "body line-height 1.70 (el 1.63) on <li>"
+   },
+   {
+    "text": "ปกติตัวนี้ต้องใช้ต่อเนื่อง 1 เ",
+    "el": "button.w-full.border.px-5.py-4",
+    "block": "li.",
+    "issue": "body line-height 1.70 (el 1.63) on <li>"
+   },
+   {
+    "text": "ถ้าไม่มีใบเสร็จทางเคาน์เตอร์จะ",
+    "el": "button.w-full.border.px-5.py-4",
+    "block": "li.",
+    "issue": "body line-height 1.70 (el 1.63) on <li>"
+   }
+  ]
+ },
+ "/planner@390": {
+  "checked": 12,
+  "fails": [
+   {
+    "text": "ประเมินตนเอง 1–5 แล้วดูช่องว่า",
+    "el": "span.font-thai",
+    "block": "p.mt-6.max-w-2xl.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "ความรู้สินค้า",
+    "el": "span.",
+    "block": "p.font-serif.text-xl.tracking-tight",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "การค้นหาความต้องการลูกค้า",
+    "el": "span.",
+    "block": "p.font-serif.text-xl.tracking-tight",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "การแก้ปัญหาและขอบเขตวิชาชีพ",
+    "el": "span.",
+    "block": "p.font-serif.text-xl.tracking-tight",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "การโค้ชและให้ฟีดแบค",
+    "el": "span.",
+    "block": "p.font-serif.text-xl.tracking-tight",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   },
+   {
+    "text": "มาตรฐานและความสม่ำเสมอ",
+    "el": "span.",
+    "block": "p.font-serif.text-xl.tracking-tight",
+    "issue": "body line-height 1.40 (el 1.40) on <p>"
+   }
+  ]
+ },
+ "/hr@390": {
+  "checked": 6,
+  "fails": []
+ },
+ "/contact@390": {
+  "checked": 6,
+  "fails": []
+ },
+ "/x404@390": {
+  "checked": 11,
+  "fails": [
+   {
+    "text": "ข้อผิดพลาด 404",
+    "el": "span.",
+    "block": "p.font-mono.text-xs.uppercase.tracking-widest2.text-teal",
+    "issue": "font-size 12px; body line-height 1.33 (el 1.33) on <p>"
+   },
+   {
+    "text": "ไม่พบ",
+    "el": "span.",
+    "block": "h1.mt-6.font-serif.text-4xl.font-light.tracking-tight",
+    "issue": "heading line-height 1.11 (el 1.11) on <h1>"
+   },
+   {
+    "text": "หน้าที่คุณต้องการ",
+    "el": "em.text-teal",
+    "block": "h1.mt-6.font-serif.text-4xl.font-light.tracking-tight",
+    "issue": "heading line-height 1.11 (el 1.11) on <h1>"
+   },
+   {
+    "text": "หน้าที่คุณกำลังหาอาจถูกย้ายไปแ",
+    "el": "span.",
+    "block": "p.mt-6.max-w-md.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "กลับหน้าแรก",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 12px"
+   }
+  ]
+ },
+ "/projects/product-knowledge-development-programme@390": {
+  "checked": 9,
+  "fails": [
+   {
+    "text": "ประสบการณ์การทำงานจริง",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   },
+   {
+    "text": "ตัวอย่างผลงานสำหรับ Portfolio",
+    "el": "span.",
+    "block": "span.",
+    "issue": "font-size 10px"
+   }
+  ]
+ },
+ "/insights/ld-career-roadmap@390": {
+  "checked": 41,
+  "fails": [
+   {
+    "text": "โครงสร้างงาน L&D ในองค์กร (CIP",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "ช่องว่างทักษะ: ไทย เทียบเอเชีย",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "ไทย",
+    "el": "span.w-12",
+    "block": "span.w-12",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase"
+   },
+   {
+    "text": "ไทย",
+    "el": "span.w-12",
+    "block": "span.w-12",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase"
+   },
+   {
+    "text": "ไทย",
+    "el": "span.w-12",
+    "block": "span.w-12",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase"
+   },
+   {
+    "text": "ลงมือต่อ",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "เปิด Toolkit",
+    "el": "a.border.border-ink.bg-ink.px-6",
+    "block": "a.border.border-ink.bg-ink.px-6.py-3",
+    "issue": "font-size 12px; letter-spacing 1.2px; text-transform uppercase"
+   },
+   {
+    "text": "ฝึกสถานการณ์",
+    "el": "a.border.border-hairline.px-6.py-3",
+    "block": "a.border.border-hairline.px-6.py-3.font-mono",
+    "issue": "font-size 12px; letter-spacing 1.2px; text-transform uppercase"
+   },
+   {
+    "text": "แหล่งข้อมูล",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "CIPD — Learning and Skills at ",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "ATD — Talent Development Capab",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "CIPD — Profession Map (ความรู้",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "STEMPlus — สิทธิประโยชน์ด้านกา",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "กรมพัฒนาฝีมือแรงงาน (DSD) — พ.",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   }
+  ]
+ }
+}

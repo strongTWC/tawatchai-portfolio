@@ -1,0 +1,334 @@
+{
+ "/@1440": {
+  "checked": 15,
+  "fails": []
+ },
+ "/about@1440": {
+  "checked": 12,
+  "fails": []
+ },
+ "/projects@1440": {
+  "checked": 24,
+  "fails": []
+ },
+ "/toolkit@1440": {
+  "checked": 57,
+  "fails": [
+   {
+    "text": "ตัวอย่างเพื่อประกอบความเข้าใจ",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "จากประสบการณ์ปฏิบัติงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   }
+  ]
+ },
+ "/practice@1440": {
+  "checked": 30,
+  "fails": []
+ },
+ "/planner@1440": {
+  "checked": 18,
+  "fails": []
+ },
+ "/hr@1440": {
+  "checked": 12,
+  "fails": []
+ },
+ "/contact@1440": {
+  "checked": 12,
+  "fails": []
+ },
+ "/x404@1440": {
+  "checked": 17,
+  "fails": []
+ },
+ "/projects/product-knowledge-development-programme@1440": {
+  "checked": 15,
+  "fails": []
+ },
+ "/insights/ld-career-roadmap@1440": {
+  "checked": 47,
+  "fails": [
+   {
+    "text": "โครงสร้างงาน L&D ในองค์กร (CIP",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "ช่องว่างทักษะ: ไทย เทียบเอเชีย",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "ไทย",
+    "el": "span.w-12",
+    "block": "span.w-12",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase"
+   },
+   {
+    "text": "ไทย",
+    "el": "span.w-12",
+    "block": "span.w-12",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase"
+   },
+   {
+    "text": "ไทย",
+    "el": "span.w-12",
+    "block": "span.w-12",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase"
+   },
+   {
+    "text": "ลงมือต่อ",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "เปิด Toolkit",
+    "el": "a.border.border-ink.bg-ink.px-6",
+    "block": "a.border.border-ink.bg-ink.px-6.py-3",
+    "issue": "font-size 12px; letter-spacing 1.2px; text-transform uppercase"
+   },
+   {
+    "text": "ฝึกสถานการณ์",
+    "el": "a.border.border-hairline.px-6.py-3",
+    "block": "a.border.border-hairline.px-6.py-3.font-mono",
+    "issue": "font-size 12px; letter-spacing 1.2px; text-transform uppercase"
+   },
+   {
+    "text": "แหล่งข้อมูล",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "CIPD — Learning and Skills at ",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "ATD — Talent Development Capab",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "CIPD — Profession Map (ความรู้",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "STEMPlus — สิทธิประโยชน์ด้านกา",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "กรมพัฒนาฝีมือแรงงาน (DSD) — พ.",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   }
+  ]
+ },
+ "/@390": {
+  "checked": 16,
+  "fails": []
+ },
+ "/about@390": {
+  "checked": 6,
+  "fails": []
+ },
+ "/projects@390": {
+  "checked": 18,
+  "fails": []
+ },
+ "/toolkit@390": {
+  "checked": 51,
+  "fails": [
+   {
+    "text": "ตัวอย่างเพื่อประกอบความเข้าใจ",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "จากประสบการณ์ปฏิบัติงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   },
+   {
+    "text": "วิธีการทำงาน",
+    "el": "span.",
+    "block": "p.mt-3.text-sm.leading-relaxed.text-stone",
+    "issue": "body line-height 1.63 (el 1.63) on <p>"
+   }
+  ]
+ },
+ "/practice@390": {
+  "checked": 24,
+  "fails": []
+ },
+ "/planner@390": {
+  "checked": 12,
+  "fails": []
+ },
+ "/hr@390": {
+  "checked": 6,
+  "fails": []
+ },
+ "/contact@390": {
+  "checked": 6,
+  "fails": []
+ },
+ "/x404@390": {
+  "checked": 11,
+  "fails": []
+ },
+ "/projects/product-knowledge-development-programme@390": {
+  "checked": 9,
+  "fails": []
+ },
+ "/insights/ld-career-roadmap@390": {
+  "checked": 41,
+  "fails": [
+   {
+    "text": "โครงสร้างงาน L&D ในองค์กร (CIP",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "ช่องว่างทักษะ: ไทย เทียบเอเชีย",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "ไทย",
+    "el": "span.w-12",
+    "block": "span.w-12",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase"
+   },
+   {
+    "text": "ไทย",
+    "el": "span.w-12",
+    "block": "span.w-12",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase"
+   },
+   {
+    "text": "ไทย",
+    "el": "span.w-12",
+    "block": "span.w-12",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase"
+   },
+   {
+    "text": "ลงมือต่อ",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "เปิด Toolkit",
+    "el": "a.border.border-ink.bg-ink.px-6",
+    "block": "a.border.border-ink.bg-ink.px-6.py-3",
+    "issue": "font-size 12px; letter-spacing 1.2px; text-transform uppercase"
+   },
+   {
+    "text": "ฝึกสถานการณ์",
+    "el": "a.border.border-hairline.px-6.py-3",
+    "block": "a.border.border-hairline.px-6.py-3.font-mono",
+    "issue": "font-size 12px; letter-spacing 1.2px; text-transform uppercase"
+   },
+   {
+    "text": "แหล่งข้อมูล",
+    "el": "p.font-mono.text-[10px].uppercase.tracking-widest",
+    "block": "p.font-mono.text-[10px].uppercase.tracking-widest.text-teal",
+    "issue": "font-size 10px; letter-spacing 1px; text-transform uppercase; body line-height 1.50 (el 1.50) on <p>"
+   },
+   {
+    "text": "CIPD — Learning and Skills at ",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "ATD — Talent Development Capab",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "CIPD — Profession Map (ความรู้",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "STEMPlus — สิทธิประโยชน์ด้านกา",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   },
+   {
+    "text": "กรมพัฒนาฝีมือแรงงาน (DSD) — พ.",
+    "el": "a.underline.underline-offset-4.hover:text-teal",
+    "block": "li.",
+    "issue": "body line-height 1.43 (el 1.43) on <li>"
+   }
+  ]
+ }
+}

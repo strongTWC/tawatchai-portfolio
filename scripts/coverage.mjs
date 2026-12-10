@@ -27,7 +27,7 @@ const cover = (entries) => {
 report.static.uiDictionary = cover(uiEntries.filter(([k]) => k !== "notFound.titleB"));
 report.static.labelMaps = cover(labelEntries);
 for (const [k, v] of [...uiEntries, ...labelEntries]) report.approvals[v.approval] = (report.approvals[v.approval] || 0) + 1;
-report.draftKeys = uiEntries.filter(([, v]) => v.approval === "draft").map(([k, v]) => ({ key: k, en: v.en, th: v.th }));
+report.draftKeys = uiEntries.filter(([, v]) => v.approval === "D8").map(([k, v]) => ({ key: k, en: v.en, th: v.th }));
 
 // approved V1 table must match exactly (owner approval 2026-12-10)
 const V1 = {
@@ -45,6 +45,13 @@ const termMismatch = labelEntries.filter(([, v]) => V1[v.en] !== v.th).map(([k, 
 const termMissing = Object.keys(V1).filter((en) => !labelEntries.some(([, v]) => v.en === en));
 report.static.approvedTermsExact = { checked: Object.keys(V1).length, mismatch: termMismatch, missingFromMaps: termMissing };
 const N5 = { projects: "ผลงาน", toolkit: "ชุดเครื่องมือ", practice: "ทดลองฝึก", about: "เกี่ยวกับฉัน", contact: "ติดต่อ", hr: "สำหรับ HR · 30 วิ" };
+// P1-R01: the 7 owner-approved copy changes (PR #67 revision, 2026-12-10) must match exactly
+const T7 = { "header.tagline": "ธุรกิจค้าปลีกลักชัวรีและการพัฒนาการเรียนรู้", "skipLink": "ข้ามไปยังเนื้อหาหลัก", "footer.nav": "เมนูส่วนท้าย",
+  "footer.tagline": "ธุรกิจค้าปลีกลักชัวรีและการพัฒนาการเรียนรู้ — พัฒนาความรู้ด้านผลิตภัณฑ์ ทักษะการโค้ช และการสร้างความสัมพันธ์ระยะยาวกับลูกค้า (Clienteling) สำหรับทีมแบรนด์ลักชัวรี",
+  "notFound.titleA": "ไม่พบ", "notFound.titleEm": "หน้าที่คุณต้องการ", "notFound.titleB": "" };
+const uiMap = Object.fromEntries(uiEntries);
+report.static.approvedCopyExact = { checked: 7, mismatch: Object.entries(T7).filter(([k, th]) => !uiMap[k] || uiMap[k].th !== th).map(([k]) => k) };
+report.static.noDraftLeft = uiEntries.filter(([, v]) => v.approval === "draft").map(([k]) => k);
 report.static.n5Exact = Object.entries(N5).filter(([k, th]) => ui.nav[k].th !== th).map(([k]) => k);
 
 // enum keys covered exactly (label maps keyed by every enum value, nothing extra)
