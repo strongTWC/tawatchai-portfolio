@@ -1,0 +1,8 @@
+390 en [{"t":"Prototype in Development","lh":"16px","h":24,"lines":1,"clipX":false,"clipY":false,"outOfTd":false,"tableScroll":false}]
+390 th [{"t":"ต้นแบบที่อยู่ระหว่างการพัฒนา","lh":"22.1px","h":30,"lines":1,"clipX":false,"clipY":false,"outOfTd":false,"tableScroll":false}]
+800 en [{"t":"Prototype in Development","lh":"16px","h":24,"lines":1,"clipX":false,"clipY":false,"outOfTd":false,"tableScroll":false}]
+800 th [{"t":"ต้นแบบที่อยู่ระหว่างการพัฒนา","lh":"22.1px","h":30,"lines":1,"clipX":false,"clipY":false,"outOfTd":false,"tableScroll":false}]
+1024 en [{"t":"Prototype in Development","lh":"16px","h":24,"lines":1,"clipX":false,"clipY":false,"outOfTd":false,"tableScroll":false}]
+1024 th [{"t":"ต้นแบบที่อยู่ระหว่างการพัฒนา","lh":"22.1px","h":30,"lines":1,"clipX":false,"clipY":false,"outOfTd":false,"tableScroll":false}]
+1440 en [{"t":"Prototype in Development","lh":"16px","h":24,"lines":1,"clipX":false,"clipY":false,"outOfTd":false,"tableScroll":false}]
+1440 th [{"t":"ต้นแบบที่อยู่ระหว่างการพัฒนา","lh":"22.1px","h":30,"lines":1,"clipX":false,"clipY":false,"outOfTd":false,"tableScroll":false}]

@@ -1,0 +1,549 @@
+[
+ {
+  "id": "AC-2",
+  "name": "new visitor sees EN everywhere; /practice first view is English",
+  "ok": true,
+  "detail": {
+   "bad": [],
+   "practiceH1": "Practise handling real floor situations"
+  }
+ },
+ {
+  "id": "AC-3",
+  "name": "switch keeps path and hash, no navigation event",
+  "ok": true,
+  "detail": {
+   "before": "http://localhost:3002/toolkit#toolkit-flow",
+   "afterTh": "http://localhost:3002/toolkit#toolkit-flow",
+   "afterEn": "http://localhost:3002/toolkit#toolkit-flow",
+   "marker": 42,
+   "navs": 0
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: practiceMid",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "s1": {
+    "line": "Back",
+    "pressed": 1,
+    "score": "Illustrative · Practice tool|Line 1 of 4|Customer|Choose your reply|Skill: Service Recovery & Empathy|Score for this reply: 2 / 3|What worked|What to adjust|Why"
+   },
+   "sTh": {
+    "pressed": 1,
+    "score": "|1  4||||2 / 3|||",
+    "thai": true
+   },
+   "sEn": {
+    "pressed": 1
+   }
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: practiceResult",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "n1": "2.8 / 3,2.0 / 3,3.0 / 3,3.0 / 3,3.0 / 3",
+   "nTh": "2.8 / 3,2.0 / 3,3.0 / 3,3.0 / 3,3.0 / 3",
+   "nEn": "2.8 / 3,2.0 / 3,3.0 / 3,3.0 / 3,3.0 / 3"
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: planner",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "nums": "2 / target 5 · gap 3,3 / target 5 · gap 2,4 / target 5 · gap 1,5 / target 5,1 / target 5 · gap 4",
+   "numsTh": "2 / target 5 · gap 3,3 / target 5 · gap 2,4 / target 5 · gap 1,5 / target 5,1 / target 5 · gap 4"
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: projectFilter",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "cards1": 12,
+   "cardsTh": 12,
+   "pressed1": "false,true,false,true,true,false,false,false,false",
+   "pressedTh": "false,true,false,true,true,false,false,false,false",
+   "qTh": "guide"
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: hrFilter",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "rows1": 8,
+   "rowsTh": 8,
+   "pr1": "false,true,false,false",
+   "prTh": "false,true,false,false"
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: caseStepper",
+  "ok": false,
+  "detail": {
+   "ok": false
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: skillProof",
+  "ok": true,
+  "detail": {
+   "ok": true
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: roadmapTab",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "sel1": "false,true,false,false,false,true,false,false",
+   "selTh": "false,true,false,false,false,true,false,false"
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: statFlip",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "a1": "true",
+   "aTh": "true",
+   "aEn": "true",
+   "langNow": "th"
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: mobileMenu",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "linkTh": "01\nผลงาน"
+  }
+ },
+ {
+  "id": "AC-5",
+  "name": "persists across reload and new tab; cross-tab sync",
+  "ok": true,
+  "detail": {
+   "afterReload": {
+    "lang": "th",
+    "data": "th"
+   },
+   "newTab": {
+    "lang": "th",
+    "data": "th"
+   },
+   "crossTab": {
+    "lang": "en",
+    "data": "en"
+   },
+   "navTab2": "01PROJECTS"
+  }
+ },
+ {
+  "id": "AC-5",
+  "name": "blocked storage: no error, switch works for the visit",
+  "ok": true,
+  "detail": {
+   "errs": [],
+   "l": {
+    "lang": "th",
+    "data": "th"
+   },
+   "h1": "ฝึกรับมือสถานการณ์หน้างาน"
+  }
+ },
+ {
+  "id": "AC-6",
+  "name": "static scan: Thai text has lang=th, English text in TH mode has lang=en (EN mode compared with baseline)",
+  "ok": true,
+  "detail": {
+   "newIssues": {},
+   "baselineThaiWithoutLang": {
+    "/": 0,
+    "/about": 0,
+    "/projects": 0,
+    "/toolkit": 2,
+    "/practice": 12,
+    "/planner": 0,
+    "/insights/ld-career-roadmap": 14,
+    "/hr": 0,
+    "/contact": 0,
+    "/projects/product-knowledge-development-programme": 0,
+    "/this-page-does-not-exist": 0
+   }
+  }
+ },
+ {
+  "id": "AC-6",
+  "name": "commit sampling: html lang never 'th' while nav text is English (and vice versa)",
+  "ok": true,
+  "detail": {
+   "samples": 26,
+   "mismatch": [],
+   "first": {
+    "lang": "en",
+    "thai": false
+   },
+   "last": {
+    "lang": "th",
+    "thai": true
+   }
+  }
+ },
+ {
+  "id": "AC-7",
+  "name": "no hydration warnings or errors (prod build) for empty/en/th storage",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "AC-9",
+  "name": "header: no overflow or wrap at 1024/1152/1280/1440 in both modes",
+  "ok": true,
+  "detail": {
+   "rows": {
+    "1024 en": {
+     "navScroll": 0,
+     "innerScroll": 0,
+     "logoToNavGap": 7,
+     "navRight": 0,
+     "rows": 1,
+     "maxLinkH": 34,
+     "gap": "24px",
+     "docOverflow": 0
+    },
+    "1024 th": {
+     "navScroll": 0,
+     "innerScroll": 0,
+     "logoToNavGap": 35,
+     "navRight": 0,
+     "rows": 1,
+     "maxLinkH": 34,
+     "gap": "24px",
+     "docOverflow": 0
+    },
+    "1152 en": {
+     "navScroll": 0,
+     "innerScroll": 0,
+     "logoToNavGap": 135,
+     "navRight": 0,
+     "rows": 1,
+     "maxLinkH": 34,
+     "gap": "24px",
+     "docOverflow": 0
+    },
+    "1152 th": {
+     "navScroll": 0,
+     "innerScroll": 0,
+     "logoToNavGap": 163,
+     "navRight": 0,
+     "rows": 1,
+     "maxLinkH": 34,
+     "gap": "24px",
+     "docOverflow": 0
+    },
+    "1280 en": {
+     "navScroll": 0,
+     "innerScroll": 0,
+     "logoToNavGap": 151,
+     "navRight": 0,
+     "rows": 1,
+     "maxLinkH": 34,
+     "gap": "40px",
+     "docOverflow": 0
+    },
+    "1280 th": {
+     "navScroll": 0,
+     "innerScroll": 0,
+     "logoToNavGap": 179,
+     "navRight": 0,
+     "rows": 1,
+     "maxLinkH": 34,
+     "gap": "40px",
+     "docOverflow": 0
+    },
+    "1440 en": {
+     "navScroll": 0,
+     "innerScroll": 0,
+     "logoToNavGap": 151,
+     "navRight": 0,
+     "rows": 1,
+     "maxLinkH": 34,
+     "gap": "40px",
+     "docOverflow": 0
+    },
+    "1440 th": {
+     "navScroll": 0,
+     "innerScroll": 0,
+     "logoToNavGap": 179,
+     "navRight": 0,
+     "rows": 1,
+     "maxLinkH": 34,
+     "gap": "40px",
+     "docOverflow": 0
+    }
+   },
+   "over": []
+  }
+ },
+ {
+  "id": "AC-10",
+  "name": "switcher: 44px targets, focus ring, aria-pressed, keyboard, announcement",
+  "ok": true,
+  "detail": {
+   "390": {
+    "role": "group",
+    "label": "Language / ภาษา",
+    "buttons": [
+     {
+      "t": "EN English",
+      "visible": "EN",
+      "lang": "en",
+      "label": "English",
+      "pressed": "true",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "t": "TH ภาษาไทย",
+      "visible": "TH",
+      "lang": "th",
+      "label": "ภาษาไทย",
+      "pressed": "false",
+      "w": 44,
+      "h": 44
+     }
+    ],
+    "keyboard": {
+     "focused": {
+      "t": "TH",
+      "ring": true
+     },
+     "after": {
+      "pressed": "true",
+      "live": "เลือกภาษาไทยแล้ว",
+      "lang": "th"
+     },
+     "backWithSpace": "en"
+    }
+   },
+   "1440": {
+    "role": "group",
+    "label": "Language / ภาษา",
+    "buttons": [
+     {
+      "t": "EN English",
+      "visible": "EN",
+      "lang": "en",
+      "label": "English",
+      "pressed": "true",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "t": "TH ภาษาไทย",
+      "visible": "TH",
+      "lang": "th",
+      "label": "ภาษาไทย",
+      "pressed": "false",
+      "w": 44,
+      "h": 44
+     }
+    ],
+    "keyboard": {
+     "focused": {
+      "t": "TH",
+      "ring": true
+     },
+     "after": {
+      "pressed": "true",
+      "live": "เลือกภาษาไทยแล้ว",
+      "lang": "th"
+     },
+     "backWithSpace": "en"
+    }
+   }
+  }
+ },
+ {
+  "id": "AC-11",
+  "name": "axe: no new violations vs baseline (EN and TH, 1440 + 390)",
+  "ok": true,
+  "detail": {
+   "390": {
+    "newEn": [],
+    "newTh": [],
+    "baselineCount": 9
+   },
+   "1440": {
+    "newEn": [],
+    "newTh": [],
+    "baselineCount": 9
+   }
+  }
+ },
+ {
+  "id": "AC-14",
+  "name": "PDFs/CV same URLs and same file hashes",
+  "ok": true,
+  "detail": [
+   {
+    "u": "/resume.pdf",
+    "base": {
+     "s": 200,
+     "h": "f984500c5fbdf659"
+    },
+    "new": {
+     "s": 200,
+     "h": "f984500c5fbdf659"
+    },
+    "same": true
+   },
+   {
+    "u": "/work-samples/skincare-30-minute-lesson-plan-v3.pdf",
+    "base": {
+     "s": 200,
+     "h": "e3219d89e7912548"
+    },
+    "new": {
+     "s": 200,
+     "h": "e3219d89e7912548"
+    },
+    "same": true
+   },
+   {
+    "u": "/work-samples/skincare-floor-coaching-guide-v3.pdf",
+    "base": {
+     "s": 200,
+     "h": "dc42edebbdf63a78"
+    },
+    "new": {
+     "s": 200,
+     "h": "dc42edebbdf63a78"
+    },
+    "same": true
+   }
+  ]
+ },
+ {
+  "id": "AC-15",
+  "name": "EN loads no Thai font; TH loads at most 2 Thai woff2",
+  "ok": true,
+  "detail": {
+   "en": [],
+   "th": [
+    "e2e5214eb9ed2ea9.woff2"
+   ]
+  }
+ },
+ {
+  "id": "AC-17",
+  "name": "practice: scripted runs give identical scores EN/TH/baseline",
+  "ok": true,
+  "detail": {
+   "runs": 6,
+   "sample": [
+    "0/0: 3.0 / 3,3.0 / 3,3.0 / 3,3.0 / 3,3.0 / 3",
+    "0/1: 2.0 / 3,2.0 / 3,2.0 / 3,2.0 / 3,2.0 / 3",
+    "0/2: 1.0 / 3,1.0 / 3,1.0 / 3,1.0 / 3,1.0 / 3"
+   ],
+   "diffEn": [],
+   "diffTh": []
+  }
+ },
+ {
+  "id": "AC-17",
+  "name": "planner: fixed ratings give identical gaps and next step EN/TH/baseline",
+  "ok": true,
+  "detail": {
+   "plBase": [
+    "1 / target 4 · gap 3,2 / target 4 · gap 2,3 / target 4 · gap 1,4 / target 4 · on target,5 / target 4 · on target | (gap 3) | Toolkit: Training Presentation & Job Aid | /toolkit",
+    "3 / target 5 · gap 2,3 / target 5 · gap 2,3 / target 5 · gap 2,3 / target 5 · gap 2,3 / target 5 · gap 2 | (gap 2) | Toolkit: Training Presentation & Job Aid | /toolkit",
+    "5 / target 3 · on target,5 / target 3 · on target,5 / target 3 · on target,5 / target 3 · on target,5 / target 3 · on target | none | - | -",
+    "2 / target 4 · gap 2,4 / target 4 · on target,1 / target 4 · gap 3,5 / target 4 · on target,3 / target 4 · gap 1 | (gap 3) | Practice tool: clinic scenario | /practice"
+   ],
+   "plEn": [
+    "1 / target 4 · gap 3,2 / target 4 · gap 2,3 / target 4 · gap 1,4 / target 4 · on target,5 / target 4 · on target | (gap 3) | Toolkit: Training Presentation & Job Aid | /toolkit",
+    "3 / target 5 · gap 2,3 / target 5 · gap 2,3 / target 5 · gap 2,3 / target 5 · gap 2,3 / target 5 · gap 2 | (gap 2) | Toolkit: Training Presentation & Job Aid | /toolkit",
+    "5 / target 3 · on target,5 / target 3 · on target,5 / target 3 · on target,5 / target 3 · on target,5 / target 3 · on target | none | - | -",
+    "2 / target 4 · gap 2,4 / target 4 · on target,1 / target 4 · gap 3,5 / target 4 · on target,3 / target 4 · gap 1 | (gap 3) | Practice tool: clinic scenario | /practice"
+   ],
+   "plTh": [
+    "1 / target 4 · gap 3,2 / target 4 · gap 2,3 / target 4 · gap 1,4 / target 4 · on target,5 / target 4 · on target | (gap 3) | - | /toolkit",
+    "3 / target 5 · gap 2,3 / target 5 · gap 2,3 / target 5 · gap 2,3 / target 5 · gap 2,3 / target 5 · gap 2 | (gap 2) | - | /toolkit",
+    "5 / target 3 · on target,5 / target 3 · on target,5 / target 3 · on target,5 / target 3 · on target,5 / target 3 · on target | none | - | -",
+    "2 / target 4 · gap 2,4 / target 4 · on target,1 / target 4 · gap 3,5 / target 4 · on target,3 / target 4 · gap 1 | (gap 3) | - | /practice"
+   ]
+  }
+ },
+ {
+  "id": "AC-17",
+  "name": "roadmap: TH identical to baseline; EN keeps every baseline number, extras only Gregorian years (OD-4)",
+  "ok": true,
+  "detail": {
+   "tabs": 5,
+   "diffTh": [],
+   "enCheck": [
+    {
+     "tab": 0,
+     "missing": [],
+     "extra": [
+      "2002"
+     ],
+     "ok": true
+    },
+    {
+     "tab": 1,
+     "missing": [],
+     "extra": [
+      "2002"
+     ],
+     "ok": true
+    },
+    {
+     "tab": 2,
+     "missing": [],
+     "extra": [
+      "2002"
+     ],
+     "ok": true
+    },
+    {
+     "tab": 3,
+     "missing": [],
+     "extra": [
+      "2002"
+     ],
+     "ok": true
+    },
+    {
+     "tab": 4,
+     "missing": [],
+     "extra": [
+      "2002",
+      "2023",
+      "2025",
+      "2025",
+      "2002"
+     ],
+     "ok": true
+    }
+   ]
+  }
+ }
+]

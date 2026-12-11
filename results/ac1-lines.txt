@@ -1,0 +1,42 @@
+== / ['390', '800', '1024', '1440']
+  - 10 ปีกับแบรนด์ CHANEL พัฒนาจาก Makeup Specialist สู่ Senior Specialist และรักษาเป้ายอดขายเฉลี่ย 100% ต่อเนื่อง
+  + 10 years with CHANEL, progressing from Makeup Specialist to Senior Specialist.
+== / ['390', '800', '1024', '1440']
+  - Roles, a 12-competency self-assessment, a direction finder and the training-law basics, in one interactive page. Mostly in Thai.
+  + Roles, a 12-competency self-assessment, a direction finder and the training-law basics, in one interactive page. In English and Thai.
+== / ['390', '800', '1024', '1440']
+  - ดูแลและพัฒนาทักษะทีมงานกว่า 30 คน ครอบคลุมพื้นที่ 4 เคาน์เตอร์หลัก เพื่อรักษามาตรฐานการบริการระดับลักชัวรี
+  + Supported coaching and skill development for approximately 30 colleagues.
+== / ['390', '800', '1024', '1440']
+  - ประสบการณ์กว่า 15 ปีในธุรกิจ Luxury Retail & Beauty ตั้งแต่ระดับปฏิบัติการหน้าเคาน์เตอร์จนถึงการพัฒนาทีม
+  + 15+ years in luxury retail and beauty, from front-counter work to team development.
+== / ['390', '800', '1024', '1440']
+  - เชี่ยวชาญการโค้ชชิ่งหน้างาน (On-the-Job Training) ออกแบบคอร์สระยะสั้น และประเมินทักษะการขายจริง
+  + Expertise in on-the-floor coaching (On-the-Job Training), designing short courses and assessing real selling skills.
+== /hr ['390', '800', '1024', '1440']
+  - OJT, shadowing, guided practice and daily debriefs for a team of 30+ across 4 main counters
+  + OJT, shadowing, guided practice and daily debriefs. Supported coaching and skill development for approximately 30 colleagues.
+== /planner ['390', '800', '1024', '1440']
+  - SUMMARY · 10 DECEMBER 2026
+  + SUMMARY · 11 DECEMBER 2026
+== /projects ['390', '800', '1024', '1440']
+  - A long-form self-initiated guide that turns fragrance education into a structured storytelling craft — olfactory families, layering logic and the conversation f
+  + A long-form self-initiated guide that turns fragrance education into a structured storytelling craft — olfactory families, layering logic and the conversation f
+== /projects ['390', '800', '1024', '1440']
+  - Work that moved teams forward
+  + Work built to move teams forward
+== /projects/customer-discovery-training-workshop ['390', '800', '1024', '1440']
+  - A long-form self-initiated guide that turns fragrance education into a structured storytelling craft — olfactory families, layering logic and the conversation f
+  + A long-form self-initiated guide that turns fragrance education into a structured storytelling craft — olfactory families, layering logic and the conversation f
+== /projects/customer-discovery-training-workshop ['390', '800', '1024', '1440']
+  - Peer-reviewed design — developed as a portfolio demonstration, not yet delivered in a company setting
+  + Developed as a portfolio demonstration — not yet delivered in a company setting
+== /projects/ojt-onboarding-coaching-support ['390', '800', '1024', '1440']
+  - New joiners reached independent confidence noticeably faster within the team
+  - A repeatable shadowing and debrief rhythm the team still uses
+  + New joiners received structured support to build confidence in working independently.
+  + A repeatable shadowing and debrief rhythm the team used.
+== /projects/product-knowledge-development-programme ['390', '800', '1024', '1440']
+  - A long-form self-initiated guide that turns fragrance education into a structured storytelling craft — olfactory families, layering logic and the conversation f
+  + A long-form self-initiated guide that turns fragrance education into a structured storytelling craft — olfactory families, layering logic and the conversation f
+roadmap diff hunks: 12 removed lines 35 added 35

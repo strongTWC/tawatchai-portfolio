@@ -1,0 +1,1448 @@
+[
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 100,
+  "run": 0,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 4.02,
+    "fg": "#7d7a76",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 3.92,
+    "fg": "#faf8f5",
+    "bg": "#7d7c7b",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 3.92,
+    "fg": "#7d7c7b",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 100,
+  "run": 1,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 1.96,
+    "fg": "#b6b3af",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 100,
+  "run": 2,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 2.39,
+    "fg": "#a5a29f",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 200,
+  "run": 0,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 3.74,
+    "fg": "#837f7b",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 2.78,
+    "fg": "#faf8f5",
+    "bg": "#979694",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 2.78,
+    "fg": "#979694",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 200,
+  "run": 1,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 3.41,
+    "fg": "#898682",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 2.04,
+    "fg": "#faf8f5",
+    "bg": "#b1b0ae",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 2.04,
+    "fg": "#b1b0ae",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 200,
+  "run": 2,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 3.37,
+    "fg": "#8a8783",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 1.91,
+    "fg": "#faf8f5",
+    "bg": "#b7b6b3",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 1.91,
+    "fg": "#b7b6b3",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 400,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 400,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 400,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 800,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 800,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 800,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 1500,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 1500,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 1500,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 2500,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 2500,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "base",
+  "t": 2500,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 100,
+  "run": 0,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 3.45,
+    "fg": "#898582",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 2.06,
+    "fg": "#faf8f5",
+    "bg": "#b1afad",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 2.06,
+    "fg": "#b1afad",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 100,
+  "run": 1,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 1.62,
+    "fg": "#c8c5c2",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 100,
+  "run": 2,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 1.86,
+    "fg": "#bbb8b4",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 200,
+  "run": 0,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 3.51,
+    "fg": "#878480",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 2.2,
+    "fg": "#faf8f5",
+    "bg": "#aba9a7",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 2.2,
+    "fg": "#aba9a7",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 200,
+  "run": 1,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 3.32,
+    "fg": "#8b8884",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 1.86,
+    "fg": "#faf8f5",
+    "bg": "#bab8b6",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 1.86,
+    "fg": "#bab8b6",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 200,
+  "run": 2,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 3.1,
+    "fg": "#918d8a",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 1.48,
+    "fg": "#faf8f5",
+    "bg": "#d0cecb",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 1.48,
+    "fg": "#d0cecb",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 400,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 400,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 400,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 800,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 800,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 800,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 1500,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 1500,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 1500,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 2500,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 2500,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "en",
+  "t": 2500,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 100,
+  "run": 0,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base > span[lang=\"th\"]",
+    "ratio": 3.6,
+    "fg": "#85827e",
+    "bg": "#faf8f5",
+    "text": "ประสบการณ์ในธุรกิจค้าปลีกลักชัวรีด้าน Clienteling "
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"] > span[lang=\"th\"]",
+    "ratio": 2.46,
+    "fg": "#faf8f5",
+    "bg": "#a1a09e",
+    "text": "ดูผลงาน"
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"] > span[lang=\"th\"]",
+    "ratio": 2.46,
+    "fg": "#a1a09e",
+    "bg": "#faf8f5",
+    "text": "เกี่ยวกับฉัน"
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 100,
+  "run": 1,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base > span[lang=\"th\"]",
+    "ratio": 2.95,
+    "fg": "#94918d",
+    "bg": "#faf8f5",
+    "text": "ประสบการณ์ในธุรกิจค้าปลีกลักชัวรีด้าน Clienteling "
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"] > span[lang=\"th\"]",
+    "ratio": 1.31,
+    "fg": "#faf8f5",
+    "bg": "#dbdad7",
+    "text": "ดูผลงาน"
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"] > span[lang=\"th\"]",
+    "ratio": 1.31,
+    "fg": "#dbdad7",
+    "bg": "#faf8f5",
+    "text": "เกี่ยวกับฉัน"
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 100,
+  "run": 2,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base > span[lang=\"th\"]",
+    "ratio": 2.39,
+    "fg": "#a5a29f",
+    "bg": "#faf8f5",
+    "text": "ประสบการณ์ในธุรกิจค้าปลีกลักชัวรีด้าน Clienteling "
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 200,
+  "run": 0,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base > span[lang=\"th\"]",
+    "ratio": 3.64,
+    "fg": "#85817d",
+    "bg": "#faf8f5",
+    "text": "ประสบการณ์ในธุรกิจค้าปลีกลักชัวรีด้าน Clienteling "
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"] > span[lang=\"th\"]",
+    "ratio": 2.51,
+    "fg": "#faf8f5",
+    "bg": "#a09e9d",
+    "text": "ดูผลงาน"
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"] > span[lang=\"th\"]",
+    "ratio": 2.51,
+    "fg": "#a09e9d",
+    "bg": "#faf8f5",
+    "text": "เกี่ยวกับฉัน"
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 200,
+  "run": 1,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base > span[lang=\"th\"]",
+    "ratio": 4.49,
+    "fg": "#76726e",
+    "bg": "#faf8f5",
+    "text": "ประสบการณ์ในธุรกิจค้าปลีกลักชัวรีด้าน Clienteling "
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 200,
+  "run": 2,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base > span[lang=\"th\"]",
+    "ratio": 4.24,
+    "fg": "#7a7673",
+    "bg": "#faf8f5",
+    "text": "ประสบการณ์ในธุรกิจค้าปลีกลักชัวรีด้าน Clienteling "
+   }
+  ]
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 400,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 400,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 400,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 800,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 800,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 800,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 1500,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 1500,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 1500,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 2500,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 2500,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 1440,
+  "tag": "th",
+  "t": 2500,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 100,
+  "run": 0,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 1.6,
+    "fg": "#c8c6c2",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 100,
+  "run": 1,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 1.6,
+    "fg": "#c9c6c3",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 100,
+  "run": 2,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 1.54,
+    "fg": "#cccac6",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 200,
+  "run": 0,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 2.84,
+    "fg": "#979490",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 1.19,
+    "fg": "#faf8f5",
+    "bg": "#e6e4e1",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 1.19,
+    "fg": "#e6e4e1",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 200,
+  "run": 1,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 2.99,
+    "fg": "#93908c",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 1.35,
+    "fg": "#faf8f5",
+    "bg": "#d9d7d4",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 1.35,
+    "fg": "#d9d7d4",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 200,
+  "run": 2,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 2.92,
+    "fg": "#95928e",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 1.26,
+    "fg": "#faf8f5",
+    "bg": "#dfdedb",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 1.26,
+    "fg": "#dfdedb",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 400,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 400,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 400,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 800,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 800,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 800,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 1500,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 1500,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 1500,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 2500,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 2500,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "base",
+  "t": 2500,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 100,
+  "run": 0,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 2.03,
+    "fg": "#b3b0ad",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 100,
+  "run": 1,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 1.76,
+    "fg": "#c0bdb9",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 100,
+  "run": 2,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 1.75,
+    "fg": "#c0beba",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 200,
+  "run": 0,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 2.91,
+    "fg": "#96928f",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 1.24,
+    "fg": "#faf8f5",
+    "bg": "#e2e0dd",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 1.24,
+    "fg": "#e2e0dd",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 200,
+  "run": 1,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 2.81,
+    "fg": "#989591",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 1.15,
+    "fg": "#faf8f5",
+    "bg": "#eae8e6",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 1.15,
+    "fg": "#eae8e6",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 200,
+  "run": 2,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base",
+    "ratio": 2.69,
+    "fg": "#9c9895",
+    "bg": "#faf8f5",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"]",
+    "ratio": 1.03,
+    "fg": "#faf8f5",
+    "bg": "#f6f4f1",
+    "text": ""
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"]",
+    "ratio": 1.03,
+    "fg": "#f6f4f1",
+    "bg": "#faf8f5",
+    "text": ""
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 400,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 400,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 400,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 800,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 800,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 800,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 1500,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 1500,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 1500,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 2500,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 2500,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "en",
+  "t": 2500,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 100,
+  "run": 0,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base > span[lang=\"th\"]",
+    "ratio": 2.7,
+    "fg": "#9b9894",
+    "bg": "#faf8f5",
+    "text": "ประสบการณ์ในธุรกิจค้าปลีกลักชัวรีด้าน Clienteling "
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"] > span[lang=\"th\"]",
+    "ratio": 1.05,
+    "fg": "#faf8f5",
+    "bg": "#f4f2ef",
+    "text": "ดูผลงาน"
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"] > span[lang=\"th\"]",
+    "ratio": 1.05,
+    "fg": "#f4f2ef",
+    "bg": "#faf8f5",
+    "text": "เกี่ยวกับฉัน"
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 100,
+  "run": 1,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base > span[lang=\"th\"]",
+    "ratio": 2.45,
+    "fg": "#a3a09c",
+    "bg": "#faf8f5",
+    "text": "ประสบการณ์ในธุรกิจค้าปลีกลักชัวรีด้าน Clienteling "
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 100,
+  "run": 2,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base > span[lang=\"th\"]",
+    "ratio": 2.81,
+    "fg": "#989591",
+    "bg": "#faf8f5",
+    "text": "ประสบการณ์ในธุรกิจค้าปลีกลักชัวรีด้าน Clienteling "
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"] > span[lang=\"th\"]",
+    "ratio": 1.14,
+    "fg": "#faf8f5",
+    "bg": "#ebe9e6",
+    "text": "ดูผลงาน"
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"] > span[lang=\"th\"]",
+    "ratio": 1.14,
+    "fg": "#ebe9e6",
+    "bg": "#faf8f5",
+    "text": "เกี่ยวกับฉัน"
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 200,
+  "run": 0,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base > span[lang=\"th\"]",
+    "ratio": 3.5,
+    "fg": "#888480",
+    "bg": "#faf8f5",
+    "text": "ประสบการณ์ในธุรกิจค้าปลีกลักชัวรีด้าน Clienteling "
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"] > span[lang=\"th\"]",
+    "ratio": 2.18,
+    "fg": "#faf8f5",
+    "bg": "#acaaa8",
+    "text": "ดูผลงาน"
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"] > span[lang=\"th\"]",
+    "ratio": 2.18,
+    "fg": "#acaaa8",
+    "bg": "#faf8f5",
+    "text": "เกี่ยวกับฉัน"
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 200,
+  "run": 1,
+  "n": 3,
+  "nodes": [
+   {
+    "target": ".text-base > span[lang=\"th\"]",
+    "ratio": 4.01,
+    "fg": "#7e7a76",
+    "bg": "#faf8f5",
+    "text": "ประสบการณ์ในธุรกิจค้าปลีกลักชัวรีด้าน Clienteling "
+   },
+   {
+    "target": "a[data-testid=\"hero-explore-work-button\"] > span[lang=\"th\"]",
+    "ratio": 3.82,
+    "fg": "#faf8f5",
+    "bg": "#7f7e7d",
+    "text": "ดูผลงาน"
+   },
+   {
+    "target": "a[data-testid=\"hero-about-button\"] > span[lang=\"th\"]",
+    "ratio": 3.82,
+    "fg": "#7f7e7d",
+    "bg": "#faf8f5",
+    "text": "เกี่ยวกับฉัน"
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 200,
+  "run": 2,
+  "n": 1,
+  "nodes": [
+   {
+    "target": ".text-base > span[lang=\"th\"]",
+    "ratio": 4.24,
+    "fg": "#7a7672",
+    "bg": "#faf8f5",
+    "text": "ประสบการณ์ในธุรกิจค้าปลีกลักชัวรีด้าน Clienteling "
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 400,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 400,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 400,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 800,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 800,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 800,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 1500,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 1500,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 1500,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 2500,
+  "run": 0,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 2500,
+  "run": 1,
+  "n": 0,
+  "nodes": []
+ },
+ {
+  "w": 390,
+  "tag": "th",
+  "t": 2500,
+  "run": 2,
+  "n": 0,
+  "nodes": []
+ }
+]
