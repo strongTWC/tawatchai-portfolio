@@ -1,0 +1,5 @@
+EN pick E DIV.border-t border-b border-hairline py-10 "05Key OutcomesEmployees tried the lotion" top=103 h=400 conn=true y=2922
+after TH E DIV.border-t border-b border-hairline py-10 "05ผลลัพธ์หลักพนักงานลองแนะนำโลชั่นต่อด้ว" top=103 h=392 conn=true y=2890
+TH pick X P.mt-4 text-base leading-relaxed text-ink- "ผู้ริเริ่มและเจ้าของโครงการ ริเริ่มแนวทา" top=-26 h=245 conn=true y=2890
+after EN E DIV.border-t border-b border-hairline py-10 "05Key OutcomesEmployees tried the lotion" top=103 h=400 conn=true y=2922
+after EN X P.mt-4 text-base leading-relaxed text-ink- "Project Initiator & Owner. I initiated t" top=-78 h=312 conn=true y=2922

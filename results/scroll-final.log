@@ -1,0 +1,15 @@
+PASS /@1440 y 2424→2477→2424 (2) EN→TH 0 TH→EN 0 (3) round-trip 0 | mid (info) th=-14 back=0 | SPAN:Portfolio Demonstration
+PASS /toolkit@1440 y 2413→2215→2413 (2) EN→TH 1 TH→EN -1 (3) round-trip 0 | mid (info) th=14 back=0 | P:Form layouts
+PASS /about@1440 y 1312→1346→1312 (2) EN→TH 0 TH→EN 0 (3) round-trip 0 | mid (info) th=13 back=0 | DIV:CHANELBeauty Advisor · Makeup 
+PASS /practice@1440 y 229→228→229 (2) EN→TH 0 TH→EN 0 (3) round-trip 0 | mid (info) th=28 back=-474 | P:Scores are practice aids, not 
+PASS /planner@1440 y 658→763→658 (2) EN→TH 1 TH→EN -1 (3) round-trip 0 | mid (info) th=16 back=0 | BUTTON:3With support
+FAIL /projects/skincare-sales-development-initiative@1440 y 2922→2890→2922 (2) EN→TH 0 TH→EN -52 (3) round-trip 0 | mid (info) th=-11 back=0 | DIV:05Key OutcomesEmployees tried 
+PASS /insights/ld-career-roadmap@1440 y 1099→1097→1099 (2) EN→TH 0 TH→EN 0 (3) round-trip 0 | mid (info) th=27 back=0 | LI:Part of operational delivery i
+PASS /@390 y 3659→3723→3659 (2) EN→TH 0 TH→EN 0 (3) round-trip 0 | mid (info) th=42 back=3 | SPAN:Portfolio Demonstration
+PASS /toolkit@390 y 4159→3693→4159 (2) EN→TH 0 TH→EN 0 (3) round-trip 0 | mid (info) th=-69 back=-2909 | DIV:06Coaching & Follow-up Formแบบ
+PASS /about@390 y 1972→1890→1972 (2) EN→TH 0 TH→EN 0 (3) round-trip 0 | mid (info) th=1 back=0 | H2:Key Responsibilities
+PASS /practice@390 y 378→394→378 (2) EN→TH 0 TH→EN 0 (3) round-trip 0 | mid (info) th=11 back=0 | H2:Scenario library
+PASS /planner@390 y 908→869→908 (2) EN→TH 0 TH→EN 0 (3) round-trip 0 | mid (info) th=14 back=0 | SPAN:3
+PASS /projects/skincare-sales-development-initiative@390 y 4468→4141→4468 (2) EN→TH 0 TH→EN 0 (3) round-trip 0 | mid (info) th=-42 back=0 | H2:Key Outcomes
+PASS /insights/ld-career-roadmap@390 y 1493→1421→1493 (2) EN→TH 0 TH→EN 0 (3) round-trip 0 | mid (info) th=24 back=0 | DIV:
+13/14

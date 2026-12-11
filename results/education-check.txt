@@ -1,0 +1,4 @@
+1440 th ["en:Faculty of Arts — English for Business Communication","th:มหาวิทยาลัยเกริก","th:สำเร็จการศึกษา 2013"] warnings: 0
+1440 en ["null:Faculty of Arts — English for Business Communication","null:Krirk University","null:Graduated 2013"] warnings: 0
+390 th ["en:Faculty of Arts — English for Business Communication","th:มหาวิทยาลัยเกริก","th:สำเร็จการศึกษา 2013"] warnings: 0
+390 en ["null:Faculty of Arts — English for Business Communication","null:Krirk University","null:Graduated 2013"] warnings: 0

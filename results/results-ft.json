@@ -90,9 +90,9 @@
  {
   "id": "AC-4",
   "name": "state preserved: caseStepper",
-  "ok": false,
+  "ok": true,
   "detail": {
-   "ok": false
+   "ok": true
   }
  },
  {
@@ -193,7 +193,7 @@
   "name": "commit sampling: html lang never 'th' while nav text is English (and vice versa)",
   "ok": true,
   "detail": {
-   "samples": 26,
+   "samples": 31,
    "mismatch": [],
    "first": {
     "lang": "en",
