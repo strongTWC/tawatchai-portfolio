@@ -6,6 +6,8 @@ import { ModulePreview } from "@/components/sections/module-preview";
 import { AssessmentFormsShowcase } from "@/components/sections/assessment-forms-showcase";
 import { EnOnly, Label, T } from "@/lib/i18n/t";
 import { contentLabel } from "@/i18n/labels";
+import { withEm } from "@/lib/i18n/format";
+import { tx } from "@/i18n/th";
 
 // คำไทยที่เป็นคำอังกฤษอยู่แล้ว (เช่น "Coaching") ต้องระบุ lang="en" (AC-6)
 const thText = (en: string, th: string) => (th === en ? <span lang="en">{th}</span> : th);
@@ -31,6 +33,7 @@ const MODULES = [
     purposeEn: "Identify which skills an employee needs to develop, and why.",
     purposeTh: "วิเคราะห์ว่าพนักงานต้องพัฒนาทักษะด้านใดและเพราะอะไร",
     output: "Individual Skill Gap Report",
+    exampleTh: tx("toolkit.module.01.example"),
     example:
       "A staff member knows the product well but cannot link its benefits to a customer's need. The gap is recommendation and storytelling, not product knowledge.",
   },
@@ -42,11 +45,13 @@ const MODULES = [
     purposeTh: "สื่อที่พนักงานเรียนแล้วนำไปใช้กับลูกค้าได้จริง รวมถึงสื่อสอนความรู้สินค้า เช่น สไลด์อบรมและใบช่วยงาน",
     output: "Learning Materials Library",
     usedInPractice: true,
+    exampleTh: tx("toolkit.module.02.example"),
     example:
       "Product training decks for beauty advisors, made in Thai and English with real product photos and icons. Each deck follows four parts: product knowledge, key selling points, customer benefits, and selling application.",
   },
   {
     index: "03",
+    exampleTh: tx("toolkit.module.03.example"),
     exampleLabel: "How it works",
     en: "Trainer Guide",
     th: "คู่มือผู้สอน",
@@ -57,6 +62,7 @@ const MODULES = [
   },
   {
     index: "04",
+    exampleTh: tx("toolkit.module.04.example"),
     exampleLabel: "How it works",
     en: "Practical Skills Assessment",
     th: "การประเมินทักษะการปฏิบัติจริง",
@@ -68,6 +74,7 @@ const MODULES = [
   },
   {
     index: "05",
+    exampleTh: tx("toolkit.module.05.example"),
     exampleLabel: "How it works",
     en: "Training Evaluation Sheet",
     th: "แบบประเมินผลการอบรม",
@@ -79,6 +86,7 @@ const MODULES = [
   },
   {
     index: "06",
+    exampleTh: tx("toolkit.module.06.example"),
     exampleLabel: "How it works",
     en: "Coaching & Follow-up Form",
     th: "แบบติดตามและ Coaching",
@@ -97,16 +105,27 @@ export default function ToolkitPage() {
       <section data-testid="toolkit-hero" className="pt-28 sm:pt-36 lg:pt-44">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <Reveal>
-            <p className={LABEL}>Toolkit</p>
+            <p className={LABEL}>
+              <T en="Toolkit" th={tx("toolkit.eyebrow")} />
+            </p>
             <h1 className="mt-6 max-w-4xl font-serif text-4xl font-light leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-              Retail Training Assessment & <em className="italic text-teal">Development Toolkit</em>
+              <T
+                en={
+                  <>
+                    Retail Training Assessment & <em className="italic text-teal">Development Toolkit</em>
+                  </>
+                }
+                th={withEm(tx("toolkit.title"), "italic text-teal")}
+              />
             </h1>
             <p lang="th" className="mt-6 max-w-2xl font-thai text-lg leading-relaxed text-stone">
               ระบบเครื่องมือตั้งแต่การค้นหาช่องว่างทักษะ จนถึงการติดตามผลหลังอบรม
             </p>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone">
-              Six connected tools that follow one path: find the skill gap, teach it, assess it,
-              coach it, and check whether it stuck.
+              <T
+                en="Six connected tools that follow one path: find the skill gap, teach it, assess it, coach it, and check whether it stuck."
+                th={tx("toolkit.hero.lead")}
+              />
             </p>
           </Reveal>
         </div>
@@ -115,7 +134,9 @@ export default function ToolkitPage() {
       <section data-testid="toolkit-flow" className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <Reveal>
-            <p className={LABEL}>How the tools connect</p>
+            <p className={LABEL}>
+              <T en="How the tools connect" th={tx("toolkit.flow.label")} />
+            </p>
             <ol className="mt-8 grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-5">
               {FLOW.map((step, i) => (
                 <li key={step.id} className="bg-ivory p-6">
@@ -127,13 +148,21 @@ export default function ToolkitPage() {
               ))}
               <li className="bg-ivory-soft p-6 sm:col-span-2 lg:col-span-1">
                 <span className="font-mono text-xs text-teal">?</span>
-                <p className="mt-3 font-serif text-xl">Gap closed?</p>
+                <p className="mt-3 font-serif text-xl">
+                  <T en="Gap closed?" th={tx("toolkit.flow.gapTitle")} />
+                </p>
                 <p className="mt-2 text-sm leading-relaxed text-stone">
-                  Yes: record the competency as achieved. No: add coaching or re-training, then re-assess.
+                  <T
+                    en="Yes: record the competency as achieved. No: add coaching or re-training, then re-assess."
+                    th={tx("toolkit.flow.gapBody")}
+                  />
                 </p>
-                <p lang="th" className="mt-2 font-thai text-sm leading-relaxed text-stone">
-                  ปิดช่องว่างได้แล้วหรือยัง ถ้ายัง ให้ Coaching หรือฝึกซ้ำ แล้วประเมินใหม่
-                </p>
+                {/* D4: บรรทัดไทยเดิมซ้ำกับสองบรรทัดบนในโหมด TH จึงแสดงเฉพาะโหมด EN */}
+                <EnOnly>
+                  <p lang="th" className="mt-2 font-thai text-sm leading-relaxed text-stone">
+                    ปิดช่องว่างได้แล้วหรือยัง ถ้ายัง ให้ Coaching หรือฝึกซ้ำ แล้วประเมินใหม่
+                  </p>
+                </EnOnly>
               </li>
             </ol>
           </Reveal>
@@ -145,11 +174,17 @@ export default function ToolkitPage() {
           <div className="flex flex-col gap-4 border border-hairline bg-ivory-soft p-6 text-sm text-ink-soft sm:flex-row sm:gap-10">
             <p>
               <span className="font-mono text-[10px] uppercase tracking-widest text-teal"><Label entry={contentLabel.usedInPractice} /></span>
-              <span lang="th" className="ml-3 font-thai text-stone">ใช้จริงในงาน</span>
+              {/* RI-03: โหมด TH ซ่อนบรรทัดที่ซ้ำกับป้าย (D4) */}
+              <EnOnly>
+                <span lang="th" className="ml-3 font-thai text-stone">ใช้จริงในงาน</span>
+              </EnOnly>
             </p>
             <p>
               <span className="font-mono text-[10px] uppercase tracking-widest text-stone"><Label entry={contentLabel.illustrativeExample} /></span>
-              <span lang="th" className="ml-3 font-thai text-stone">ตัวอย่างสมมติ ไม่ใช่ผลที่รายงาน</span>
+              {/* RI-03: โหมด TH แสดงเฉพาะส่วนที่เพิ่มความหมาย (คำจากบรรทัดเดิม) */}
+              <span lang="th" className="ml-3 font-thai text-stone">
+                <T en="ตัวอย่างสมมติ ไม่ใช่ผลที่รายงาน" th="ไม่ใช่ผลที่รายงาน" />
+              </span>
             </p>
           </div>
         </div>
@@ -172,7 +207,15 @@ export default function ToolkitPage() {
                   <p className="mt-5 text-sm leading-relaxed text-ink-soft"><T en={m.purposeEn} th={m.purposeTh} /></p>
                   <EnOnly><p lang="th" className="mt-2 font-thai text-sm leading-relaxed text-stone">{m.purposeTh}</p></EnOnly>
                   <p className="mt-5 border-t border-hairline pt-4 font-mono text-[10px] uppercase tracking-widest text-stone">
-                    Output: {m.output}
+                    <T
+                      en={<>Output: {m.output}</>}
+                      th={
+                        <>
+                          {tx("toolkit.module.outputLabel").replace("{output}", "")}
+                          <span lang="en">{m.output}</span>
+                        </>
+                      }
+                    />
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-stone">
                     <span className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
@@ -187,7 +230,8 @@ export default function ToolkitPage() {
                       />{" "}
                       ·{" "}
                     </span>
-                    {m.example}
+                    {/* RI-02: แปลตัวอย่างทั้งย่อหน้า (ไม่มีป้ายไทยปนในย่อหน้าอังกฤษอีก) */}
+                    <T en={m.example} th={m.exampleTh} />
                   </p>
                   <ModulePreview index={m.index} />
                 </article>
@@ -200,14 +244,21 @@ export default function ToolkitPage() {
       <section data-testid="toolkit-form-gallery" className="pb-20 sm:pb-28">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <Reveal>
-            <p className={LABEL}>Form layouts</p>
-            <h2 className="mt-5 max-w-3xl font-serif text-3xl tracking-tight">Four assessment forms, at a glance</h2>
+            <p className={LABEL}>
+              <T en="Form layouts" th={tx("toolkit.gallery.label")} />
+            </p>
+            <h2 className="mt-5 max-w-3xl font-serif text-3xl tracking-tight">
+              <T en="Four assessment forms, at a glance" th={tx("toolkit.gallery.title")} />
+            </h2>
             <p lang="th" className="mt-2 font-thai text-base text-stone">
               ตัวอย่างหน้าตาแบบฟอร์มประเมิน 4 ใบ (แสดงหน้าแรก) แตะเพื่อเปิดอ่านครบทั้ง 2 หน้า
             </p>
             <AssessmentFormsShowcase />
             <p className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone-light">
-              Sample layouts from the Retail Assessment Toolkit · blank forms, no real data
+              <T
+                en="Sample layouts from the Retail Assessment Toolkit · blank forms, no real data"
+                th={tx("toolkit.gallery.footnote")}
+              />
             </p>
           </Reveal>
         </div>
@@ -216,20 +267,24 @@ export default function ToolkitPage() {
       <section data-testid="toolkit-case-study" className="pb-20 sm:pb-28">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <Reveal className="border border-hairline bg-ivory-soft p-8 md:p-12">
-            <p className={LABEL}>Case study</p>
+            <p className={LABEL}>
+              <T en="Case study" th={tx("toolkit.case.label")} />
+            </p>
             <h2 className="mt-5 max-w-3xl font-serif text-3xl tracking-tight">
-              Improving product knowledge and selling confidence
+              <T en="Improving product knowledge and selling confidence" th={tx("toolkit.case.title")} />
             </h2>
             <p lang="th" className="mt-2 font-thai text-base text-stone">
               จากการรู้ข้อมูลสินค้าแต่ยังแนะนำสินค้าได้ไม่มั่นใจ ไปสู่การพัฒนาที่ครบวงจร
             </p>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-soft">
-              In this example, a staff member knew the product but hesitated when recommending it. The sequence below shows
-              how the six tools were applied in order, from gap analysis to follow-up.
+              <T
+                en="In this example, a staff member knew the product but hesitated when recommending it. The sequence below shows how the six tools were applied in order, from gap analysis to follow-up."
+                th={tx("toolkit.case.lead")}
+              />
             </p>
             <CaseStepper />
             <p className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone-light">
-              Illustrative example · Names anonymised · No results claimed here
+              <T en="Illustrative example · Names anonymised · No results claimed here" th={tx("toolkit.case.footnote")} />
             </p>
           </Reveal>
         </div>
@@ -241,15 +296,19 @@ export default function ToolkitPage() {
             <div>
               <p className={LABEL}><Label entry={contentLabel.illustrativePractice} /></p>
               <p className="mt-4 max-w-xl font-serif text-xl leading-snug tracking-tight sm:text-2xl">
-                Try a retail and clinic practice scenario. <span lang="th" className="font-thai text-stone">ลองฝึกสถานการณ์หน้างานแบบเลือกคำตอบ</span>
+                <T en="Try a retail and clinic practice scenario." th={tx("toolkit.practice.text")} />
+                <EnOnly>
+                  {" "}
+                  <span lang="th" className="font-thai text-stone">ลองฝึกสถานการณ์หน้างานแบบเลือกคำตอบ</span>
+                </EnOnly>
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
               <ArrowButton href="/practice" testId="toolkit-practice-button">
-                Open practice tool
+                <T en="Open practice tool" th={tx("toolkit.practice.btn1")} />
               </ArrowButton>
               <ArrowButton href="/planner" variant="outline" testId="toolkit-planner-button">
-                Skill gap planner
+                <T en="Skill gap planner" th={tx("toolkit.practice.btn2")} />
               </ArrowButton>
             </div>
           </Reveal>
@@ -260,13 +319,15 @@ export default function ToolkitPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <Reveal className="flex flex-col items-start justify-between gap-8 border border-hairline bg-ivory-soft p-8 md:flex-row md:items-center md:p-12">
             <div>
-              <p className={LABEL}>Related article</p>
+              <p className={LABEL}>
+                <T en="Related article" th={tx("toolkit.article.label")} />
+              </p>
               <p className="mt-4 max-w-xl font-serif text-xl leading-snug tracking-tight sm:text-2xl">
-                Where do these tools sit in an L&amp;D career? <span lang="th" className="font-thai text-stone">แผนที่เส้นทางอาชีพ L&amp;D ในไทย</span>
+                <T en="Where do these tools sit in an L&D career?" th={tx("toolkit.article.text")} /> <span lang="th" className="font-thai text-stone">แผนที่เส้นทางอาชีพ L&amp;D ในไทย</span>
               </p>
             </div>
             <ArrowButton href="/insights/ld-career-roadmap" variant="outline" testId="toolkit-article-button">
-              Read the interactive guide
+              <T en="Read the interactive guide" th={tx("toolkit.article.btn")} />
             </ArrowButton>
           </Reveal>
         </div>
@@ -276,13 +337,19 @@ export default function ToolkitPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <Reveal className="flex flex-col items-start justify-between gap-8 border border-hairline bg-ivory-soft p-8 md:flex-row md:items-center md:p-12">
             <div>
-              <p className={LABEL}>Next step</p>
+              <p className={LABEL}>
+                <T en="Next step" th={tx("toolkit.cta.label")} />
+              </p>
               <p className="mt-4 max-w-xl font-serif text-xl leading-snug tracking-tight sm:text-2xl">
-                Want to see how these tools fit your team? <span lang="th" className="font-thai text-stone">อยากเห็นว่าเครื่องมือเหล่านี้เข้ากับทีมของคุณอย่างไร</span>
+                <T en="Want to see how these tools fit your team?" th={tx("toolkit.cta.text")} />
+                <EnOnly>
+                  {" "}
+                  <span lang="th" className="font-thai text-stone">อยากเห็นว่าเครื่องมือเหล่านี้เข้ากับทีมของคุณอย่างไร</span>
+                </EnOnly>
               </p>
             </div>
             <ArrowButton href="/contact" testId="toolkit-contact-button">
-              Start a conversation
+              <T en="Start a conversation" th={tx("toolkit.cta.btn")} />
             </ArrowButton>
           </Reveal>
         </div>

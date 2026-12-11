@@ -2,7 +2,10 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Maximize2, X } from "lucide-react";
-import { EnOnly, T } from "@/lib/i18n/t";
+import { EnOnly, T, useT } from "@/lib/i18n/t";
+import { fill } from "@/lib/i18n/format";
+import { useLang } from "@/lib/i18n/provider";
+import { tx } from "@/i18n/th";
 
 // แบบฟอร์มประเมิน 4 ใบ สร้างด้วย HTML จริง (ไม่ใช่ภาพ) แสดงหน้า 1 เป็น preview และเปิดอ่านครบ 2 หน้าใน modal
 type FormId = "tna" | "knowledge" | "practical" | "evaluation";
@@ -21,6 +24,11 @@ export function AssessmentFormsShowcase() {
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
   const active = FORMS.find((f) => f.id === selected);
+  const { lang } = useLang();
+  const t = useT();
+  const th = lang === "th";
+  // OD-1: เนื้อหาเอกสารในแบบฟอร์มคงภาษาอังกฤษ ระบุ lang="en" ในโหมด TH
+  const docLang = th ? "en" : undefined;
 
   // Relative to the first card so the same offsets work with padded snap points.
   function cardOffsets(gallery: HTMLUListElement) {
@@ -65,7 +73,7 @@ export function AssessmentFormsShowcase() {
       <ul
         ref={galleryRef}
         onScroll={(event) => updatePagination(event.currentTarget)}
-        aria-label="Assessment forms"
+        aria-label={t({ en: "Assessment forms", th: tx("forms.listAria") })}
         className="mt-10 grid gap-3 max-sm:-mx-6 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-6 max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:px-6 max-sm:pb-3 max-sm:pt-1 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"
       >
         {FORMS.map((form) => (
@@ -79,22 +87,22 @@ export function AssessmentFormsShowcase() {
                 lastTrigger.current = e.currentTarget;
                 setSelected(form.id);
               }}
-              aria-label={`Open ${form.titleEn}, 2 pages`}
+              aria-label={th ? fill(tx("forms.openAria"), { titleTh: form.titleTh }) : `Open ${form.titleEn}, 2 pages`}
               className="group block w-full text-left"
             >
               <div className="rounded-[13px] border border-hairline bg-ivory-soft/[0.35] bg-gradient-to-br from-white/75 via-transparent to-white/50 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_3px_11px_rgba(18,18,18,0.05)] backdrop-blur-[7px] transition-colors group-hover:border-teal sm:p-3.5">
-                <div className="relative aspect-[1/1.414] overflow-hidden border border-hairline bg-white" aria-hidden="true">
+                <div className="relative aspect-[1/1.414] overflow-hidden border border-hairline bg-white" aria-hidden="true" lang={docLang}>
                   <div className="pointer-events-none w-[294%] origin-top-left scale-[0.34] select-none p-5">
                     <FormDocument id={form.id} page={1} />
                   </div>
                   <span className="absolute bottom-2 right-2 flex items-center gap-1 bg-ink px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-ivory opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                    <Maximize2 className="h-3 w-3" /> 2 pages
+                    <Maximize2 className="h-3 w-3" /> <T en="2 pages" th={tx("forms.pagesBadge")} />
                   </span>
                 </div>
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-2">
                 <p className="font-serif text-base leading-snug tracking-tight"><T en={form.titleEn} th={form.titleTh} /></p>
-                <span className="shrink-0 font-mono text-[10px] uppercase tracking-widest text-stone">2 pp</span>
+                <span className="shrink-0 font-mono text-[10px] uppercase tracking-widest text-stone"><T en="2 pp" th={tx("forms.pp")} /></span>
               </div>
               <EnOnly><p lang="th" className="font-thai text-xs text-stone">{form.titleTh}</p></EnOnly>
             </button>
@@ -105,12 +113,12 @@ export function AssessmentFormsShowcase() {
         <span aria-hidden="true" className="font-mono text-xs tabular-nums tracking-widest text-stone">
           {String(currentForm + 1).padStart(2, "0")} / {String(FORMS.length).padStart(2, "0")}
         </span>
-        <div role="group" aria-label="Choose an assessment form" className="flex">
+        <div role="group" aria-label={t({ en: "Choose an assessment form", th: tx("forms.dotsAria") })} className="flex">
           {FORMS.map((form, index) => (
             <button
               key={form.id}
               type="button"
-              aria-label={form.titleEn}
+              aria-label={th ? form.titleTh : form.titleEn}
               aria-current={currentForm === index ? "true" : undefined}
               className="grid h-11 w-11 place-items-center"
               onClick={() => goToForm(index)}
@@ -128,7 +136,7 @@ export function AssessmentFormsShowcase() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`${active.code} ${active.titleEn}`}
+          aria-label={th ? fill(tx("forms.dialogAria"), { code: active.code, titleTh: active.titleTh }) : `${active.code} ${active.titleEn}`}
           className="fixed inset-0 z-50 flex items-center justify-center bg-ink-deep/80 p-3 backdrop-blur-sm md:p-6"
           onClick={() => setSelected(null)}
         >
@@ -138,7 +146,7 @@ export function AssessmentFormsShowcase() {
           >
             <div className="flex items-center justify-between border-b border-hairline bg-white px-4 py-3">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-teal">
+                <p lang={docLang} className="font-mono text-[10px] uppercase tracking-widest text-teal">
                   {active.code} · {active.titleEn}
                 </p>
                 <p lang="th" className="font-thai text-xs text-stone">
@@ -149,7 +157,7 @@ export function AssessmentFormsShowcase() {
                 ref={closeRef}
                 type="button"
                 onClick={() => setSelected(null)}
-                aria-label="Close"
+                aria-label={t({ en: "Close", th: tx("forms.close") })}
                 className="p-2 text-stone hover:text-ink"
               >
                 <X className="h-5 w-5" />
@@ -157,7 +165,7 @@ export function AssessmentFormsShowcase() {
             </div>
             <div className="flex-1 space-y-6 overflow-y-auto p-4 md:p-8">
               {([1, 2] as const).map((p) => (
-                <div key={p} className="mx-auto max-w-3xl border border-hairline bg-white p-6 md:p-10">
+                <div key={p} lang={docLang} className="mx-auto max-w-3xl border border-hairline bg-white p-6 md:p-10">
                   <FormDocument id={selected} page={p} />
                 </div>
               ))}

@@ -1,7 +1,10 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { Label, T } from "@/lib/i18n/t";
+import { EnOnly, Label, T } from "@/lib/i18n/t";
+import { fill } from "@/lib/i18n/format";
+import { useLang } from "@/lib/i18n/provider";
+import { tx } from "@/i18n/th";
 import { contentLabel } from "@/i18n/labels";
 
 // Sample previews for the six toolkit cards. Every sample is rebuilt here with a fictional
@@ -42,127 +45,165 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
 
 const BLANK = <span className="text-stone-light">________</span>;
 
-const SAMPLES: Record<string, { title: string; body: ReactNode }> = {
+// โหมด TH: ข้อความจาก register (key preview.*) แยกตาราง/แถวด้วย " · " ตามรูปแบบใน register
+const split = (k: Parameters<typeof tx>[0]) => tx(k).split(" · ");
+const rowsNumbered = (k: Parameters<typeof tx>[0]) =>
+  split(k).map((r) => {
+    const m = r.match(/^(\S+) ([^:]+): (.*)$/);
+    return m ? [m[1], m[2], m[3]] : [r, "", ""];
+  });
+
+function buildSamples(th: boolean): Record<string, { title: string; body: ReactNode }> {
+  return {
   "01": {
-    title: "Individual Skill Gap Report",
+    title: th ? tx("preview.01.title") : "Individual Skill Gap Report",
     body: (
       <>
-        <p className="text-sm text-stone">Staff member: A (anonymised) · Role: Beauty Advisor</p>
+        <p className="text-sm text-stone">{th ? tx("preview.01.meta") : "Staff member: A (anonymised) · Role: Beauty Advisor"}</p>
         <Table
-          head={["Skill", "Observation", "Gap?", "Next step"]}
-          rows={[
-            ["Product knowledge", "Explains the product accurately", "No", "Maintain"],
-            ["Linking benefit to need", "Lists features; does not connect them to what the customer said", "Yes", "Job aid and role-play practice"],
-            ["Closing the conversation", "Not yet observed", "Unknown", "Observe on the floor"],
-          ]}
+          head={th ? split("preview.01.head") : ["Skill", "Observation", "Gap?", "Next step"]}
+          rows={
+            th
+              ? [split("preview.01.r1"), split("preview.01.r2"), split("preview.01.r3")]
+              : [
+                  ["Product knowledge", "Explains the product accurately", "No", "Maintain"],
+                  ["Linking benefit to need", "Lists features; does not connect them to what the customer said", "Yes", "Job aid and role-play practice"],
+                  ["Closing the conversation", "Not yet observed", "Unknown", "Observe on the floor"],
+                ]
+          }
         />
-        <p lang="th" className={`mt-3 text-sm ${TH}`}>รายงานช่องว่างทักษะรายบุคคล ตัวอย่างโครงสร้าง</p>
+        <EnOnly>
+          <p lang="th" className={`mt-3 text-sm ${TH}`}>รายงานช่องว่างทักษะรายบุคคล ตัวอย่างโครงสร้าง</p>
+        </EnOnly>
       </>
     ),
   },
   "02": {
-    title: "Job aid: one page",
+    title: th ? tx("preview.02.title") : "Job aid: one page",
     body: (
       <>
-        <p className="text-sm text-stone">Product: Lumi Serum (fictional) · Fill each box before the session</p>
+        <p className="text-sm text-stone">{th ? tx("preview.02.meta") : "Product: Lumi Serum (fictional) · Fill each box before the session"}</p>
         <div className="mt-4 grid gap-px border border-hairline bg-hairline sm:grid-cols-2">
-          {[
-            ["1 · Product knowledge", "What it is, texture, how to use it, who it suits"],
-            ["2 · Key selling points", "Two or three points, in plain words"],
-            ["3 · Customer benefit", "What changes for her, said in her words"],
-            ["4 · Selling application", "Question to ask, then what to say"],
-          ].map(([h, t]) => (
-            <div key={h} className="bg-white p-4">
+          {(th
+            ? (["preview.02.box1", "preview.02.box2", "preview.02.box3", "preview.02.box4"] as const).map((k) => tx(k).split(" — "))
+            : [
+                ["1 · Product knowledge", "What it is, texture, how to use it, who it suits"],
+                ["2 · Key selling points", "Two or three points, in plain words"],
+                ["3 · Customer benefit", "What changes for her, said in her words"],
+                ["4 · Selling application", "Question to ask, then what to say"],
+              ]
+          ).map(([h, t], i) => (
+            <div key={i} className="bg-white p-4">
               <p className="font-mono text-[10px] uppercase tracking-widest text-teal">{h}</p>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t}</p>
             </div>
           ))}
         </div>
-        <p lang="th" className={`mt-3 text-sm ${TH}`}>ใบช่วยงานหนึ่งหน้า สี่ส่วนตามโครงสร้างสื่ออบรม</p>
+        <EnOnly>
+          <p lang="th" className={`mt-3 text-sm ${TH}`}>ใบช่วยงานหนึ่งหน้า สี่ส่วนตามโครงสร้างสื่ออบรม</p>
+        </EnOnly>
       </>
     ),
   },
   "03": {
-    title: "Trainer guide: 60-minute session plan",
+    title: th ? tx("preview.03.title") : "Trainer guide: 60-minute session plan",
     body: (
       <>
         <Table
-          head={["Minutes", "Part", "Trainer does"]}
-          rows={[
-            ["5", "Introduction", "State the goal and what the learner will do"],
-            ["15", "Product knowledge", "Walk through the job aid"],
-            ["10", "Demonstration", "Show one customer conversation"],
-            ["15", "Guided practice", "Learner tries with prompts"],
-            ["10", "Role-play", "Learner tries without prompts"],
-            ["5", "Knowledge check", "Short questions on the key points"],
-          ]}
+          head={th ? split("preview.03.head") : ["Minutes", "Part", "Trainer does"]}
+          rows={
+            th
+              ? rowsNumbered("preview.03.rows")
+              : [
+                  ["5", "Introduction", "State the goal and what the learner will do"],
+                  ["15", "Product knowledge", "Walk through the job aid"],
+                  ["10", "Demonstration", "Show one customer conversation"],
+                  ["15", "Guided practice", "Learner tries with prompts"],
+                  ["10", "Role-play", "Learner tries without prompts"],
+                  ["5", "Knowledge check", "Short questions on the key points"],
+                ]
+          }
         />
         <p lang="th" className={`mt-3 text-sm ${TH}`}>แผนการสอน 60 นาที ตัวอย่างสมมติ</p>
       </>
     ),
   },
   "04": {
-    title: "Practical skills rubric (one skill)",
+    title: th ? tx("preview.04.title") : "Practical skills rubric (one skill)",
     body: (
       <>
-        <p className="text-sm text-stone">Skill: Needs discovery · Score what you observe, not what you assume</p>
+        <p className="text-sm text-stone">{th ? tx("preview.04.meta") : "Skill: Needs discovery · Score what you observe, not what you assume"}</p>
         <Table
-          head={["Level", "Label", "Observable behaviour"]}
-          rows={[
-            ["1", "Not yet demonstrated", "Does not ask about the customer's need"],
-            ["2", "Developing", "Asks one question, then moves to the product"],
-            ["3", "Competent", "Asks open questions and uses the answer"],
-            ["4", "Advanced", "Checks understanding and adjusts the recommendation"],
-            ["5", "Role model", "Does all of the above and coaches a colleague"],
-            ["N/O", "Not observed", "Excluded, not scored as zero"],
-          ]}
+          head={th ? split("preview.04.head") : ["Level", "Label", "Observable behaviour"]}
+          rows={
+            th
+              ? rowsNumbered("preview.04.rows")
+              : [
+                  ["1", "Not yet demonstrated", "Does not ask about the customer's need"],
+                  ["2", "Developing", "Asks one question, then moves to the product"],
+                  ["3", "Competent", "Asks open questions and uses the answer"],
+                  ["4", "Advanced", "Checks understanding and adjusts the recommendation"],
+                  ["5", "Role model", "Does all of the above and coaches a colleague"],
+                  ["N/O", "Not observed", "Excluded, not scored as zero"],
+                ]
+          }
         />
         <p lang="th" className={`mt-3 text-sm ${TH}`}>เกณฑ์ให้คะแนน 1 ถึง 5 ตามพฤติกรรมที่สังเกตได้</p>
       </>
     ),
   },
   "05": {
-    title: "Training evaluation: three levels",
+    title: th ? tx("preview.05.title") : "Training evaluation: three levels",
     body: (
       <>
         <Table
-          head={["Level", "Question", "Evidence to collect"]}
-          rows={[
-            ["Learning", "Did they learn it?", "Knowledge check result"],
-            ["Application", "Do they use it on the floor?", "Observation with the rubric"],
-            ["Business impact", "Did it affect the business?", "Agreed measure, period, group and comparison"],
-          ]}
+          head={th ? split("preview.05.head") : ["Level", "Question", "Evidence to collect"]}
+          rows={
+            th
+              ? split("preview.05.rows").map((r) => {
+                  const m = r.match(/^([^:]+): (.+?\?) (.*)$/);
+                  return m ? [m[1], m[2], m[3]] : [r, "", ""];
+                })
+              : [
+                  ["Learning", "Did they learn it?", "Knowledge check result"],
+                  ["Application", "Do they use it on the floor?", "Observation with the rubric"],
+                  ["Business impact", "Did it affect the business?", "Agreed measure, period, group and comparison"],
+                ]
+          }
         />
-        <p className="mt-3 text-sm text-stone">No figures are shown. A real report states them with their conditions.</p>
-        <p lang="th" className={`mt-2 text-sm ${TH}`}>วัดผลสามระดับ ไม่แสดงตัวเลขในตัวอย่างนี้</p>
+        <p className="mt-3 text-sm text-stone">
+          {th ? tx("preview.05.note") : "No figures are shown. A real report states them with their conditions."}
+        </p>
+        <EnOnly>
+          <p lang="th" className={`mt-2 text-sm ${TH}`}>วัดผลสามระดับ ไม่แสดงตัวเลขในตัวอย่างนี้</p>
+        </EnOnly>
       </>
     ),
   },
   "06": {
-    title: "Coaching & follow-up record",
+    title: th ? tx("preview.06.title") : "Coaching & follow-up record",
     body: (
       <>
-        <p className="text-sm text-stone">Cycle: Observe → Feedback → Practice → Follow-up → Re-assess</p>
+        <p className="text-sm text-stone">{th ? tx("preview.06.cycle") : "Cycle: Observe → Feedback → Practice → Follow-up → Re-assess"}</p>
         <Table
-          head={["Field", "Entry"]}
-          rows={[
-            ["Date", BLANK],
-            ["Behaviour observed", BLANK],
-            ["Feedback given", BLANK],
-            ["Practice agreed", BLANK],
-            ["Follow-up date", BLANK],
-            ["Re-assessed level", BLANK],
-          ]}
+          head={th ? split("preview.06.head") : ["Field", "Entry"]}
+          rows={(th
+            ? split("preview.06.rows")
+            : ["Date", "Behaviour observed", "Feedback given", "Practice agreed", "Follow-up date", "Re-assessed level"]
+          ).map((f) => [f, BLANK])}
         />
         <p lang="th" className={`mt-3 text-sm ${TH}`}>แบบบันทึก Coaching แบบว่าง ตัวอย่างโครงสร้าง</p>
       </>
     ),
   },
-};
+  };
+}
 
 export function ModulePreview({ index }: { index: string }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const sample = SAMPLES[index];
+  const { lang } = useLang();
+  const th = lang === "th";
+  const sample = buildSamples(th)[index];
   if (!sample) return null;
 
   return (
@@ -174,12 +215,12 @@ export function ModulePreview({ index }: { index: string }) {
       >
         <T
           en={<>Preview sample <span lang="th" className="font-thai normal-case tracking-normal">· ดูตัวอย่าง</span></>}
-          th="ดูตัวอย่าง"
+          th={tx("preview.button")}
         />
       </button>
       <dialog
         ref={ref}
-        aria-label={`Sample: ${sample.title}`}
+        aria-label={th ? fill(tx("preview.dialogAria"), { title: sample.title }) : `Sample: ${sample.title}`}
         onClick={(e) => {
           if (e.target === ref.current) ref.current?.close();
         }}
@@ -199,7 +240,7 @@ export function ModulePreview({ index }: { index: string }) {
               onClick={() => ref.current?.close()}
               className="shrink-0 border border-ink px-3 py-2 font-mono text-[10px] uppercase tracking-widest transition-colors hover:bg-ink hover:text-ivory"
             >
-              Close
+              <T en="Close" th={tx("preview.close")} />
             </button>
           </div>
           <div className="mt-6">{sample.body}</div>

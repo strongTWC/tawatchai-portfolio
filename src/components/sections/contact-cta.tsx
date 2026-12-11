@@ -3,6 +3,9 @@ import { ArrowButton } from "@/components/ui/arrow-button";
 import { Reveal } from "@/components/layout/reveal";
 import { Seasonal } from "@/components/sections/seasonal";
 import { Lantern, MiniSleigh } from "@/components/sections/holiday-art";
+import { T } from "@/lib/i18n/t";
+import { withEm } from "@/lib/i18n/format";
+import { tx } from "@/i18n/th";
 
 export function ContactCta() {
   return (
@@ -14,24 +17,31 @@ export function ContactCta() {
       <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10 sm:py-32 lg:px-16 lg:py-40">
         <SectionHeading
           dark
-          eyebrow="Contact"
+          eyebrow={<T en="Contact" th={tx("home.cta.eyebrow")} />}
           title={
-            <>
-              Let's shape how your teams <em className="italic text-teal">learn</em>
-            </>
+            <T
+              en={
+                <>
+                  Let&apos;s shape how your teams <em className="italic text-teal">learn</em>
+                </>
+              }
+              th={withEm(tx("home.cta.title"), "italic text-teal")}
+            />
           }
         >
           <p className="mt-6 max-w-xl leading-relaxed text-stone-light">
-            Open to conversations about retail training, product knowledge programmes and
-            Learning & Development roles within luxury.
+            <T
+              en="Open to conversations about retail training, product knowledge programmes and Learning & Development roles within luxury."
+              th={tx("home.cta.body")}
+            />
           </p>
         </SectionHeading>
         <Reveal delay={0.1} className="mt-10 flex flex-wrap gap-4">
           <ArrowButton href="/contact" variant="teal" testId="contact-cta-button">
-            Get in touch
+            <T en="Get in touch" th={tx("home.cta.contact")} />
           </ArrowButton>
           <ArrowButton href="/projects" variant="ghost-light" testId="contact-cta-projects-button">
-            See the work
+            <T en="See the work" th={tx("home.cta.work")} />
           </ArrowButton>
         </Reveal>
       </div>
