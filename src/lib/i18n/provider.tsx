@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useLayoutEffect, useSyncExternalStore, type ReactNode } from "react";
 import { DEFAULT_LANG, type Lang } from "./types";
-import { getServerSnapshot, getSnapshot, setLang, subscribe } from "./store";
+import { getServerSnapshot, getSnapshot, restoreAnchor, setLang, subscribe } from "./store";
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void };
 
@@ -17,6 +17,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const html = document.documentElement;
     if (html.lang !== lang) html.lang = lang;
     if (html.dataset.lang !== lang) html.dataset.lang = lang;
+    // RI-01: คืนตำแหน่งเนื้อหาบนจอหลังข้อความและ CSS ของภาษาใหม่มีผลแล้ว
+    restoreAnchor();
   }, [lang]);
 
   return <LanguageContext.Provider value={{ lang, setLang }}>{children}</LanguageContext.Provider>;

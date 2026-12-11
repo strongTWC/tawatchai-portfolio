@@ -9,7 +9,7 @@ export function SectionHeading({
   dark = false,
   children,
 }: {
-  eyebrow: string;
+  eyebrow: ReactNode;
   title: ReactNode;
   className?: string;
   dark?: boolean;

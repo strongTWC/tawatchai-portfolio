@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { EnOnly, T } from "@/lib/i18n/t";
+import { EnOnly, T, useT } from "@/lib/i18n/t";
+import { useLang } from "@/lib/i18n/provider";
+import { tx } from "@/i18n/th";
 
 // Illustrative case: each step restates what the matching toolkit card already says.
 // No figures, durations or results are claimed here.
@@ -72,14 +74,19 @@ export function CaseStepper() {
   }
 
   const step = STEPS[active];
+  const { lang } = useLang();
+  const t = useT();
+  // ชื่อขั้น (TNA, Coaching …) คงภาษาอังกฤษ (stepper.tabs KEEP-EN, D4)
+  const enLang = lang === "th" ? "en" : undefined;
 
   return (
     <div className="mt-8">
       <div
         role="tablist"
-        aria-label="Case study steps"
+        aria-label={t({ en: "Case study steps", th: tx("stepper.aria") })}
         onKeyDown={onKeyDown}
         className="flex flex-wrap gap-2"
+        lang={enLang}
       >
         {STEPS.map((s, i) => {
           const selected = i === active;
@@ -115,9 +122,16 @@ export function CaseStepper() {
         aria-live="polite"
         className="mt-6 border border-hairline bg-white p-6 md:p-8"
       >
-        <p className="font-mono text-[10px] uppercase tracking-widest text-teal">
-          Step {active + 1} of {STEPS.length} · {step.key}
-        </p>
+        {/* O-4: register entry ใหม่ "ขั้นตอนที่ {x} จาก {y}" (รออนุมัติจากเจ้าของ) ชื่อขั้นตอนคงอังกฤษ */}
+        {lang === "th" ? (
+          <p className="font-mono text-[10px] uppercase tracking-widest text-teal">
+            <span lang="th">{`ขั้นตอนที่ ${active + 1} จาก ${STEPS.length}`}</span> · <span lang="en">{step.key}</span>
+          </p>
+        ) : (
+          <p lang={enLang} className="font-mono text-[10px] uppercase tracking-widest text-teal">
+            Step {active + 1} of {STEPS.length} · {step.key}
+          </p>
+        )}
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft"><T en={step.en} th={step.th} /></p>
         <EnOnly>
           <p lang="th" className="mt-3 max-w-2xl font-thai text-base leading-relaxed text-stone">
@@ -131,7 +145,7 @@ export function CaseStepper() {
             disabled={active === 0}
             className="border border-ink px-4 py-2 font-mono text-[10px] uppercase tracking-widest transition-colors hover:bg-ink hover:text-ivory disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Previous
+            <T en="Previous" th={tx("stepper.prev")} />
           </button>
           <button
             type="button"
@@ -139,7 +153,7 @@ export function CaseStepper() {
             disabled={active === last}
             className="border border-ink px-4 py-2 font-mono text-[10px] uppercase tracking-widest transition-colors hover:bg-ink hover:text-ivory disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Next
+            <T en="Next" th={tx("stepper.next")} />
           </button>
         </div>
       </div>

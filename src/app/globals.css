@@ -40,8 +40,13 @@ html[data-lang="th"] :is(p, li, dd, blockquote, td, .leading-relaxed):is(:lang(t
   line-height: 1.7;
 }
 
+/* O-2 (FT03): ป้ายสถานะในตาราง HR เป็นภาษาไทย ใช้ line-height 1.7 เหมือนเนื้อความ (ป้ายสูงขึ้นเฉพาะโหมด TH) */
+html[data-lang="th"] [data-testid="hr-validation"] > span.rounded-full:has(> [lang="th"]) {
+  line-height: 1.7;
+}
+
 /* ป้ายภาษาไทยไม่เล็กกว่า 13px */
-html[data-lang="th"] :is(.text-xs, .text-\[10px\], .text-\[9px\]):is(:lang(th), :has(> [lang="th"])):not(.lang-switch, .lang-switch *) {
+html[data-lang="th"] :is(.text-xs, .text-\[11px\], .text-\[10px\], .text-\[9px\]):is(:lang(th), :has(> [lang="th"])):not(.lang-switch, .lang-switch *) {
   font-size: 13px !important;
 }
 
