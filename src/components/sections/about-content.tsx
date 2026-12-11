@@ -165,7 +165,8 @@ export function AboutContent() {
                   className="flex flex-col gap-2 border-b border-hairline py-8 md:flex-row md:items-baseline md:justify-between"
                 >
                   <div>
-                    <p lang={L("education[].title")} className="flex flex-wrap items-center gap-3 text-base sm:text-lg">
+                    {/* ชื่อคณะ/สาขาภาษาอังกฤษ = ชื่อเฉพาะที่อนุมัติ (education exception) */}
+                    <p lang={th ? "en" : undefined} className="flex flex-wrap items-center gap-3 text-base sm:text-lg">
                       {entry.title}
                     </p>
                     {entry.issuer && (

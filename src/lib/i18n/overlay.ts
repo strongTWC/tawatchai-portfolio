@@ -33,7 +33,8 @@ export const PROFILE_TRANSLATABLE = [
   "careerDirection",
   "employmentHistory[].period",
   "employmentHistory[].note",
-  "education[].title",
+  // education[].title ไม่แปล: ชื่อคณะ/สาขาภาษาอังกฤษเป็นชื่อเฉพาะที่อนุมัติ (Education proper-name exception, GPT QA PR #68)
+  // แสดงอังกฤษพร้อม lang="en" ในโหมด TH; ชื่อมหาวิทยาลัย (issuer) ยังแสดง "มหาวิทยาลัยเกริก"
   "education[].issuer",
   "education[].period",
 ] as const;
