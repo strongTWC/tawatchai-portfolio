@@ -1,0 +1,13 @@
+/* TH-ED01 typography proposal (not in repo). Thai mode, homepage hero H1 only.
+   Keeps the three approved lines on one row each at the two widths where
+   line 3 "การเรียนรู้และพัฒนา" is wider than the column. */
+@media (min-width: 336px) and (max-width: 359.98px) {
+  html[data-lang="th"] [data-testid="home-hero"] h1 {
+    font-size: calc((100vw - 3rem) / 8.65); /* 33.3px @336 → 35.95px @359 (was 36px) */
+  }
+}
+@media (min-width: 1024px) and (max-width: 1039.98px) {
+  html[data-lang="th"] [data-testid="home-hero"] h1 {
+    font-size: 5.75vw; /* 58.9px @1024 → 59.7px @1039 (was 60px) */
+  }
+}

@@ -1,0 +1,408 @@
+[
+ {
+  "route": "/",
+  "w": 1440,
+  "before": {
+   "y": 2424,
+   "top": 0,
+   "mid": -694,
+   "tag": "SPAN:Portfolio Demonstration"
+  },
+  "th": {
+   "y": 2477,
+   "top": 0,
+   "depth": 0,
+   "mid": -708
+  },
+  "backEn": {
+   "y": 2424,
+   "top": 0,
+   "depth": 0,
+   "mid": -694
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": 0,
+  "midDriftTh": -14,
+  "midDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/toolkit",
+  "w": 1440,
+  "before": {
+   "y": 2413,
+   "top": 0,
+   "mid": 288,
+   "tag": "P:Form layouts"
+  },
+  "th": {
+   "y": 2215,
+   "top": 1,
+   "depth": 0,
+   "mid": 302
+  },
+  "backEn": {
+   "y": 2413,
+   "top": 0,
+   "depth": 0,
+   "mid": 288
+  },
+  "anchorDriftTh": 1,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": -1,
+  "midDriftTh": 14,
+  "midDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/about",
+  "w": 1440,
+  "before": {
+   "y": 1312,
+   "top": 0,
+   "mid": 346,
+   "tag": "DIV:CHANELBeauty Advisor · Makeup "
+  },
+  "th": {
+   "y": 1346,
+   "top": 0,
+   "depth": 0,
+   "mid": 359
+  },
+  "backEn": {
+   "y": 1312,
+   "top": 0,
+   "depth": 0,
+   "mid": 346
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": 0,
+  "midDriftTh": 13,
+  "midDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/practice",
+  "w": 1440,
+  "before": {
+   "y": 229,
+   "top": 0,
+   "mid": 428,
+   "tag": "P:Scores are practice aids, not "
+  },
+  "th": {
+   "y": 228,
+   "top": 0,
+   "depth": 0,
+   "mid": 456
+  },
+  "backEn": {
+   "y": 229,
+   "top": 0,
+   "depth": 0,
+   "mid": -46
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": 0,
+  "midDriftTh": 28,
+  "midDriftBack": -474,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/planner",
+  "w": 1440,
+  "before": {
+   "y": 658,
+   "top": 0,
+   "mid": 423,
+   "tag": "BUTTON:3With support"
+  },
+  "th": {
+   "y": 763,
+   "top": 1,
+   "depth": 0,
+   "mid": 439
+  },
+  "backEn": {
+   "y": 658,
+   "top": 0,
+   "depth": 0,
+   "mid": 423
+  },
+  "anchorDriftTh": 1,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": -1,
+  "midDriftTh": 16,
+  "midDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/projects/skincare-sales-development-initiative",
+  "w": 1440,
+  "before": {
+   "y": 2922,
+   "top": 0,
+   "mid": 410,
+   "tag": "DIV:05Key OutcomesEmployees tried "
+  },
+  "th": {
+   "y": 2890,
+   "top": 0,
+   "depth": 0,
+   "mid": 399
+  },
+  "backEn": {
+   "y": 2922,
+   "top": 0,
+   "depth": 0,
+   "mid": 410
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": -52,
+  "midDriftTh": -11,
+  "midDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": false
+ },
+ {
+  "route": "/insights/ld-career-roadmap",
+  "w": 1440,
+  "before": {
+   "y": 1099,
+   "top": 0,
+   "mid": 361,
+   "tag": "LI:Part of operational delivery i"
+  },
+  "th": {
+   "y": 1097,
+   "top": 0,
+   "depth": 0,
+   "mid": 388
+  },
+  "backEn": {
+   "y": 1099,
+   "top": 0,
+   "depth": 0,
+   "mid": 361
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": 0,
+  "midDriftTh": 27,
+  "midDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/",
+  "w": 390,
+  "before": {
+   "y": 3659,
+   "top": 0,
+   "mid": 273,
+   "tag": "SPAN:Portfolio Demonstration"
+  },
+  "th": {
+   "y": 3723,
+   "top": 0,
+   "depth": 0,
+   "mid": 315
+  },
+  "backEn": {
+   "y": 3659,
+   "top": 0,
+   "depth": 0,
+   "mid": 276
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": 0,
+  "midDriftTh": 42,
+  "midDriftBack": 3,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/toolkit",
+  "w": 390,
+  "before": {
+   "y": 4159,
+   "top": 0,
+   "mid": 393,
+   "tag": "DIV:06Coaching & Follow-up Formแบบ"
+  },
+  "th": {
+   "y": 3693,
+   "top": 0,
+   "depth": 0,
+   "mid": 324
+  },
+  "backEn": {
+   "y": 4159,
+   "top": 0,
+   "depth": 0,
+   "mid": -2516
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": 0,
+  "midDriftTh": -69,
+  "midDriftBack": -2909,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/about",
+  "w": 390,
+  "before": {
+   "y": 1972,
+   "top": 0,
+   "mid": 218,
+   "tag": "H2:Key Responsibilities"
+  },
+  "th": {
+   "y": 1890,
+   "top": 0,
+   "depth": 0,
+   "mid": 219
+  },
+  "backEn": {
+   "y": 1972,
+   "top": 0,
+   "depth": 0,
+   "mid": 218
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": 0,
+  "midDriftTh": 1,
+  "midDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/practice",
+  "w": 390,
+  "before": {
+   "y": 378,
+   "top": 0,
+   "mid": 426,
+   "tag": "H2:Scenario library"
+  },
+  "th": {
+   "y": 394,
+   "top": 0,
+   "depth": 0,
+   "mid": 437
+  },
+  "backEn": {
+   "y": 378,
+   "top": 0,
+   "depth": 0,
+   "mid": 426
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": 0,
+  "midDriftTh": 11,
+  "midDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/planner",
+  "w": 390,
+  "before": {
+   "y": 908,
+   "top": 0,
+   "mid": 428,
+   "tag": "SPAN:3"
+  },
+  "th": {
+   "y": 869,
+   "top": 0,
+   "depth": 0,
+   "mid": 442
+  },
+  "backEn": {
+   "y": 908,
+   "top": 0,
+   "depth": 0,
+   "mid": 428
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": 0,
+  "midDriftTh": 14,
+  "midDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/projects/skincare-sales-development-initiative",
+  "w": 390,
+  "before": {
+   "y": 4468,
+   "top": 0,
+   "mid": 429,
+   "tag": "H2:Key Outcomes"
+  },
+  "th": {
+   "y": 4141,
+   "top": 0,
+   "depth": 0,
+   "mid": 387
+  },
+  "backEn": {
+   "y": 4468,
+   "top": 0,
+   "depth": 0,
+   "mid": 429
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": 0,
+  "midDriftTh": -42,
+  "midDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ },
+ {
+  "route": "/insights/ld-career-roadmap",
+  "w": 390,
+  "before": {
+   "y": 1493,
+   "top": 0,
+   "mid": 316,
+   "tag": "DIV:"
+  },
+  "th": {
+   "y": 1421,
+   "top": 0,
+   "depth": 0,
+   "mid": 340
+  },
+  "backEn": {
+   "y": 1493,
+   "top": 0,
+   "depth": 0,
+   "mid": 316
+  },
+  "anchorDriftTh": 0,
+  "anchorDriftBack": 0,
+  "backSwitchDrift": 0,
+  "midDriftTh": 24,
+  "midDriftBack": 0,
+  "jumpedToTop": false,
+  "ok": true
+ }
+]
