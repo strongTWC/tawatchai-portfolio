@@ -362,6 +362,13 @@ const htmlLang = (page) => page.evaluate(() => ({ lang: document.documentElement
     const ctx = await ctxWith(mode, { w }); const page = await ctx.newPage(); const set = {};
     for (const r of routes) {
       await page.goto(base + r, { waitUntil: "networkidle" }); await page.waitForTimeout(200);
+      // AC-11 measures settled contrast. RI-06 separately samples motion.
+      // Keep the existing startup window, then wait for finite animations
+      // (including delays) to finish on both baseline and candidate.
+      await page.waitForFunction(() => document.getAnimations().every(anim => {
+        if (!anim.pending && anim.playState !== "running") return true;
+        return anim.effect?.getComputedTiming().endTime === Infinity;
+      }), undefined, { polling: "raf", timeout: 10000 });
       const a = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
       for (const v of a.violations) set[`${r}@${w} ${v.id}`] = v.nodes.length;
     }
