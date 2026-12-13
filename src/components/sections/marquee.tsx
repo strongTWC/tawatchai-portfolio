@@ -2,25 +2,27 @@
 
 import { useState } from "react";
 import { useHolidaySeason } from "@/lib/season";
+import { T } from "@/lib/i18n/t";
+import { tx } from "@/i18n/th";
 import { LightSegment, ParadeTile, ReindeerIcon, SnowflakeIcon } from "@/components/sections/holiday-art";
 
 const ITEMS = [
-  "15+ Years in High-End Retail",
-  "10 Years at CHANEL",
-  "Onboarding & OJT Design",
-  "Curriculum Design",
-  "Product Knowledge Training",
-  "Coaching & Facilitation",
-  "Question Bank Design",
+  { en: "15+ Years in High-End Retail", th: tx("home.marquee.1") },
+  { en: "10 Years at CHANEL", th: tx("home.marquee.2") },
+  { en: "Onboarding & OJT Design", th: tx("home.marquee.3") },
+  { en: "Curriculum Design", th: tx("home.marquee.4") },
+  { en: "Product Knowledge Training", th: tx("home.marquee.5") },
+  { en: "Coaching & Facilitation", th: tx("home.marquee.6") },
+  { en: "Question Bank Design", th: tx("home.marquee.7") },
 ];
 
 function Row({ hidden = false, xmas = false }: { hidden?: boolean; xmas?: boolean }) {
   return (
     <div aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
       {ITEMS.map((item, i) => (
-        <span key={item} className="flex items-center">
+        <span key={item.en} className="flex items-center">
           <span className="whitespace-nowrap font-serif text-sm uppercase tracking-[0.2em] text-stone sm:text-base">
-            {item}
+            <T en={item.en} th={item.th} />
           </span>
           {xmas ? (
             <span className="mx-8 text-gold">{i % 2 === 0 ? <ReindeerIcon /> : <SnowflakeIcon />}</span>
@@ -74,7 +76,7 @@ export function RibbonMarquee() {
         aria-pressed={paused}
         className="absolute right-4 top-1/2 -translate-y-1/2 bg-ivory-soft px-2 py-1 font-mono text-[11px] uppercase tracking-widest text-stone hover:text-ink"
       >
-        {paused ? "Play" : "Pause"}
+        {paused ? <T en="Play" th={tx("home.marquee.play")} /> : <T en="Pause" th={tx("home.marquee.pause")} />}
       </button>
     </section>
   );

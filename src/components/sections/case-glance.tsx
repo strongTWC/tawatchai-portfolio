@@ -1,13 +1,18 @@
+"use client";
+
 import { Reveal } from "@/components/layout/reveal";
+import { T, useT } from "@/lib/i18n/t";
+import { useLang } from "@/lib/i18n/provider";
+import { tx } from "@/i18n/th";
 import type { CaseStudy } from "@/types/project";
 
 // สรุป case แบบ 3 ช่องสำหรับคน scan: ปัญหา → สิ่งที่ทำ → สิ่งที่เปลี่ยน
 // เนื้อหามาจาก caseStudy.glance ซึ่งย่อจาก case เดิม (รายละเอียดเต็มยังอยู่ด้านล่าง)
 
 const STEPS = [
-  { key: "problem", label: "The problem" },
-  { key: "action", label: "What I did" },
-  { key: "change", label: "What changed" },
+  { key: "problem", label: "The problem", th: tx("glance.problem") },
+  { key: "action", label: "What I did", th: tx("glance.action") },
+  { key: "change", label: "What changed", th: tx("glance.change") },
 ] as const;
 
 // ภาพประกอบเล็กหัวช่อง ตาม mockup ที่อนุมัติ (ตกแต่งอย่างเดียว aria-hidden)
@@ -58,15 +63,20 @@ const ILLUSTRATIONS: Record<"action" | "change", React.ReactNode> = {
 
 export function CaseGlance({
   glance,
+  glanceLang = "en",
   showTargetLabel = false,
 }: {
   glance: NonNullable<CaseStudy["glance"]>;
+  /** ภาษาจริงของเนื้อหา glance (จาก overlay) */
+  glanceLang?: "en" | "th";
   showTargetLabel?: boolean;
 }) {
+  const t = useT();
+  const { lang } = useLang();
   return (
     <Reveal delay={0.04} className="mt-10">
-      <section data-testid="case-glance" aria-label="Case at a glance">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-teal">At a glance</p>
+      <section data-testid="case-glance" aria-label={t({ en: "Case at a glance", th: tx("glance.aria") })}>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-teal"><T en="At a glance" th={tx("glance.eyebrow")} /></p>
         <ol className="mt-4 grid grid-cols-1 border border-hairline bg-ivory-soft md:grid-cols-3">
           {STEPS.map((step, i) => (
             <li
@@ -83,11 +93,11 @@ export function CaseGlance({
                 <span className="font-mono text-xs text-teal" aria-hidden>
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h2 className="font-serif text-xl tracking-tight sm:text-2xl">{step.label}</h2>
+                <h2 className="font-serif text-xl tracking-tight sm:text-2xl"><T en={step.label} th={step.th} /></h2>
               </div>
-              <ul className="mt-4 space-y-2.5">
-                {glance[step.key].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
+              <ul className="mt-4 space-y-2.5" lang={lang === "th" ? glanceLang : undefined}>
+                {glance[step.key].map((item, j) => (
+                  <li key={`${step.key}-${j}`} className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
                     <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-teal" aria-hidden />
                     {item}
                   </li>
@@ -96,7 +106,7 @@ export function CaseGlance({
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-xs text-stone">Summary of the full case study below.</p>
+        <p className="mt-3 text-xs text-stone"><T en="Summary of the full case study below." th={tx("glance.footnote")} /></p>
       </section>
     </Reveal>
   );

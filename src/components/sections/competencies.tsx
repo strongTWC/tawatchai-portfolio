@@ -3,11 +3,16 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/layout/reveal";
 import { TagEvidence } from "@/components/sections/tag-evidence";
 import { cn } from "@/lib/utils";
+import { T } from "@/lib/i18n/t";
+import { withEm } from "@/lib/i18n/format";
+import { tx } from "@/i18n/th";
 
 const CELLS = [
   {
     index: "01",
     title: "Luxury Retail",
+    titleTh: tx("home.comp.01.title"),
+    bodyTh: tx("home.comp.01.body"),
     icon: Sparkles,
     span: "md:col-span-8",
     tone: "bg-white",
@@ -17,6 +22,8 @@ const CELLS = [
   {
     index: "02",
     title: "Product Training",
+    titleTh: tx("home.comp.02.title"),
+    bodyTh: tx("home.comp.02.body"),
     icon: BookOpen,
     span: "md:col-span-4",
     tone: "bg-ivory-soft",
@@ -26,6 +33,8 @@ const CELLS = [
   {
     index: "03",
     title: "Coaching & Facilitation",
+    titleTh: tx("home.comp.03.title"),
+    bodyTh: tx("home.comp.03.body"),
     icon: Users,
     span: "md:col-span-4",
     tone: "bg-white",
@@ -35,6 +44,8 @@ const CELLS = [
   {
     index: "04",
     title: "Learning Development",
+    titleTh: tx("home.comp.04.title"),
+    bodyTh: tx("home.comp.04.body"),
     icon: GraduationCap,
     span: "md:col-span-8",
     tone: "bg-white",
@@ -48,11 +59,16 @@ export function Competencies() {
     <section data-testid="competencies-section" className="pb-24 sm:pb-32 lg:pb-40">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
         <SectionHeading
-          eyebrow="Core Competencies"
+          eyebrow={<T en="Core Competencies" th={tx("home.comp.eyebrow")} />}
           title={
-            <>
-              Four disciplines, one <em className="italic text-teal">standard of craft</em>
-            </>
+            <T
+              en={
+                <>
+                  Four disciplines, one <em className="italic text-teal">standard of craft</em>
+                </>
+              }
+              th={withEm(tx("home.comp.title"), "italic text-teal")}
+            />
           }
         />
         <Reveal delay={0.1} className="mt-14">
@@ -74,8 +90,8 @@ export function Competencies() {
                     <span className="font-mono text-xs text-stone-light">{cell.index}</span>
                   </div>
                   <div className="mt-10">
-                    <h3 className="font-serif text-2xl tracking-tight">{cell.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-stone">{cell.body}</p>
+                    <h3 className="font-serif text-2xl tracking-tight"><T en={cell.title} th={cell.titleTh} /></h3>
+                    <p className="mt-3 text-sm leading-relaxed text-stone"><T en={cell.body} th={cell.bodyTh} /></p>
                     <TagEvidence tags={cell.tags} />
                   </div>
                 </div>

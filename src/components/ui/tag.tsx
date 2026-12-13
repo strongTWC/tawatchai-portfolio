@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import type { ProjectType } from "@/types/project";
-import { Label } from "@/lib/i18n/t";
+import { Label, T } from "@/lib/i18n/t";
+import { tx } from "@/i18n/th";
 import { projectTypeLabel } from "@/i18n/labels";
 
 const TYPE_STYLES: Record<ProjectType, string> = {
@@ -49,7 +50,7 @@ export function PlaceholderChip({ className }: { className?: string }) {
         className
       )}
     >
-      Placeholder
+      <T en="Placeholder" th={tx("tag.placeholder")} />
     </span>
   );
 }

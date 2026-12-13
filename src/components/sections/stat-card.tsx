@@ -1,12 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { useLang } from "@/lib/i18n/provider";
+import { T } from "@/lib/i18n/t";
+import { tx } from "@/i18n/th";
+import type { Localized } from "@/lib/i18n/types";
 
 type Props = {
   value: string;
-  label: string;
-  note: string;
-  back: string;
+  label: Localized;
+  note: Localized;
+  back: Localized;
 };
 
 // สลับความโปร่งใสที่กึ่งกลางการพลิก (250ms) เป็นตัวสำรองถ้าเบราว์เซอร์ไม่รองรับ backface-visibility
@@ -16,6 +20,12 @@ const SWAP = "transition-opacity duration-0 delay-[250ms] motion-reduce:delay-0"
 // Both faces share one grid cell, so the card height follows the taller face.
 export function StatCard({ value, label, note, back }: Props) {
   const [flipped, setFlipped] = useState(false);
+  const { lang } = useLang();
+  const th = lang === "th";
+  const l = label[lang];
+  const state = th
+    ? (flipped ? tx("home.highlights.card.ariaOpen") : tx("home.highlights.card.ariaClosed")).replace("{label}", l)
+    : `${l}. ${flipped ? "Showing background details" : "Press to show background details"}`;
 
   const canHover = () =>
     typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches;
@@ -25,7 +35,7 @@ export function StatCard({ value, label, note, back }: Props) {
       type="button"
       data-testid="highlight-cell"
       aria-pressed={flipped}
-      aria-label={`${label}. ${flipped ? "Showing background details" : "Press to show background details"}`}
+      aria-label={state}
       onMouseEnter={() => canHover() && setFlipped(true)}
       onMouseLeave={() => canHover() && setFlipped(false)}
       onBlur={() => setFlipped(false)}
@@ -45,22 +55,22 @@ export function StatCard({ value, label, note, back }: Props) {
           className={`relative col-start-1 row-start-1 block bg-ivory p-8 [backface-visibility:hidden] [-webkit-backface-visibility:hidden] lg:p-10 ${SWAP} ${flipped ? "opacity-0" : "opacity-100"}`}
         >
           <span className="block font-serif text-4xl font-light tracking-tight text-ink lg:text-5xl">
-            {value}
+            <T en={value} th={value} />
           </span>
           <span className="mt-4 block font-mono text-[10px] uppercase tracking-widest text-ink">
-            {label}
+            {l}
           </span>
-          <span className="mt-2 block text-sm leading-relaxed text-stone">{note}</span>
+          <span className="mt-2 block text-sm leading-relaxed text-stone">{note[lang]}</span>
         </span>
         <span
           aria-hidden={!flipped}
-          lang="th"
+          lang={lang}
           className={`relative col-start-1 row-start-1 block bg-teal p-8 text-ivory [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)] lg:p-10 ${SWAP} ${flipped ? "opacity-100" : "opacity-0"}`}
         >
           <span className="block font-mono text-[10px] uppercase tracking-widest text-ivory/70">
-            {label}
+            {l}
           </span>
-          <span className="mt-4 block font-thai text-sm leading-relaxed">{back}</span>
+          <span className={`mt-4 block text-sm leading-relaxed${th ? " font-thai" : ""}`}>{back[lang]}</span>
         </span>
       </span>
     </button>

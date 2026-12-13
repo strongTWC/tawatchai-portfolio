@@ -5,10 +5,14 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { MaskedLines, EASE } from "@/components/layout/reveal";
 import { ArrowButton } from "@/components/ui/arrow-button";
+import { T, useT } from "@/lib/i18n/t";
+import { withEm } from "@/lib/i18n/format";
+import { tx } from "@/i18n/th";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const t = useT();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -36,7 +40,7 @@ export function Hero() {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-teal" />
             </span>
             <span className="font-mono text-[10px] uppercase tracking-widest text-stone">
-              Transitioning into Learning & Development
+              <T en="Transitioning into Learning & Development" th={tx("home.hero.pill")} />
             </span>
           </motion.div>
 
@@ -45,11 +49,17 @@ export function Hero() {
               delay={0.25}
               lineClassName="pb-1"
               lines={[
-                "Luxury Retail",
-                <>
-                  and <em className="italic text-teal">Learning</em>
-                </>,
-                "Development",
+                <T key="l1" en="Luxury Retail" th={tx("home.hero.h1.l1")} />,
+                <T
+                  key="l2"
+                  en={
+                    <>
+                      and <em className="italic text-teal">Learning</em>
+                    </>
+                  }
+                  th={withEm(tx("home.hero.h1.l2"), "italic text-teal")}
+                />,
+                <T key="l3" en="Development" th={withEm(tx("home.hero.h1.l3"), "italic text-teal")} />,
               ]}
             />
           </h1>
@@ -61,8 +71,10 @@ export function Hero() {
             data-testid="hero-supporting-statement"
             className="mt-8 max-w-xl text-base leading-relaxed text-stone sm:text-lg"
           >
-            Luxury retail experience across clienteling, product knowledge, OJT and coaching
-            support — now focused on Retail Training and Learning & Development.
+            <T
+              en="Luxury retail experience across clienteling, product knowledge, OJT and coaching support — now focused on Retail Training and Learning & Development."
+              th={tx("home.hero.lead")}
+            />
           </motion.p>
 
           <motion.div
@@ -72,10 +84,10 @@ export function Hero() {
             className="mt-10 flex flex-wrap gap-4"
           >
             <ArrowButton href="/projects" testId="hero-explore-work-button">
-              Explore My Work
+              <T en="Explore My Work" th={tx("home.hero.ctaWork")} />
             </ArrowButton>
             <ArrowButton href="/about" variant="outline" testId="hero-about-button">
-              About Me
+              <T en="About Me" th={tx("home.hero.ctaAbout")} />
             </ArrowButton>
           </motion.div>
         </motion.div>
@@ -91,7 +103,10 @@ export function Hero() {
           >
             <Image
               src="/images/hero_boutique.jpg"
-              alt="Portrait of Tawatchai Jarchaiyaphum in front of a teal wall with flowers and perfume bottles"
+              alt={t({
+                en: "Portrait of Tawatchai Jarchaiyaphum in front of a teal wall with flowers and perfume bottles",
+                th: tx("home.hero.imgAlt"),
+              })}
               fill
               priority
               sizes="(min-width: 1024px) 40vw, 100vw"

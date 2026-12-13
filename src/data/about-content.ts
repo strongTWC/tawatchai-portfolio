@@ -43,8 +43,8 @@ export const SKILL_PROOF: Record<string, Proof> = {
     source: "qualitative",
   },
   "Coaching & OJT Support": {
-    en: "Coached about 30 colleagues across four stores, with store visits around twice a month, a 10-minute morning brief and on-the-floor shadowing.",
-    th: "โค้ชทีมงานประมาณ 30 คนใน 4 ร้าน เยี่ยมร้านราวเดือนละ 2 ครั้ง พร้อม 10-minute morning brief และการประกบสอนหน้างาน",
+    en: "Supported coaching and skill development for approximately 30 colleagues, with store visits around twice a month, a 10-minute morning brief and on-the-floor shadowing.",
+    th: "สนับสนุนการโค้ชและพัฒนาทักษะให้เพื่อนร่วมงานประมาณ 30 คน เยี่ยมร้านราวเดือนละ 2 ครั้ง พร้อม 10-minute morning brief และการประกบสอนหน้างาน",
     source: "cv",
   },
   Onboarding: {
@@ -58,8 +58,8 @@ export const SKILL_PROOF: Record<string, Proof> = {
     source: "qualitative",
   },
   "Workshop Facilitation": {
-    en: "Designed and ran short floor workshops, such as a customer-discovery session (see Projects).",
-    th: "ออกแบบและเป็นวิทยากรเวิร์กช็อปสั้นหน้างาน เช่น Customer Discovery (ดูในหน้า Projects)",
+    en: "Supported retail training and on-the-job coaching. A customer-discovery workshop design is shown in Projects as a portfolio demonstration.",
+    th: "สนับสนุนการฝึกอบรมพนักงานค้าปลีกและการโค้ชหน้างาน ส่วนงานออกแบบเวิร์กช็อป Customer Discovery แสดงอยู่ในหน้า Projects ในฐานะตัวอย่างผลงานสำหรับ Portfolio",
     source: "qualitative",
   },
   "Learning & Development": {

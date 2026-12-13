@@ -7,10 +7,18 @@ import { PROJECT_CATEGORIES, type Project } from "@/types/project";
 import { ProjectCard } from "@/components/project-card/project-card";
 import { EASE } from "@/components/layout/reveal";
 import { cn, slugify } from "@/lib/utils";
+import { T, useT } from "@/lib/i18n/t";
+import { fill } from "@/lib/i18n/format";
+import { useLang } from "@/lib/i18n/provider";
+import { tx } from "@/i18n/th";
+import { categoryLabel } from "@/i18n/labels-d8";
+import { localProject } from "@/i18n/localize-data";
 
 export function ProjectGrid({ projects }: { projects: Project[] }) {
   const [category, setCategory] = useState<string>("All");
   const [query, setQuery] = useState("");
+  const { lang } = useLang();
+  const t = useT();
 
   const counts = useMemo(() => {
     const map: Record<string, number> = { All: projects.length };
@@ -24,7 +32,9 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     const q = query.trim().toLowerCase();
     return projects.filter((p) => {
       const inCategory = category === "All" || p.category === category;
-      const haystack = `${p.title} ${p.summary} ${p.skills.join(" ")}`.toLowerCase();
+      // OD-6: ค้นได้ทั้งคำอังกฤษและคำไทยไม่ว่าอยู่โหมดไหน (หมวดหมู่กรองด้วย key เดิม)
+      const th = localProject(p, "th").value;
+      const haystack = `${p.title} ${p.summary} ${p.skills.join(" ")} ${th.title} ${th.summary}`.toLowerCase();
       return inCategory && (!q || haystack.includes(q));
     });
   }, [projects, category, query]);
@@ -32,7 +42,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
     <div data-testid="project-grid">
       <div className="flex flex-col gap-6 border-y border-hairline py-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t({ en: "Filter projects by category", th: tx("grid.filterAria") })}>
           {["All", ...PROJECT_CATEGORIES].map((c) => (
             <button
               key={c}
@@ -47,7 +57,8 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                   : "border-hairline text-stone hover:border-ink hover:text-ink"
               )}
             >
-              {c} <span className="ml-1 opacity-60">{counts[c] ?? 0}</span>
+              {c === "All" ? <T en="All" th={tx("grid.all")} /> : <T en={c} th={categoryLabel[c]?.th} />}{" "}
+              <span className="ml-1 opacity-60">{counts[c] ?? 0}</span>
             </button>
           ))}
         </div>
@@ -61,8 +72,8 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects"
-            aria-label="Search projects"
+            placeholder={t({ en: "Search projects", th: tx("grid.searchPlaceholder") })}
+            aria-label={t({ en: "Search projects", th: tx("grid.searchAria") })}
             className="w-full border border-hairline bg-transparent py-3 pl-10 pr-4 text-sm text-ink placeholder:text-stone-light focus:border-teal focus:outline-none"
           />
         </div>
@@ -73,7 +84,13 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
         aria-live="polite"
         className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone-light"
       >
-        Showing {filtered.length} of {projects.length} projects
+        {lang === "th" ? (
+          fill(tx("grid.count"), { filtered: filtered.length, total: projects.length })
+        ) : (
+          <>
+            Showing {filtered.length} of {projects.length} projects
+          </>
+        )}
       </p>
 
       {filtered.length === 0 ? (
@@ -81,9 +98,11 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
           data-testid="project-grid-empty"
           className="mt-12 border border-hairline bg-ivory-soft px-8 py-16 text-center"
         >
-          <p className="font-serif text-2xl tracking-tight">No projects match your filters</p>
+          <p className="font-serif text-2xl tracking-tight">
+            <T en="No projects match your filters" th={tx("grid.emptyTitle")} />
+          </p>
           <p className="mt-3 text-sm leading-relaxed text-stone">
-            Try a different category or clear the search.
+            <T en="Try a different category or clear the search." th={tx("grid.emptyBody")} />
           </p>
           <button
             type="button"
@@ -94,7 +113,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
             }}
             className="mt-8 border border-ink bg-ink px-6 py-3 font-mono text-[10px] uppercase tracking-widest text-ivory transition-colors duration-300 hover:bg-transparent hover:text-ink"
           >
-            Clear filters
+            <T en="Clear filters" th={tx("grid.clear")} />
           </button>
         </div>
       ) : (

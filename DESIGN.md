@@ -164,6 +164,7 @@ English mode must match the pre-bilingual site (`main` @ `2f53508`) on every rou
 | E3 | English as Practice default | `/practice` first view is English |
 | E4 | S-a nav gap | nav gap 24px at `lg` (1024–1279px), applied because overflow was measured at 1024px in both modes |
 | E5 | Approved translation changes in later phases | only the approved items: roadmap English, quick-scan English backs |
+| E6 | Approved content corrections (FT01, approved by Tong 2026-12-10) | only the exact approved CI texts: CI-1 Fragrance summary test note removed, CI-3 "Peer-reviewed" removed, CI-4 OJT outcomes, CI-6 projects title, CI-7 quick-scan back without the 100% claim, CI-8 article card "In English and Thai", CI-2 Workshop Facilitation proof and Workshops tag note, CI-5 coaching claim (quick-scan back, HR proof note, Coaching & OJT skill proof; store/counter counts removed), CI-4 outcome 2 (Tong, 2026-12-11) |
 
 Any other English-mode difference is a deviation and must be reported before merge.
 Approved V1 Thai display terms (classification assignments unchanged): Historical Experience =
@@ -184,3 +185,12 @@ quick-scan, HR, about and roadmap. Phase 3: roadmap English (C-19), quick-scan E
 roadmap `lang` marks and Thai typography on the roadmap. Removed when coverage is complete: the
 temporary `lang="en"` on `<main>` in Thai mode (DV-4). Open question: whether the toolkit legend's
 Thai line is redundant. Release gates G1–G7 apply before `feat/bilingual` goes to `main`.
+
+**FT02 status (Fast Track, 2026-12-10).** Phase 2 and Phase 3 items above are implemented in one
+branch: overlays in `src/i18n/th/*.th.ts` (allowlists and `_src` hashes in `src/lib/i18n/overlay.ts`),
+register copy in `src/i18n/th/copy.th.ts`, roadmap and quick-scan English in `src/i18n/en/`. DV-4 is
+removed. Toolkit legend (RI-03): Thai mode shows item 2 as "ไม่ใช่ผลที่รายงาน" and hides the
+repeated Thai line; English mode is unchanged. Skill and tag chips stay English (`lang="en"`, OD-7).
+Forms showcase document bodies stay English with `lang="en"` (OD-1). Thai dates use
+`th-TH-u-ca-gregory` (OD-5). Language switch keeps the element at the top of the screen in place
+(RI-01, `src/lib/i18n/store.ts`).

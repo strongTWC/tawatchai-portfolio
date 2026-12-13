@@ -5,6 +5,11 @@ import { useLang } from "./provider";
 import type { Lang, PartialLocalized } from "./types";
 
 const warned = new Set<string>();
+const THAI = /[\u0E00-\u0E7F]/;
+/** ค่าที่ "แปล" แล้วแต่ไม่มีอักษรไทยเลย (เช่น Portfolio, ชื่อเฉพาะ) ต้องติด lang="en" ตาม AC-6 */
+function langOfText(text: unknown): Lang {
+  return typeof text === "string" && !THAI.test(text) ? "en" : "th";
+}
 function warnMissing(en: string) {
   if (process.env.NODE_ENV !== "production" && !warned.has(en)) {
     warned.add(en);
@@ -15,7 +20,7 @@ function warnMissing(en: string) {
 /** เลือกข้อความตามภาษา ถ้าไม่มีไทยคืนอังกฤษและบอกว่าเป็นภาษาอะไร */
 export function pick(entry: PartialLocalized, lang: Lang): { text: string; lang: Lang } {
   if (lang === "th") {
-    if (entry.th) return { text: entry.th, lang: "th" };
+    if (entry.th) return { text: entry.th, lang: langOfText(entry.th) };
     warnMissing(entry.en);
   }
   return { text: entry.en, lang: "en" };
@@ -39,7 +44,7 @@ export function T({ en, th }: { en: ReactNode; th?: ReactNode }) {
     if (typeof en === "string") warnMissing(en);
     return <span lang="en">{en}</span>;
   }
-  return <span lang="th">{th}</span>;
+  return <span lang={langOfText(th)}>{th}</span>;
 }
 
 /** แสดงเฉพาะโหมดอังกฤษ: ใช้กับบรรทัดไทยรองที่ซ้ำกับข้อความหลัก (D3: โหมด EN เหมือนเดิม, D4: โหมด TH ไทยเป็นหลัก) */
@@ -52,3 +57,4 @@ export function EnOnly({ children }: { children: ReactNode }) {
 export function Label({ entry }: { entry: PartialLocalized }) {
   return <T en={entry.en} th={entry.th} />;
 }
+
