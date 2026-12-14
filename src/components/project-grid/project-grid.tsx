@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { projectSummaries } from "@/data/project-summaries";
 import { Search } from "lucide-react";
 import { PROJECT_CATEGORIES, type Project } from "@/types/project";
 import { ProjectCard } from "@/components/project-card/project-card";
@@ -14,7 +15,7 @@ import { tx } from "@/i18n/th";
 import { categoryLabel } from "@/i18n/labels-d8";
 import { localProject } from "@/i18n/localize-data";
 
-export function ProjectGrid({ projects }: { projects: Project[] }) {
+export function ProjectGrid({ projects, children }: { projects: Project[]; children: React.ReactNode }) {
   const [category, setCategory] = useState<string>("All");
   const [query, setQuery] = useState("");
   const { lang } = useLang();
@@ -34,13 +35,18 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
       const inCategory = category === "All" || p.category === category;
       // OD-6: ค้นได้ทั้งคำอังกฤษและคำไทยไม่ว่าอยู่โหมดไหน (หมวดหมู่กรองด้วย key เดิม)
       const th = localProject(p, "th").value;
-      const haystack = `${p.title} ${p.summary} ${p.skills.join(" ")} ${th.title} ${th.summary}`.toLowerCase();
+      const copy = projectSummaries[p.id];
+      const haystack = `${copy?.en ?? ""} ${copy?.th ?? ""} ${p.title} ${p.summary} ${p.skills.join(" ")} ${th.title} ${th.summary}`.toLowerCase();
       return inCategory && (!q || haystack.includes(q));
     });
   }, [projects, category, query]);
 
+  const browsing = category === "All" && !query.trim();
+  const cards = browsing ? filtered.filter((p) => !["p01", "p02", "p04"].includes(p.id)) : filtered;
+
   return (
     <div data-testid="project-grid">
+      <h2 className="mb-6 font-serif text-3xl text-ink"><T en="Explore all projects" th="สำรวจผลงานทั้งหมด" /></h2>
       <div className="flex flex-col gap-6 border-y border-hairline py-6 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2" role="group" aria-label={t({ en: "Filter projects by category", th: tx("grid.filterAria") })}>
           {["All", ...PROJECT_CATEGORIES].map((c) => (
@@ -93,6 +99,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
         )}
       </p>
 
+      {browsing && children}
       {filtered.length === 0 ? (
         <div
           data-testid="project-grid-empty"
@@ -122,7 +129,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
           className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
+            {cards.map((project) => (
               <motion.div
                 key={project.id}
                 layout
@@ -131,7 +138,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.5, ease: EASE }}
               >
-                <ProjectCard project={project} />
+                <ProjectCard project={project} summary={projectSummaries[project.id]} />
               </motion.div>
             ))}
           </AnimatePresence>

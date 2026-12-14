@@ -68,7 +68,7 @@ export const projects: Project[] = [
     slug: "skincare-sales-development-initiative",
     category: "Sales Performance & Business Development",
     summary:
-      "A one-month, one-store initiative with about 30 employees across four counters. I initiated and drove a practical product-linking approach, using short learning videos to help employees build confidence in recommending the N1 skincare range.",
+      "A month of coaching and product demonstrations helped a team explore how to introduce N1 skincare during makeup consultations. The project covered about 40 employees at one store.",
     role: "Project Initiator & Owner",
     outcomes:
       "Employees tried the lotion-to-foundation recommendation, reported successful sales, and began adapting the linking approach to serum and cream. Qualitative observations only; commercial figures remain confidential.",
@@ -76,18 +76,16 @@ export const projects: Project[] = [
     completedAt: null,
     featured: true,
     skills: [
-      "Project Initiation",
-      "Product Knowledge Sharing",
-      "Learning Media Production",
-      "Stakeholder Coordination",
-      "Team Engagement",
-      "Retail Sales",
-    ],
+        "I recall about 5–10 advisors trying the technique. We did not track individual participation, so this is an estimate, not an adoption rate.",
+        "Advisors reported successful sales after recommending lotion alongside foundation. Other team members adapted the technique to serums and creams on their own.",
+        "I continued observing how the team used the technique at major store events held every other month. We did not measure long-term retention.",
+        "Sales figures are confidential. The observations cannot establish how much the project contributed to sales.",
+      ],
     publicationStatus: "Published",
     projectType: "Historical Experience",
     caseStudy: {
       overview:
-        "A one-month workplace initiative in one store, involving about 30 employees across four counters. I initiated and drove a practical response to the underperformance of the newly launched N1 skincare range, using product knowledge videos and product-linking examples to support more confident recommendations.",
+        "The project ran for one month at one store with about 40 employees across four counters. Some advisors hesitated to suggest skincare during makeup consultations, assuming clients would not be interested. I shared opening lines I had tried with clients so advisors could ask about interest directly.",
       businessContext:
         "After launch, the N1 skincare range was below its sales target. Eye Cream was the lowest-performing product in the range. Employees were not yet confident recommending the products, and customers could perceive Eye Cream as non-essential. The initiative followed an initial brief from the Team Lead (TL) and RTS.",
       objective:
@@ -95,12 +93,12 @@ export const projects: Project[] = [
       role:
         "Project Initiator & Owner. I initiated the approach, designed the activities and selling approach, independently created the learning videos from ideation through production and editing, coordinated sales information with TL, consulted Skincare Experts and the Training Team, briefed and coordinated with Retail Sales, and monitored and reported progress. Stakeholders contributed business information, subject expertise, consultation and operational coordination.",
       approach: [
-        "Selected N1 Lotion as a practical lead product employees could confidently introduce.",
-        "Created a learning video demonstrating how to link N1 Lotion with foundation in a customer recommendation.",
-        "Coordinated weekly team reporting with the Team Lead.",
-        "Consulted Skincare Experts for product knowledge and selling techniques, and the Training Team for training input.",
-        "Observed employees try the approach; after reported successful sales, other team members adopted it and independently adapted product linking to serum and cream.",
-        "Supported team engagement activities, including weekly competition and double-scoring mechanics, as described in the project record."
+        "I chose N1 Lotion as a starting point and showed how to introduce it alongside foundation.",
+        "I produced four short videos (3–4 minutes each) and eight images. One video demonstrated how to link lotion to a foundation recommendation.",
+        "I consulted Skincare Experts and the Training Team, briefed Retail Sales and coordinated weekly reporting with the Team Lead.",
+        "Sunday review — I looked at how often advisors tried the technique during daily transactions, where they hesitated and which products were moving slowly.",
+        "Monday briefing — I shared phrases I had tested with clients and used stock levels to decide which products to highlight next.",
+        "During the week, advisors tried the approach with clients. Weekly challenges and double points encouraged participation.",
       ],
       outcomes: [
         "Employees tried the lotion-to-foundation recommendation and reported successful sales.",
