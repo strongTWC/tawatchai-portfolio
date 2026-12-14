@@ -200,7 +200,7 @@ function buildSamples(th: boolean): Record<string, { title: string; body: ReactN
   };
 }
 
-export function ModulePreview({ index }: { index: string }) {
+export function ModulePreview({ index, summary }: { index: string; summary?: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { lang } = useLang();
   const th = lang === "th";
@@ -249,6 +249,7 @@ export function ModulePreview({ index }: { index: string }) {
               <T en="Close" th={tx("preview.close")} />
             </button>
           </div>
+          {summary ? <div className="mt-5 text-sm leading-relaxed text-ink-soft">{summary}</div> : null}
           <div className="mt-6">{sample.body}</div>
         </div>
       </dialog>

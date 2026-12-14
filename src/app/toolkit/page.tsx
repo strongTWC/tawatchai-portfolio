@@ -3,6 +3,7 @@ import { Reveal } from "@/components/layout/reveal";
 import { ArrowButton } from "@/components/ui/arrow-button";
 import { CaseStepper } from "@/components/sections/case-stepper";
 import { ModulePreview } from "@/components/sections/module-preview";
+import { ToolkitThumb } from "@/components/sections/toolkit-thumb";
 import { AssessmentFormsShowcase } from "@/components/sections/assessment-forms-showcase";
 import { EnOnly, Label, T } from "@/lib/i18n/t";
 import { contentLabel } from "@/i18n/labels";
@@ -41,8 +42,8 @@ const MODULES = [
     index: "02",
     en: "Training Presentation & Job Aid",
     th: "สื่อการสอนและเครื่องมือช่วยทำงาน",
-    purposeEn: "Learning material that people can use on the floor, not only in class. Includes product knowledge media such as training decks and job aids.",
-    purposeTh: "สื่อที่พนักงานเรียนแล้วนำไปใช้กับลูกค้าได้จริง รวมถึงสื่อสอนความรู้สินค้า เช่น สไลด์อบรมและใบช่วยงาน",
+    purposeEn: "Learning material people use on the floor, such as training decks and job aids.",
+    purposeTh: "สื่อที่พนักงานนำไปใช้หน้างานได้ เช่น สไลด์อบรมและใบช่วยงาน",
     output: "Learning Materials Library",
     usedInPractice: true,
     exampleTh: tx("toolkit.module.02.example"),
@@ -96,6 +97,9 @@ const MODULES = [
     example: "Cycle: Observe, Feedback, Practice, Follow-up, Re-assess.",
   },
 ];
+
+// ประเภทภาพร่างของแต่ละการ์ด (ภาพสมมติ ไม่ใช่เอกสารจริง)
+const THUMB_KIND = { "01": "table", "02": "cards", "03": "list", "04": "rubric", "05": "levels", "06": "form" } as const;
 
 const LABEL = "font-mono text-xs uppercase tracking-widest2 text-teal";
 
@@ -193,57 +197,68 @@ export default function ToolkitPage() {
       <section data-testid="toolkit-modules" className="pb-20 sm:pb-28">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline md:grid-cols-2 lg:grid-cols-3">
-            {MODULES.map((m, i) => (
-              <Reveal key={m.index} delay={(i % 3) * 0.05} className="flex flex-col bg-ivory">
-                <article data-testid="toolkit-module" className="flex h-full flex-col p-8">
-                  {/* Header: เลขและป้ายสถานะ อยู่ตำแหน่งเดียวกันทุกการ์ด */}
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="font-mono text-xs text-teal">{m.index}</span>
-                    <span className={`font-mono text-[10px] uppercase tracking-widest ${m.usedInPractice ? "text-teal" : "text-stone"}`}>
-                      <Label entry={m.usedInPractice ? contentLabel.usedInPractice : contentLabel.illustrativeExample} />
-                    </span>
-                  </div>
-                  <h2 className="mt-5 min-h-[4.5rem] font-serif text-2xl tracking-tight"><T en={m.en} th={m.th} /></h2>
-                  <EnOnly><p lang="th" className="mt-1 font-thai text-sm text-stone">{m.th}</p></EnOnly>
-                  {/* Body */}
-                  <div className="flex flex-1 flex-col">
-                  <p className="mt-5 text-sm leading-relaxed text-ink-soft"><T en={m.purposeEn} th={m.purposeTh} /></p>
-                  <EnOnly><p lang="th" className="mt-2 font-thai text-sm leading-relaxed text-stone">{m.purposeTh}</p></EnOnly>
-                  <p className="mt-5 border-t border-hairline pt-4 font-mono text-[10px] uppercase tracking-widest text-stone">
-                    <T
-                      en={<>Output: {m.output}</>}
-                      th={
-                        <>
-                          {tx("toolkit.module.outputLabel").replace("{output}", "")}
-                          <span lang="en">{m.output}</span>
-                        </>
-                      }
-                    />
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-stone">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
-                      <Label
-                        entry={
-                          m.exampleLabel === "How it works"
-                            ? contentLabel.howItWorks
-                            : m.usedInPractice
-                              ? contentLabel.fromPractice
-                              : contentLabel.illustrativeExample
+            {MODULES.map((m, i) => {
+              const exampleLabel =
+                m.exampleLabel === "How it works"
+                  ? contentLabel.howItWorks
+                  : m.usedInPractice
+                    ? contentLabel.fromPractice
+                    : contentLabel.illustrativeExample;
+              return (
+                <Reveal key={m.index} delay={(i % 3) * 0.05} className="flex flex-col bg-ivory">
+                  <article data-testid="toolkit-module" className="flex h-full flex-col p-8">
+                    {/* Header: เลขและป้ายสถานะ อยู่ตำแหน่งเดียวกันทุกการ์ด */}
+                    <div className="flex min-h-[2rem] items-center justify-between gap-4">
+                      <span className="font-mono text-sm text-teal">{m.index}</span>
+                      <span
+                        data-testid="toolkit-status"
+                        className={`inline-flex items-center border px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest ${
+                          m.usedInPractice ? "border-teal bg-teal/10 text-teal" : "border-hairline bg-ivory-soft text-stone"
+                        }`}
+                      >
+                        <Label entry={m.usedInPractice ? contentLabel.usedInPractice : contentLabel.illustrativeExample} />
+                      </span>
+                    </div>
+                    <h2 className="mt-5 min-h-[4.5rem] font-serif text-2xl tracking-tight"><T en={m.en} th={m.th} /></h2>
+                    <EnOnly><p lang="th" className="mt-1 font-thai text-sm text-stone">{m.th}</p></EnOnly>
+                    {/* Body: สั้นให้สแกนเร็ว รายละเอียดและตัวอย่างเต็มอยู่ใน Preview */}
+                    <div className="flex flex-1 flex-col">
+                      <div className="mt-5">
+                        <ToolkitThumb kind={THUMB_KIND[m.index as keyof typeof THUMB_KIND]} />
+                      </div>
+                      <p className="mt-5 text-sm leading-relaxed text-ink-soft"><T en={m.purposeEn} th={m.purposeTh} /></p>
+                      <EnOnly><p lang="th" className="mt-2 font-thai text-sm leading-relaxed text-stone">{m.purposeTh}</p></EnOnly>
+                      <p className="mt-5 border-t border-hairline pt-4 font-mono text-[10px] uppercase tracking-widest text-stone">
+                        <T
+                          en={<>Output: {m.output}</>}
+                          th={
+                            <>
+                              {tx("toolkit.module.outputLabel").replace("{output}", "")}
+                              <span lang="en">{m.output}</span>
+                            </>
+                          }
+                        />
+                      </p>
+                    </div>
+                    {/* Footer: ปุ่มอยู่ระดับเดียวกันทุกการ์ด */}
+                    <div className="mt-auto border-t border-hairline pt-5">
+                      <ModulePreview
+                        index={m.index}
+                        summary={
+                          <>
+                            <span className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
+                              <Label entry={exampleLabel} /> ·{" "}
+                            </span>
+                            {/* RI-02: แปลตัวอย่างทั้งย่อหน้า (ไม่มีป้ายไทยปนในย่อหน้าอังกฤษอีก) */}
+                            <T en={m.example} th={m.exampleTh} />
+                          </>
                         }
-                      />{" "}
-                      ·{" "}
-                    </span>
-                    {/* RI-02: แปลตัวอย่างทั้งย่อหน้า (ไม่มีป้ายไทยปนในย่อหน้าอังกฤษอีก) */}
-                    <T en={m.example} th={m.exampleTh} />
-                  </p>
-                  </div>
-                  {/* Footer: ปุ่มอยู่ระดับเดียวกันทุกการ์ด */}
-                  <div className="mt-auto border-t border-hairline pt-5">
-                    <ModulePreview index={m.index} />
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                      />
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -285,7 +300,7 @@ export default function ToolkitPage() {
             </p>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-soft">
               <T
-                en="In this example, a staff member knew the product but hesitated when recommending it. The sequence below shows how the six tools were applied in order, from gap analysis to follow-up."
+                en="This illustrative example follows a six-step cycle. A staff member knew the product but hesitated when recommending it. Each step matches the card with the same number, from gap analysis to follow-up."
                 th={tx("toolkit.case.lead")}
               />
             </p>
