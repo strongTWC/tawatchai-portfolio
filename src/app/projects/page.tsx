@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/layout/reveal";
 import { ProjectCard } from "@/components/project-card/project-card";
+import { projectSummaries } from "@/data/project-summaries";
 import { ProjectGrid } from "@/components/project-grid/project-grid";
-import { getFeaturedProjects, getPublishedProjects } from "@/lib/projects";
+import { getPublishedProjects } from "@/lib/projects";
 import { T } from "@/lib/i18n/t";
 import { withEm } from "@/lib/i18n/format";
 import { tx } from "@/i18n/th";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   const published = getPublishedProjects();
-  const featured = getFeaturedProjects()[0];
+  const featured = published.find((p) => p.id === "p02");
 
   return (
     <>
@@ -43,24 +44,29 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {featured && (
-        <section data-testid="featured-case-study-section" className="pt-16 sm:pt-20">
-          <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
-            <Reveal>
-              <p className="font-mono text-xs uppercase tracking-widest2 text-teal">
-                <T en="Featured case study" th={tx("projects.featuredLabel")} />
-              </p>
-              <div className="mt-6">
-                <ProjectCard project={featured} wide />
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
       <section className="py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
-          <ProjectGrid projects={published} />
+          <ProjectGrid projects={published}>
+            {featured && (
+              <section data-testid="featured-case-study-section" className="mt-10 border-b border-hairline pb-14">
+                <div className="w-full">
+                  <Reveal>
+                    <h2 className="font-mono text-xs uppercase tracking-widest2 text-teal">
+                      <T en="Featured case study" th={tx("projects.featuredLabel")} />
+                    </h2>
+                    <div className="mt-6">
+                      <ProjectCard project={featured} wide spotlight />
+                    </div>
+                  </Reveal>
+                  <div className="mt-12 grid gap-10 sm:grid-cols-2">
+                    {published.filter((p) => p.id === "p01" || p.id === "p04").map((project) => (
+                      <ProjectCard key={project.id} project={project} summary={projectSummaries[project.id]} />
+                    ))}
+                  </div>
+                </div>
+              </section>
+            )}
+          </ProjectGrid>
           <p className="mt-16 font-mono text-[10px] uppercase tracking-widest text-stone-light">
             <T en="AI-generated illustration" th={tx("projects.aiNote")} />
           </p>

@@ -68,10 +68,10 @@ export const projects: Project[] = [
     slug: "skincare-sales-development-initiative",
     category: "Sales Performance & Business Development",
     summary:
-      "A one-month, one-store initiative with about 30 employees across four counters. I initiated and drove a practical product-linking approach, using short learning videos to help employees build confidence in recommending the N1 skincare range.",
+      "A one-month, one-store project (about 40 employees across four counters) to help makeup advisors open skincare conversations with confidence, starting by linking N1 Lotion to a foundation consultation.",
     role: "Project Initiator & Owner",
     outcomes:
-      "Employees tried the lotion-to-foundation recommendation, reported successful sales, and began adapting the linking approach to serum and cream. Qualitative observations only; commercial figures remain confidential.",
+      "About 5–10 advisors tried the approach (personal recollection, not tracked). Some reported successful sales, and peers adapted the linking approach to serum and cream. Qualitative observations only; no adoption rate, sales impact or long-term retention was measured, and sales figures are confidential.",
     coverImage: "/images/cover_skincare_sales.jpg",
     completedAt: null,
     featured: true,
@@ -87,44 +87,44 @@ export const projects: Project[] = [
     projectType: "Historical Experience",
     caseStudy: {
       overview:
-        "A one-month workplace initiative in one store, involving about 30 employees across four counters. I initiated and drove a practical response to the underperformance of the newly launched N1 skincare range, using product knowledge videos and product-linking examples to support more confident recommendations.",
+        "The project ran for one month at one store, with about 40 employees across four counters. It focused on helping makeup advisors open skincare conversations with confidence by connecting N1 Lotion to a foundation consultation.",
       businessContext:
-        "After launch, the N1 skincare range was below its sales target. Eye Cream was the lowest-performing product in the range. Employees were not yet confident recommending the products, and customers could perceive Eye Cream as non-essential. The initiative followed an initial brief from the Team Lead (TL) and RTS.",
+        "After launch, the N1 skincare range was below its sales target, and Eye Cream was the lowest-performing product in the range. Advisors were not yet confident introducing skincare during makeup consultations; some hesitated, assuming clients would not be interested. Customers could also see Eye Cream as non-essential. The initiative followed an initial brief from the Team Lead (TL) and RTS.",
       objective:
-        "Help employees build confidence in recommending the N1 range by giving them practical product knowledge and a product-linking approach they could try in real customer conversations.",
+        "Help advisors open skincare conversations with confidence and connect N1 Lotion with a foundation consultation, using practical product knowledge they could try with real clients.",
       role:
         "Project Initiator & Owner. I initiated the approach, designed the activities and selling approach, independently created the learning videos from ideation through production and editing, coordinated sales information with TL, consulted Skincare Experts and the Training Team, briefed and coordinated with Retail Sales, and monitored and reported progress. Stakeholders contributed business information, subject expertise, consultation and operational coordination.",
       approach: [
-        "Selected N1 Lotion as a practical lead product employees could confidently introduce.",
-        "Created a learning video demonstrating how to link N1 Lotion with foundation in a customer recommendation.",
-        "Coordinated weekly team reporting with the Team Lead.",
-        "Consulted Skincare Experts for product knowledge and selling techniques, and the Training Team for training input.",
-        "Observed employees try the approach; after reported successful sales, other team members adopted it and independently adapted product linking to serum and cream.",
-        "Supported team engagement activities, including weekly competition and double-scoring mechanics, as described in the project record."
+        "I chose N1 Lotion as a starting point and showed how to introduce it alongside foundation.",
+        "Learning design: I produced four short videos (3–4 minutes each) and eight visual aids. One video demonstrated how to link N1 Lotion to a foundation recommendation. Together they gave advisors bite-sized, video-supported learning to use at work.",
+        "I consulted Skincare Experts and the Training Team, briefed Retail Sales and coordinated weekly reporting with the Team Lead.",
+        "Sunday review — I looked at how often advisors tried the technique during daily transactions, where they hesitated and which products were moving slowly.",
+        "Monday briefing — I shared phrases I had tested with clients and used stock levels to decide which products to highlight next.",
+        "During the week, advisors practised the approach in real client interactions. Weekly challenges and double points encouraged participation.",
       ],
       outcomes: [
-        "Employees tried the lotion-to-foundation recommendation and reported successful sales.",
-        "Other team members began adopting the approach and independently adapted product linking to serum and cream.",
-        "The project owner observed increased confidence in skincare recommendations. This is a qualitative observation, not a measured confidence score.",
-        "Actual sales figures are confidential. The available record does not establish a quantified result or prove that this initiative alone caused a sales change."
+        "By my recollection, about 5–10 advisors tried the approach. Participation was not tracked, so this is an estimate, not an adoption rate.",
+        "Some advisors reported successful sales after recommending lotion alongside foundation, and peers adapted the linking approach to serums and creams on their own. These are qualitative signs of initial use and peer transfer.",
+        "I continued observing how the team used the technique at major store events held every other month. Long-term retention was not measured.",
+        "Sales figures are confidential, and the observations cannot establish whether, or by how much, the project affected sales.",
       ],
       relatedNotes:
         "Based on my professional retail experience, with formal L&D materials developed retrospectively for this portfolio. Outcomes reflect qualitative workplace observations.",
       glance: {
         problem: [
           "The newly launched N1 skincare range was below its sales target",
-          "Eye Cream was the lowest performer; customers saw it as non-essential",
-          "Employees were not yet confident recommending the range",
+          "Eye Cream was the lowest performer; customers could see it as non-essential",
+          "Advisors lacked confidence introducing skincare during makeup consultations",
         ],
         action: [
-          "Chose N1 Lotion as an easy lead product to introduce",
-          "Created a learning video showing how to link N1 Lotion with foundation",
-          "Consulted Skincare Experts and the Training Team; reported weekly with the Team Lead",
+          "Started with N1 Lotion, introduced alongside foundation",
+          "Built four short videos and eight visual aids; consulted Skincare Experts and the Training Team",
+          "Ran a weekly review and briefing, with practice in real client interactions",
         ],
         change: [
-          "Employees tried the approach and reported successful sales",
-          "Other team members adopted it",
-          "The team adapted product linking to serum and cream on their own",
+          "About 5–10 advisors tried the approach (recollection, not tracked)",
+          "Some reported successful sales",
+          "Peers adapted the linking approach to serum and cream",
         ],
       },
     },
