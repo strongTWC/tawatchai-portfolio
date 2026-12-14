@@ -5,8 +5,8 @@ export const projectSummaries: Partial<Record<string, { en: string; th: string }
     th: "ทีมฝึกอธิบายส่วนผสมผ่านขั้นตอนดูแลผิวในชีวิตประจำวัน เพื่อให้ลูกค้าเข้าใจว่าสินค้าแต่ละชิ้นเหมาะกับตัวเองอย่างไร",
   },
   p02: {
-    en: "A one-month project across four counters used short videos and weekly coaching to help advisors introduce N1 skincare alongside makeup.",
-    th: "โครงการ 1 เดือนใน 4 เคาน์เตอร์ ใช้วิดีโอสั้นและการแชร์เทคนิคทุกสัปดาห์ เพื่อให้ทีมลองแนะนำสกินแคร์ N1 ควบคู่กับเมคอัพ",
+    en: "A one-month project across four counters used short videos and weekly tips to help advisors pair N1 skincare with makeup such as foundation.",
+    th: "โครงการ 1 เดือนใน 4 เคาน์เตอร์ ใช้วิดีโอสั้นและการแชร์เทคนิคทุกสัปดาห์ เพื่อให้ทีมลองแนะนำสกินแคร์ N1 ควบคู่กับเมคอัพ เช่น รองพื้น",
   },
   p03: {
     en: "When clients are unsure what they want, how do you start? This workshop gives advisors practice in asking, listening and knowing when to pause.",
