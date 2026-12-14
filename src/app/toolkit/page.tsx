@@ -219,10 +219,10 @@ export default function ToolkitPage() {
                         <Label entry={m.usedInPractice ? contentLabel.usedInPractice : contentLabel.illustrativeExample} />
                       </span>
                     </div>
-                    <h2 className="mt-5 min-h-[4.5rem] font-serif text-2xl tracking-tight"><T en={m.en} th={m.th} /></h2>
+                    <h2 className="mt-5 font-serif text-2xl tracking-tight"><T en={m.en} th={m.th} /></h2>
                     <EnOnly><p lang="th" className="mt-1 font-thai text-sm text-stone">{m.th}</p></EnOnly>
                     {/* Body: สั้นให้สแกนเร็ว รายละเอียดและตัวอย่างเต็มอยู่ใน Preview */}
-                    <div className="flex flex-1 flex-col">
+                    <div className="flex flex-1 flex-col pb-6">
                       <div className="mt-5">
                         <ToolkitThumb kind={THUMB_KIND[m.index as keyof typeof THUMB_KIND]} />
                       </div>
