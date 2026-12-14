@@ -76,11 +76,13 @@ export const projects: Project[] = [
     completedAt: null,
     featured: true,
     skills: [
-        "I recall about 5–10 advisors trying the technique. We did not track individual participation, so this is an estimate, not an adoption rate.",
-        "Advisors reported successful sales after recommending lotion alongside foundation. Other team members adapted the technique to serums and creams on their own.",
-        "I continued observing how the team used the technique at major store events held every other month. We did not measure long-term retention.",
-        "Sales figures are confidential. The observations cannot establish how much the project contributed to sales.",
-      ],
+      "Project Initiation",
+      "Product Knowledge Sharing",
+      "Learning Media Production",
+      "Stakeholder Coordination",
+      "Team Engagement",
+      "Retail Sales",
+    ],
     publicationStatus: "Published",
     projectType: "Historical Experience",
     caseStudy: {
@@ -101,10 +103,10 @@ export const projects: Project[] = [
         "During the week, advisors tried the approach with clients. Weekly challenges and double points encouraged participation.",
       ],
       outcomes: [
-        "Employees tried the lotion-to-foundation recommendation and reported successful sales.",
-        "Other team members began adopting the approach and independently adapted product linking to serum and cream.",
-        "The project owner observed increased confidence in skincare recommendations. This is a qualitative observation, not a measured confidence score.",
-        "Actual sales figures are confidential. The available record does not establish a quantified result or prove that this initiative alone caused a sales change."
+        "I recall about 5–10 advisors trying the technique. We did not track individual participation, so this is an estimate, not an adoption rate.",
+        "Advisors reported successful sales after recommending lotion alongside foundation. Other team members adapted the technique to serums and creams on their own.",
+        "I continued observing how the team used the technique at major store events held every other month. We did not measure long-term retention.",
+        "Sales figures are confidential. The observations cannot establish how much the project contributed to sales.",
       ],
       relatedNotes:
         "Based on my professional retail experience, with formal L&D materials developed retrospectively for this portfolio. Outcomes reflect qualitative workplace observations.",
