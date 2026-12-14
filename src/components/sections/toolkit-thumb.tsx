@@ -102,7 +102,7 @@ export function ToolkitThumb({ kind }: { kind: Kind }) {
           <Body kind={kind} />
         </div>
       </div>
-      <figcaption className="mt-2 font-mono text-[10px] uppercase tracking-widest text-stone-light">
+      <figcaption className="mt-2 font-mono text-[10px] uppercase tracking-widest text-stone">
         <T en="Sample layout, not a real document" th={tx("toolkit.thumb.caption")} />
       </figcaption>
     </figure>
