@@ -95,7 +95,7 @@ export const projects: Project[] = [
       role:
         "Project Initiator & Owner. I initiated the approach, designed the activities and selling approach, independently created the learning videos from ideation through production and editing, coordinated sales information with TL, consulted Skincare Experts and the Training Team, briefed and coordinated with Retail Sales, and monitored and reported progress. Stakeholders contributed business information, subject expertise, consultation and operational coordination.",
       approach: [
-        "Why Lotion + Foundation: it is a familiar, low-friction bridge for makeup advisors, because skin preparation fits naturally into a foundation discussion. I started with N1 Lotion and showed how to introduce it alongside foundation.",
+        "I chose N1 Lotion as a starting point and showed how to introduce it alongside foundation.",
         "Learning design: I produced four short videos (3–4 minutes each) and eight visual aids. One video demonstrated how to link N1 Lotion to a foundation recommendation. Together they gave advisors bite-sized, video-supported learning to use at work.",
         "I consulted Skincare Experts and the Training Team, briefed Retail Sales and coordinated weekly reporting with the Team Lead.",
         "Sunday review — I looked at how often advisors tried the technique during daily transactions, where they hesitated and which products were moving slowly.",
@@ -117,7 +117,7 @@ export const projects: Project[] = [
           "Advisors lacked confidence introducing skincare during makeup consultations",
         ],
         action: [
-          "Started with N1 Lotion as a familiar bridge from foundation to skincare",
+          "Started with N1 Lotion, introduced alongside foundation",
           "Built four short videos and eight visual aids; consulted Skincare Experts and the Training Team",
           "Ran a weekly review and briefing, with practice in real client interactions",
         ],
