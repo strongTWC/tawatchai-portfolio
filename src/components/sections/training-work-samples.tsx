@@ -71,7 +71,7 @@ export function TrainingWorkSamples({ samples }: { samples: WorkSample[] }) {
               <Reveal delay={i * 0.06} className="flex w-full">
                 <article
                   data-testid={`work-sample-${s.id}`}
-                  className="flex w-full flex-col rounded-xl border border-stone/30 bg-white p-6 shadow-sm sm:p-8"
+                  className="flex w-full flex-col rounded-xl border border-stone/40 bg-white p-6 shadow-md sm:p-8"
                 >
                   {/* หัวการ์ด: ไอคอนเอกสาร + เลข · ประเภท (ข้อความเดิม) */}
                   <p className="inline-flex w-fit items-center gap-2 rounded-md bg-ivory-soft px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-ink">
@@ -100,7 +100,7 @@ export function TrainingWorkSamples({ samples }: { samples: WorkSample[] }) {
                     data-testid="work-sample-preview"
                     className="group relative mt-5 block overflow-hidden rounded-lg border border-[#CFC9B9] bg-[#F9F7F2] px-6 pt-6 transition-colors hover:border-[#2E7D7E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal sm:px-10 sm:pt-8"
                   >
-                    <div className="relative mx-auto aspect-[210/160] w-full max-w-[28rem] overflow-hidden border border-b-0 border-[#CFC9B9] bg-white shadow-sm">
+                    <div className="relative mx-auto aspect-[210/160] w-full max-w-[28rem] overflow-hidden border border-b-0 border-[#CFC9B9] bg-white shadow-md">
                       <Image
                         src={s.preview}
                         alt={s.previewAlt}
