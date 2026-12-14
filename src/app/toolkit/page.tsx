@@ -192,18 +192,21 @@ export default function ToolkitPage() {
 
       <section data-testid="toolkit-modules" className="pb-20 sm:pb-28">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
-          <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline md:grid-cols-2 lg:grid-cols-3">
             {MODULES.map((m, i) => (
-              <Reveal key={m.index} delay={(i % 2) * 0.05} className="flex flex-col bg-ivory p-8">
-                <article data-testid="toolkit-module">
+              <Reveal key={m.index} delay={(i % 3) * 0.05} className="flex flex-col bg-ivory">
+                <article data-testid="toolkit-module" className="flex h-full flex-col p-8">
+                  {/* Header: เลขและป้ายสถานะ อยู่ตำแหน่งเดียวกันทุกการ์ด */}
                   <div className="flex items-center justify-between gap-4">
                     <span className="font-mono text-xs text-teal">{m.index}</span>
-                    {m.usedInPractice ? (
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-teal"><Label entry={contentLabel.usedInPractice} /></span>
-                    ) : null}
+                    <span className={`font-mono text-[10px] uppercase tracking-widest ${m.usedInPractice ? "text-teal" : "text-stone"}`}>
+                      <Label entry={m.usedInPractice ? contentLabel.usedInPractice : contentLabel.illustrativeExample} />
+                    </span>
                   </div>
-                  <h2 className="mt-5 font-serif text-2xl tracking-tight"><T en={m.en} th={m.th} /></h2>
+                  <h2 className="mt-5 min-h-[4.5rem] font-serif text-2xl tracking-tight"><T en={m.en} th={m.th} /></h2>
                   <EnOnly><p lang="th" className="mt-1 font-thai text-sm text-stone">{m.th}</p></EnOnly>
+                  {/* Body */}
+                  <div className="flex flex-1 flex-col">
                   <p className="mt-5 text-sm leading-relaxed text-ink-soft"><T en={m.purposeEn} th={m.purposeTh} /></p>
                   <EnOnly><p lang="th" className="mt-2 font-thai text-sm leading-relaxed text-stone">{m.purposeTh}</p></EnOnly>
                   <p className="mt-5 border-t border-hairline pt-4 font-mono text-[10px] uppercase tracking-widest text-stone">
@@ -233,7 +236,11 @@ export default function ToolkitPage() {
                     {/* RI-02: แปลตัวอย่างทั้งย่อหน้า (ไม่มีป้ายไทยปนในย่อหน้าอังกฤษอีก) */}
                     <T en={m.example} th={m.exampleTh} />
                   </p>
-                  <ModulePreview index={m.index} />
+                  </div>
+                  {/* Footer: ปุ่มอยู่ระดับเดียวกันทุกการ์ด */}
+                  <div className="mt-auto border-t border-hairline pt-5">
+                    <ModulePreview index={m.index} />
+                  </div>
                 </article>
               </Reveal>
             ))}
@@ -303,12 +310,15 @@ export default function ToolkitPage() {
                 </EnOnly>
               </p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap md:w-auto">
               <ArrowButton href="/practice" testId="toolkit-practice-button">
                 <T en="Open practice tool" th={tx("toolkit.practice.btn1")} />
               </ArrowButton>
               <ArrowButton href="/planner" variant="outline" testId="toolkit-planner-button">
                 <T en="Skill gap planner" th={tx("toolkit.practice.btn2")} />
+              </ArrowButton>
+              <ArrowButton href="/projects" variant="outline" testId="toolkit-projects-button">
+                <T en="Projects" th={tx("toolkit.practice.btn3")} />
               </ArrowButton>
             </div>
           </Reveal>
