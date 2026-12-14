@@ -180,21 +180,21 @@ export function ProjectDetailArticle({ project }: { project: Project }) {
                   คำบรรยายภาษาไทยฝังอยู่ในภาพแล้ว โหมด TH จึงไม่ซ้ำ โหมด EN แสดง figcaption */}
               {project.slug === "skincare-sales-development-initiative" && (
                 <Reveal className="pb-10">
-                  <figure data-testid="skincare-storyboard">
+                  <figure data-testid="skincare-storyboard" className="mx-auto w-full max-w-[520px]">
                     <Image
                       src="/images/skincare-training-storyboard.png"
                       alt={
                         th
-                          ? "ภาพจำลองสี่ช่อง เห็นเฉพาะมือ: บีบโลชั่นลงหลังมือ พูดคุยกับลูกค้าระหว่างที่โลชั่นซึมซาบ และเปรียบเทียบมือทั้งสองข้างหลังแต่งหน้าเสร็จ"
+                          ? "ภาพจำลองสี่ช่อง เห็นเฉพาะมือ: บีบโลชั่นลงหลังมือ พูดคุยกับลูกค้าระหว่างที่โลชั่นซึมลงสู่ผิว และเปรียบเทียบมือทั้งสองข้างหลังแต่งหน้าเสร็จ"
                           : "Simulated four-panel, hands-only illustration: dispensing lotion onto the back of a hand, talking with the client while the lotion absorbs, and comparing both hands after makeup is finished."
                       }
                       width={1247}
                       height={1261}
                       sizes="(min-width: 1024px) 520px, 100vw"
-                      className="h-auto w-full max-w-[520px] border border-hairline"
+                      className="h-auto w-full border border-hairline"
                     />
                     {!th && (
-                      <figcaption className="mt-3 max-w-[520px] font-mono text-[10px] uppercase tracking-widest text-stone-light">
+                      <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-widest text-stone-light">
                         Simulated illustration to explain the training activity. Not original training media.
                       </figcaption>
                     )}
