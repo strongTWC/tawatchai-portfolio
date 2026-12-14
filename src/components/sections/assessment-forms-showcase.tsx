@@ -5,16 +5,28 @@ import { Maximize2, X } from "lucide-react";
 import { EnOnly, T, useT } from "@/lib/i18n/t";
 import { fill } from "@/lib/i18n/format";
 import { useLang } from "@/lib/i18n/provider";
-import { tx } from "@/i18n/th";
+import { tx, type CopyThKey } from "@/i18n/th";
 
 // แบบฟอร์มประเมิน 4 ใบ สร้างด้วย HTML จริง (ไม่ใช่ภาพ) แสดงหน้า 1 เป็น preview และเปิดอ่านครบ 2 หน้าใน modal
 type FormId = "tna" | "knowledge" | "practical" | "evaluation";
 
-const FORMS: { id: FormId; code: string; titleEn: string; titleTh: string }[] = [
-  { id: "tna", code: "FORM 01", titleEn: "Training Needs Assessment", titleTh: "แบบประเมินความจำเป็นในการอบรม" },
-  { id: "knowledge", code: "FORM 02", titleEn: "Product Knowledge Assessment", titleTh: "แบบประเมินความรู้สินค้า" },
-  { id: "practical", code: "FORM 03", titleEn: "Practical Skills Assessment", titleTh: "แบบประเมินทักษะปฏิบัติ" },
-  { id: "evaluation", code: "FORM 04", titleEn: "Training Evaluation Report", titleTh: "รายงานประเมินผลการอบรม" },
+const FORMS: { id: FormId; code: string; titleEn: string; titleTh: string; decisionEn: string; decisionKey: CopyThKey }[] = [
+  {
+    id: "tna", code: "FORM 01", titleEn: "Training Needs Assessment", titleTh: "แบบประเมินความจำเป็นในการอบรม",
+    decisionEn: "Helps decide: the gap, its likely cause, and how to respond.", decisionKey: "forms.decision.tna",
+  },
+  {
+    id: "knowledge", code: "FORM 02", titleEn: "Product Knowledge Assessment", titleTh: "แบบประเมินความรู้สินค้า",
+    decisionEn: "Helps decide: which product knowledge to review or follow up.", decisionKey: "forms.decision.knowledge",
+  },
+  {
+    id: "practical", code: "FORM 03", titleEn: "Practical Skills Assessment", titleTh: "แบบประเมินทักษะปฏิบัติ",
+    decisionEn: "Helps decide: which skills need more practice before sign-off.", decisionKey: "forms.decision.practical",
+  },
+  {
+    id: "evaluation", code: "FORM 04", titleEn: "Training Evaluation Report", titleTh: "รายงานประเมินผลการอบรม",
+    decisionEn: "Helps decide: what has changed, and the evidence behind the conclusion.", decisionKey: "forms.decision.evaluation",
+  },
 ];
 
 export function AssessmentFormsShowcase() {
@@ -105,6 +117,10 @@ export function AssessmentFormsShowcase() {
                 <span className="shrink-0 font-mono text-[10px] uppercase tracking-widest text-stone"><T en="2 pp" th={tx("forms.pp")} /></span>
               </div>
               <EnOnly><p lang="th" className="font-thai text-xs text-stone">{form.titleTh}</p></EnOnly>
+              <p className="mt-2 text-xs leading-relaxed text-ink-soft">
+                {th ? <span lang="th" className="font-thai">{tx(form.decisionKey)}</span> : form.decisionEn}
+              </p>
+              <EnOnly><p lang="th" className="font-thai text-xs leading-relaxed text-stone">{tx(form.decisionKey)}</p></EnOnly>
             </button>
           </li>
         ))}

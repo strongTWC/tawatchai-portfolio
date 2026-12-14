@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { ArrowRight, Eye } from "lucide-react";
 import { EnOnly, Label, T } from "@/lib/i18n/t";
 import { fill } from "@/lib/i18n/format";
 import { useLang } from "@/lib/i18n/provider";
@@ -199,7 +200,7 @@ function buildSamples(th: boolean): Record<string, { title: string; body: ReactN
   };
 }
 
-export function ModulePreview({ index }: { index: string }) {
+export function ModulePreview({ index, summary }: { index: string; summary?: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { lang } = useLang();
   const th = lang === "th";
@@ -211,12 +212,17 @@ export function ModulePreview({ index }: { index: string }) {
       <button
         type="button"
         onClick={() => ref.current?.showModal()}
-        className="mt-5 self-start font-mono text-[10px] uppercase tracking-widest text-teal underline-offset-4 hover:underline"
+        data-testid="toolkit-preview-button"
+        className="group flex min-h-[44px] w-full items-center justify-between gap-3 border border-teal bg-teal px-4 py-3 font-mono text-[11px] uppercase tracking-widest text-ivory transition-colors hover:bg-ink hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
       >
-        <T
-          en={<>Preview sample <span lang="th" className="font-thai normal-case tracking-normal">· ดูตัวอย่าง</span></>}
-          th={tx("preview.button")}
-        />
+        <span className="flex items-center gap-2">
+          <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <T
+            en={<>Preview sample <span lang="th" className="font-thai normal-case tracking-normal">· ดูตัวอย่าง</span></>}
+            th={tx("preview.button")}
+          />
+        </span>
+        <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
       </button>
       <dialog
         ref={ref}
@@ -243,6 +249,7 @@ export function ModulePreview({ index }: { index: string }) {
               <T en="Close" th={tx("preview.close")} />
             </button>
           </div>
+          {summary ? <div className="mt-5 text-sm leading-relaxed text-ink-soft">{summary}</div> : null}
           <div className="mt-6">{sample.body}</div>
         </div>
       </dialog>

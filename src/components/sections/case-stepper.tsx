@@ -14,34 +14,29 @@ const STEPS = [
     th: "ผลที่พบ: พนักงานรู้จักสินค้าดี แต่ยังเชื่อมประโยชน์ของสินค้ากับความต้องการของลูกค้าไม่ได้ ช่องว่างอยู่ที่การแนะนำ ไม่ใช่ความรู้สินค้า",
   },
   {
-    key: "Learning material",
+    key: "Learning Materials",
     en: "Build a job aid that can be used on the floor. It follows four parts: product knowledge, key selling points, customer benefits, and selling application.",
     th: "ทำใบช่วยงานที่ใช้ได้หน้าเคาน์เตอร์ แบ่งเป็นสี่ส่วน: ความรู้สินค้า จุดขายสำคัญ ประโยชน์ต่อลูกค้า และการนำไปใช้ขาย",
   },
   {
-    key: "Training",
-    en: "Run the session from the trainer guide. The plan moves from demonstration to guided practice and role-play, so the learner practises linking benefit to need.",
-    th: "สอนตามคู่มือผู้สอน เริ่มจากสาธิต ฝึกแบบมีผู้ช่วย แล้วเล่นบทบาทสมมติ เพื่อฝึกเชื่อมประโยชน์กับความต้องการลูกค้า",
+    key: "Trainer Guide",
+    en: "Run the session from the trainer guide. One session covers demonstration, guided practice and role-play, so the learner practises linking benefit to need.",
+    th: "สอนตามคู่มือผู้สอน หนึ่งรอบประกอบด้วยการสาธิต ฝึกแบบมีผู้ช่วย และเล่นบทบาทสมมติ เพื่อฝึกเชื่อมประโยชน์กับความต้องการลูกค้า",
   },
   {
-    key: "Assessment",
+    key: "Practical Skills Assessment",
     en: "Observe the staff member with customers and score the behaviour on the five-level scale. Not observed is excluded, not scored as zero.",
     th: "สังเกตการพูดคุยกับลูกค้าและให้คะแนนพฤติกรรมตามระดับ 1 ถึง 5 ข้อที่ไม่ได้สังเกตจะไม่นับ ไม่ให้เป็นศูนย์",
   },
   {
-    key: "Evaluation",
+    key: "Training Evaluation",
     en: "Check three levels: what was learned, whether it is applied on the floor, and the effect on the business. A real report states the period, the group and the comparison conditions.",
     th: "ตรวจสามระดับ: เรียนรู้อะไร นำไปใช้จริงหรือไม่ และผลต่อธุรกิจ รายงานจริงต้องระบุช่วงเวลา กลุ่ม และเงื่อนไขการเปรียบเทียบ",
   },
   {
-    key: "Coaching",
-    en: "Coach in a cycle: observe, give feedback, practise, follow up, re-assess.",
-    th: "Coaching เป็นรอบ: สังเกต ให้ฟีดแบ็ก ฝึก ติดตาม และประเมินใหม่",
-  },
-  {
-    key: "Follow-up",
-    en: "Ask whether the gap is closed. If yes, record the competency as achieved. If not, add coaching or re-training, then re-assess.",
-    th: "ถามว่าช่องว่างปิดแล้วหรือยัง ถ้าปิดแล้วให้บันทึกว่าทำได้ ถ้ายังให้ Coaching หรือฝึกซ้ำ แล้วประเมินใหม่",
+    key: "Coaching & Follow-up",
+    en: "Coach in a cycle: observe, give feedback, practise, follow up, re-assess. Then ask whether the gap is closed. If yes, record the competency as achieved. If not, add coaching or re-training, then re-assess.",
+    th: "Coaching เป็นรอบ: สังเกต ให้ฟีดแบ็ก ฝึก ติดตาม และประเมินใหม่ จากนั้นถามว่าช่องว่างปิดแล้วหรือยัง ถ้าปิดแล้วให้บันทึกว่าทำได้ ถ้ายังให้ Coaching หรือฝึกซ้ำ แล้วประเมินใหม่",
   },
 ] as const;
 
