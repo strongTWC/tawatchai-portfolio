@@ -31,7 +31,8 @@ const config: Config = {
         serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "Menlo", "monospace"],
-        thai: ["Leelawadee UI", "Thonburi", "Tahoma", "Noto Sans Thai", "sans-serif"],
+        // โหมด EN = system Thai เดิม; โหมด TH เพิ่ม IBM Plex Sans Thai (globals.css)
+        thai: ["var(--font-thai)"],
       },
       letterSpacing: {
         widest2: "0.25em",

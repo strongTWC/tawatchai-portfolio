@@ -3,6 +3,10 @@ import { SITE } from "@/lib/site";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { LanguageProvider } from "@/lib/i18n/provider";
+import { MainRegion } from "@/components/layout/main-region";
+import { SkipLink } from "@/components/layout/skip-link";
+import { plexThai } from "./fonts/plex-thai";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -42,19 +46,17 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    // HTML แบบ static เป็นภาษาอังกฤษเสมอ provider เปลี่ยน lang/data-lang หลัง hydrate (R04)
+    <html lang="en" data-lang="en" className={plexThai.variable}>
       <body className="grain bg-ivory font-sans text-ink">
-        <a
-          href="#main"
-          className="fixed left-4 top-4 z-[80] -translate-y-24 rounded-none bg-ink px-4 py-2 font-mono text-xs uppercase tracking-widest text-ivory transition-transform focus:translate-y-0"
-        >
-          Skip to content
-        </a>
-        <SmoothScroll>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-        </SmoothScroll>
+        <LanguageProvider>
+          <SkipLink />
+          <SmoothScroll>
+            <Header />
+            <MainRegion>{children}</MainRegion>
+            <Footer />
+          </SmoothScroll>
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -3,6 +3,9 @@ import { Linkedin, Mail } from "lucide-react";
 import { Reveal } from "@/components/layout/reveal";
 import { ArrowButton } from "@/components/ui/arrow-button";
 import { profile } from "@/data/profile";
+import { T } from "@/lib/i18n/t";
+import { withEm } from "@/lib/i18n/format";
+import { tx } from "@/i18n/th";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -16,13 +19,22 @@ export default function ContactPage() {
       <section data-testid="contact-hero" className="pt-28 sm:pt-36 lg:pt-44">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <Reveal>
-            <p className="font-mono text-xs uppercase tracking-widest2 text-teal">Contact</p>
+            <p className="font-mono text-xs uppercase tracking-widest2 text-teal"><T en="Contact" th={tx("contact.eyebrow")} /></p>
             <h1 className="mt-6 max-w-4xl font-serif text-4xl font-light leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-              Let's start a <em className="italic text-teal">conversation</em>
+              <T
+                en={
+                  <>
+                    Let&apos;s start a <em className="italic text-teal">conversation</em>
+                  </>
+                }
+                th={withEm(tx("contact.title"), "italic text-teal")}
+              />
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-stone">
-              Whether it is a retail training role, a product knowledge programme or a learning
-              project for luxury teams — I would be glad to hear about it.
+              <T
+                en="Whether it is a retail training role, a product knowledge programme or a learning project for luxury teams — I would be glad to hear about it."
+                th={tx("contact.lead")}
+              />
             </p>
           </Reveal>
         </div>
@@ -37,13 +49,13 @@ export default function ContactPage() {
             >
               <Mail className="h-6 w-6 text-teal" strokeWidth={1.5} aria-hidden />
               <div className="mt-12">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-stone-light">Email</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-stone-light"><T en="Email" th={tx("contact.email")} /></p>
                 <a
                   data-testid="contact-email-value"
                   href={`mailto:${profile.email}`}
                   className="mt-3 inline-block break-all font-mono text-sm text-ink transition-colors hover:text-teal"
                 >
-                  {profile.email}
+                  <T en={profile.email} th={profile.email} />
                 </a>
               </div>
             </div>
@@ -57,7 +69,7 @@ export default function ContactPage() {
               <Linkedin className="h-6 w-6 text-teal" strokeWidth={1.5} aria-hidden />
               <div className="mt-12">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
-                  LinkedIn
+                  <T en="LinkedIn" th="LinkedIn" />
                 </p>
                 <a
                   data-testid="contact-linkedin-value"
@@ -66,7 +78,7 @@ export default function ContactPage() {
                   rel="noreferrer"
                   className="mt-3 inline-block break-all font-mono text-sm text-ink transition-colors hover:text-teal"
                 >
-                  {profile.linkedin}
+                  <T en={profile.linkedin} th={profile.linkedin} />
                 </a>
               </div>
             </div>
@@ -78,12 +90,19 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <Reveal className="border-t border-hairline pt-12">
             <p className="max-w-xl font-serif text-2xl leading-snug tracking-tight sm:text-3xl">
-              Useful to mention: <em className="italic text-teal">your team</em>, the skills you
-              want to build, and how you picture the learning.
+              <T
+                en={
+                  <>
+                    Useful to mention: <em className="italic text-teal">your team</em>, the skills you want to build, and
+                    how you picture the learning.
+                  </>
+                }
+                th={withEm(tx("contact.tip"), "italic text-teal")}
+              />
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <ArrowButton href="/projects" variant="outline" testId="contact-see-work-button">
-                Explore the work first
+                <T en="Explore the work first" th={tx("contact.cta")} />
               </ArrowButton>
             </div>
           </Reveal>

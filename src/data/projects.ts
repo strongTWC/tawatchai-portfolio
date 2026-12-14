@@ -161,7 +161,7 @@ export const projects: Project[] = [
       outcomes: [
         "A complete, ready-to-run workshop kit — agenda, notes and practice activities",
         "A discovery question framework adaptable to any beauty category",
-        "Peer-reviewed design — developed as a portfolio demonstration, not yet delivered in a company setting",
+        "Developed as a portfolio demonstration — not yet delivered in a company setting",
       ],
       glance: {
         problem: [
@@ -189,7 +189,7 @@ export const projects: Project[] = [
       "On-the-job coaching for new and transitioning team members — structured floor shadowing, guided practice and feedback loops through the first weeks on the floor.",
     role: "Floor coach and onboarding buddy",
     outcomes:
-      "New joiners reached independent confidence faster; recurring gaps fed back into refresher content.",
+      "New joiners received structured support to build confidence in working independently; recurring gaps fed back into refresher content.",
     coverImage: "/images/cover_ojt.jpg",
     completedAt: "2023-01-20",
     featured: false,
@@ -212,8 +212,8 @@ export const projects: Project[] = [
         "Fed recurring gaps back into simple refresher content for the team",
       ],
       outcomes: [
-        "New joiners reached independent confidence noticeably faster within the team",
-        "A repeatable shadowing and debrief rhythm the team still uses",
+        "New joiners received structured support to build confidence in working independently.",
+        "A repeatable shadowing and debrief rhythm the team used.",
         "Qualitative observations only — no formal metrics recorded",
       ],
     },
@@ -364,7 +364,7 @@ export const projects: Project[] = [
     slug: "fragrance-storytelling-guide",
     category: "Product Knowledge & Training",
     summary:
-      "A long-form self-initiated guide that turns fragrance education into a structured storytelling craft — olfactory families, layering logic and the conversation frameworks that help advisors translate scent into story. This record intentionally carries an extended title and description to test typography at its limits: how a display serif behaves when a project title runs to several lines, how card grids absorb uneven content, and how the reading rhythm holds across long-form editorial layouts.",
+      "A long-form self-initiated guide that turns fragrance education into a structured storytelling craft — olfactory families, layering logic and the conversation frameworks that help advisors translate scent into story.",
     role: "Author and instructional designer (demonstration project)",
     coverImage: "/images/cover_fragrance.jpg",
     completedAt: "2024-08-30",

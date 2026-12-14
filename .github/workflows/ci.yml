@@ -9,6 +9,8 @@ on:
     branches:
       - development
       - main
+      # BL03: integration branch for the bilingual phases (PRs into it get tsc + build)
+      - feat/bilingual
   workflow_dispatch:
 
 permissions:

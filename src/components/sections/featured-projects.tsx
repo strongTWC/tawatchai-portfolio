@@ -4,6 +4,9 @@ import { ProjectCard } from "@/components/project-card/project-card";
 import { ArticleCard } from "@/components/project-card/article-card";
 import { Reveal } from "@/components/layout/reveal";
 import { getFeaturedProjects } from "@/lib/projects";
+import { T } from "@/lib/i18n/t";
+import { withEm } from "@/lib/i18n/format";
+import { tx } from "@/i18n/th";
 
 export function FeaturedProjects() {
   const featured = getFeaturedProjects().slice(0, 3);
@@ -13,16 +16,21 @@ export function FeaturedProjects() {
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <SectionHeading
-            eyebrow="Featured Projects"
+            eyebrow={<T en="Featured Projects" th={tx("home.featured.eyebrow")} />}
             title={
-              <>
-                Selected work, from the floor <em className="italic text-teal">to the classroom</em>
-              </>
+              <T
+                en={
+                  <>
+                    Selected work, from the floor <em className="italic text-teal">to the classroom</em>
+                  </>
+                }
+                th={withEm(tx("home.featured.title"), "italic text-teal")}
+              />
             }
           />
           <Reveal delay={0.1} className="shrink-0">
             <ArrowButton href="/projects" variant="outline" testId="view-all-projects-button">
-              View all projects
+              <T en="View all projects" th={tx("home.featured.viewAll")} />
             </ArrowButton>
           </Reveal>
         </div>

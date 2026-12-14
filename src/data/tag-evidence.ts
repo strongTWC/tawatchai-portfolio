@@ -33,7 +33,7 @@ export const TAG_EVIDENCE: Record<string, TagEvidence> = {
     extra: [{ label: "Coaching observation checklist", href: "/projects/retail-coaching-observation-checklist" }],
   },
   Workshops: {
-    note: "A customer-discovery workshop, designed and facilitated.",
+    note: "A customer-discovery workshop design, built as a portfolio demonstration.",
     projects: ["customer-discovery-training-workshop"],
   },
   "Curriculum Design": {

@@ -1,5 +1,8 @@
 import { cn } from "@/lib/utils";
 import type { ProjectType } from "@/types/project";
+import { Label, T } from "@/lib/i18n/t";
+import { tx } from "@/i18n/th";
+import { projectTypeLabel } from "@/i18n/labels";
 
 const TYPE_STYLES: Record<ProjectType, string> = {
   "Historical Experience": "border-ink/25 text-ink",
@@ -24,7 +27,8 @@ export function TypeBadge({
       )}
     >
       <span className="h-1 w-1 rounded-full bg-current" aria-hidden />
-      {type}
+      {/* type คือ key (ห้ามแปล) แสดงผลผ่าน label map (N7/V1) */}
+      <Label entry={projectTypeLabel[type]} />
     </span>
   );
 }
@@ -46,7 +50,7 @@ export function PlaceholderChip({ className }: { className?: string }) {
         className
       )}
     >
-      Placeholder
+      <T en="Placeholder" th={tx("tag.placeholder")} />
     </span>
   );
 }

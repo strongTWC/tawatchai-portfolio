@@ -4,12 +4,9 @@
 // Each option has one competency and a three-part feedback: what worked, what to adjust, why.
 // Clinic scenarios stay on product advice and the limits of consultation: no diagnosis, no treatment, referral to a doctor.
 
-export type Lang = "th" | "en";
-
-export type Localized = {
-  th: string;
-  en: string;
-};
+// ใช้ชนิดภาษากลางของทั้งเว็บ (C-14) export ต่อเพื่อไม่ให้ import เดิมเสีย
+export type { Lang, Localized } from "@/lib/i18n/types";
+import type { Localized } from "@/lib/i18n/types";
 
 export type Competency =
   | "Service Recovery & Empathy"
