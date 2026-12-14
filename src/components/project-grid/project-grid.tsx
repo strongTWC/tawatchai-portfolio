@@ -46,7 +46,9 @@ export function ProjectGrid({ projects, children }: { projects: Project[]; child
 
   return (
     <div data-testid="project-grid">
-      <h2 className="mb-6 font-serif text-3xl text-ink"><T en="Explore all projects" th="สำรวจผลงานทั้งหมด" /></h2>
+      {/* ลำดับหน้า: เคสเด่น → การ์ดรอง → Explore all projects + ตัวกรอง + กริด (แสดงเคสเด่นเฉพาะตอนไม่ได้ค้น/กรอง) */}
+      {browsing && children}
+      <h2 className={cn("mb-6 font-serif text-3xl text-ink", browsing && children ? "mt-12" : "")}><T en="Explore all projects" th="สำรวจผลงานทั้งหมด" /></h2>
       <div className="flex flex-col gap-6 border-y border-hairline py-6 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2" role="group" aria-label={t({ en: "Filter projects by category", th: tx("grid.filterAria") })}>
           {["All", ...PROJECT_CATEGORIES].map((c) => (
@@ -99,7 +101,6 @@ export function ProjectGrid({ projects, children }: { projects: Project[]; child
         )}
       </p>
 
-      {browsing && children}
       {filtered.length === 0 ? (
         <div
           data-testid="project-grid-empty"
