@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { Download, ExternalLink } from "lucide-react";
 import { Reveal } from "@/components/layout/reveal";
-import { TypeBadge } from "@/components/ui/tag";
+import { Label } from "@/lib/i18n/t";
+import { projectTypeLabel } from "@/i18n/labels";
 import type { WorkSample } from "@/data/work-samples";
 import { T } from "@/lib/i18n/t";
 import { fill } from "@/lib/i18n/format";
@@ -16,6 +17,22 @@ import { localWorkSample } from "@/i18n/localize-data";
  * สีชุดเอกสาร (#F9F7F2 / #CFC9B9 / #2E7D7E) ใช้เฉพาะในกรอบ preview ตามที่ Tong อนุมัติ
  * ปุ่มและข้อความนอกกรอบใช้ token เดิมของเว็บ
  */
+/**
+ * ป้ายสถานะ "Portfolio Demonstration" ของส่วนนี้ (ข้อความ + จุด + กรอบ ไม่พึ่งสีอย่างเดียว)
+ * ใช้ label เดิมจาก projectTypeLabel ไม่แก้ TypeBadge ที่ใช้ร่วมกับหน้าอื่น
+ */
+function DemonstrationStatus() {
+  return (
+    <span
+      data-testid="project-type-badge"
+      className="inline-flex items-center gap-2.5 border border-teal bg-teal-wash px-4 py-2 font-mono text-xs uppercase tracking-widest text-teal"
+    >
+      <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
+      <Label entry={projectTypeLabel["Portfolio Demonstration"]} />
+    </span>
+  );
+}
+
 export function TrainingWorkSamples({ samples }: { samples: WorkSample[] }) {
   const { lang } = useLang();
   const th = lang === "th";
@@ -25,11 +42,12 @@ export function TrainingWorkSamples({ samples }: { samples: WorkSample[] }) {
     <section
       data-testid="training-work-samples"
       aria-labelledby="training-work-samples-title"
-      className="border-t border-hairline bg-ivory-soft py-16 sm:py-24"
+      className="border-y border-hairline bg-hairline/70 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
         <Reveal>
-          <TypeBadge type="Portfolio Demonstration" />
+          <span aria-hidden className="mb-6 block h-0.5 w-12 bg-teal" />
+          <DemonstrationStatus />
           <h2
             id="training-work-samples-title"
             className="mt-6 font-serif text-2xl tracking-tight sm:text-3xl"
@@ -44,7 +62,7 @@ export function TrainingWorkSamples({ samples }: { samples: WorkSample[] }) {
           </p>
         </Reveal>
 
-        <ul className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2" data-testid="work-sample-list">
+        <ul className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2" data-testid="work-sample-list">
           {samples.map((raw, i) => {
             const { value: s, langOf } = localWorkSample(raw, lang);
             const L = (f: "kind" | "description" | "meta" | "previewAlt") => (th ? langOf(f) : undefined);
@@ -53,7 +71,7 @@ export function TrainingWorkSamples({ samples }: { samples: WorkSample[] }) {
               <Reveal delay={i * 0.06} className="flex w-full">
                 <article
                   data-testid={`work-sample-${s.id}`}
-                  className="flex w-full flex-col rounded-md border border-hairline bg-ivory p-6"
+                  className="flex w-full flex-col rounded-md border border-stone/30 bg-white p-6 shadow-sm sm:p-8"
                 >
                   {/* กรอบ preview: ใช้สีชุดเอกสารเฉพาะตรงนี้ */}
                   <a
@@ -62,14 +80,14 @@ export function TrainingWorkSamples({ samples }: { samples: WorkSample[] }) {
                     rel="noopener noreferrer"
                     aria-label={th ? fill(tx("ws.previewAria"), { kind_th: s.kind }) : `View ${s.kind} PDF (opens in a new tab)`}
                     data-testid="work-sample-preview"
-                    className="group block border border-[#CFC9B9] bg-[#F9F7F2] p-4 transition-colors hover:border-[#2E7D7E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal sm:p-6"
+                    className="group block border border-[#CFC9B9] bg-[#F9F7F2] p-3 transition-colors hover:border-[#2E7D7E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal sm:p-5"
                   >
-                    <div className="relative mx-auto aspect-[210/297] w-full max-w-[22rem] overflow-hidden border border-[#CFC9B9] bg-white">
+                    <div className="relative mx-auto aspect-[210/297] w-full max-w-[30rem] overflow-hidden border border-[#CFC9B9] bg-white shadow-sm">
                       <Image
                         src={s.preview}
                         alt={s.previewAlt}
                         fill
-                        sizes="(min-width: 768px) 22rem, 90vw"
+                        sizes="(min-width: 1024px) 30rem, (min-width: 768px) 40vw, 90vw"
                         className="object-cover object-top"
                       />
                     </div>
@@ -95,7 +113,7 @@ export function TrainingWorkSamples({ samples }: { samples: WorkSample[] }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-testid="work-sample-view"
-                      className="inline-flex h-12 items-center gap-2 rounded-sm border border-ink px-6 text-sm font-medium text-ink transition-colors hover:bg-ivory-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal"
+                      className="inline-flex h-12 items-center gap-2 rounded-sm bg-teal px-6 text-sm font-medium text-ivory transition-colors hover:bg-teal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal"
                     >
                       <T en="View PDF" th={tx("ws.view")} />
                       <ExternalLink className="h-4 w-4" aria-hidden />
@@ -107,7 +125,7 @@ export function TrainingWorkSamples({ samples }: { samples: WorkSample[] }) {
                       href={s.pdf}
                       download
                       data-testid="work-sample-download"
-                      className="link-sweep inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal"
+                      className="inline-flex h-12 items-center gap-2 rounded-sm border border-teal px-5 text-sm font-medium text-teal transition-colors hover:bg-teal-wash focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal"
                     >
                       <Download className="h-4 w-4" aria-hidden />
                       <T en="Download PDF" th={tx("ws.download")} />
