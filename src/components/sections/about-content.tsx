@@ -116,28 +116,29 @@ export function AboutContent() {
         </div>
       </section>
 
-      <section data-testid="about-history-section" className="pb-20 pt-16 sm:pb-28 sm:pt-20">
+      <section data-testid="about-history-section" className="pb-12 pt-16 sm:pb-16 sm:pt-20">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <Reveal>
             <h2 className={SECTION_LABEL}>
               <T en="Career Progression" th="เส้นทางความก้าวหน้าในอาชีพ" />
             </h2>
-            <div className="mt-8 grid grid-cols-1 gap-10 border-t border-hairline pt-8 md:grid-cols-2 md:gap-16" data-testid="employment-history-list">
+            <div className="mt-8 grid grid-cols-1 gap-10 border-t border-hairline pt-8 md:grid-cols-2 md:gap-10" data-testid="employment-history-list">
               <div data-testid="employment-entry">
                 <p className="font-serif text-xl tracking-tight sm:text-2xl">{employment.company}</p>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-stone-light"><T en={employment.period} th="สิ้นสุดการทำงาน 31 สิงหาคม 2026" /></p>
-                <ol className="mt-6 flex flex-col gap-3" data-testid="progression-list">
+                <ol className="relative mt-6 flex flex-col gap-3 pl-6 before:absolute before:bottom-2 before:left-[3px] before:top-2 before:w-px before:bg-teal/40" data-testid="progression-list">
                   {PROGRESSION.map((title, i) => (
-                    <li key={title} className="flex items-baseline gap-4">
+                    <li key={title} className="relative flex items-baseline gap-4">
+                      <span aria-hidden className="absolute -left-6 top-2 h-[7px] w-[7px] rounded-full border border-teal bg-ivory" />
                       <span className="font-mono text-[10px] text-teal">0{i + 1}</span>
                       <span lang="en" className="font-serif text-lg sm:text-xl">{title}</span>
                     </li>
                   ))}
                 </ol>
               </div>
-              <div data-testid="assignment-block" className="border-l-2 border-gold bg-ivory-soft px-6 py-5">
+              <div data-testid="assignment-block" className="flex h-full flex-col border-l-2 border-gold bg-ivory-soft px-6 py-5">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-teal">
-                  <T en="Assigned work · supporting, not a job title" th="งานที่ได้รับมอบหมาย · งานสนับสนุน ไม่ใช่ชื่อตำแหน่ง" />
+                  <T en="Training responsibilities" th="ความรับผิดชอบด้านการอบรม" />
                 </p>
                 <p lang="en" className="mt-3 font-serif text-lg">Assistant Trainer assignment</p>
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft">
@@ -146,6 +147,11 @@ export function AboutContent() {
                     th="ได้รับมอบหมายให้สนับสนุนงาน Assistant Trainer ทั้งการอบรมสินค้า Onboarding และการโค้ชหน้างาน ควบคู่กับหน้าที่ขาย"
                   />
                 </p>
+                <ul className="mt-4 flex flex-col gap-1 text-sm text-ink-soft" data-testid="assignment-focus-list">
+                  <li><T en="Product Training" th="การอบรมสินค้า" /></li>
+                  <li><T en="Onboarding" th="Onboarding" /></li>
+                  <li><T en="Floor Coaching" th="การโค้ชหน้างาน" /></li>
+                </ul>
               </div>
             </div>
           </Reveal>
