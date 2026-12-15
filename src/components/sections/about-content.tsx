@@ -257,7 +257,7 @@ export function AboutContent() {
 
       <section data-testid="about-cta-section" className="pb-24 sm:pb-32">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
-          <Reveal className="relative flex flex-col items-start justify-between gap-8 border border-gold/30 bg-ivory-soft p-8 md:flex-row md:items-center md:p-12">
+          <Reveal className="relative flex flex-col items-start justify-between gap-8 border border-gold/30 bg-ivory-soft p-8 md:p-12 lg:flex-row lg:items-center">
             {/* มุมการ์ดเชิญสีทอง */}
             <span aria-hidden className="absolute -left-px -top-px h-5 w-5 border-l border-t border-gold" />
             <span aria-hidden className="absolute -right-px -top-px h-5 w-5 border-r border-t border-gold" />
