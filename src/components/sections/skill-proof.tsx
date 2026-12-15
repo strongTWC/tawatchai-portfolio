@@ -10,7 +10,7 @@ import { tx } from "@/i18n/th";
 /** ปุ่มทักษะ → กล่องหลักฐานด้านล่าง (กดซ้ำเพื่อปิด) */
 export function SkillProof({ skills }: { skills: string[] }) {
   const [open, setOpen] = useState<string | null>(null);
-  const proof = open ? SKILL_PROOF[open] : undefined;
+  const proof = open && SKILL_PROOF[open]?.hidden !== true ? SKILL_PROOF[open] : undefined;
   // OD-7: ชื่อทักษะ (chip) คงภาษาอังกฤษทั้งสองโหมด
   const { lang } = useLang();
   const enLang = lang === "th" ? "en" : undefined;
