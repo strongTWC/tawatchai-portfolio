@@ -224,6 +224,10 @@ export function AboutContent() {
                 <p className="mt-3 text-base leading-relaxed">
                   <T en="Modern Professional Supervisory Skills" th="หลักสูตร Modern Professional Supervisory Skills" />
                 </p>
+                <p lang="en" className="mt-6 text-base leading-relaxed">ITU Academy — How to Design and Develop an Online Course</p>
+                <p lang="en" className="mt-2 text-sm text-stone">Course completed; course-completion badge issued 11 November 2026. This is a course-completion badge, not a professional certification. Exact final assessment score is not stated.</p>
+                <p lang="en" className="mt-6 text-base leading-relaxed">The L&D Academy — L&D Foundations Learning Path</p>
+                <p lang="en" className="mt-2 text-sm text-stone">Certificate of Completion awarded 11 November 2026.</p>
               </div>
               <div data-testid="independent-learning-entry">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
