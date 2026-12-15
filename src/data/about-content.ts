@@ -18,7 +18,7 @@ export const JOURNEY_IMAGES: Record<string, { src: string; alt: string; caption:
   },
 };
 
-export type Proof = { en: string; th: string; source: "owner" | "cv" | "qualitative" };
+export type Proof = { en: string; th: string; source: "owner" | "cv" | "qualitative"; hidden?: boolean };
 
 /**
  * หลักฐานต่อทักษะ (key ต้องตรงกับ profile.skills)
@@ -31,11 +31,13 @@ export const SKILL_PROOF: Record<string, Proof> = {
     en: "Raised units per transaction (UPT) from 1.7 to 3.1 items per bill by linking products to the client's needs.",
     th: "เพิ่มจำนวนชิ้นต่อบิล (UPT: Units per Transaction) จาก 1.7 เป็น 3.1 ชิ้น ด้วยการเชื่อมโยงสินค้า",
     source: "owner",
+    hidden: true, // ซ่อนชั่วคราว: รอยืนยันช่วงเวลา/กลุ่มที่วัด/ขอบเขตผลลัพธ์ (อนุมัติ 2026-12-15)
   },
   "VIP Client Management": {
     en: "Managed a VIP client base of 150 clients with personal follow-up.",
     th: "บริหารฐานลูกค้า VIP 150 ราย",
     source: "owner",
+    hidden: true, // ซ่อนชั่วคราว: รอยืนยันที่มาของตัวเลข (อนุมัติ 2026-12-15)
   },
   "Product Knowledge Development": {
     en: "Designed a selling-points job aid and short videos to help the team present skincare with confidence.",
