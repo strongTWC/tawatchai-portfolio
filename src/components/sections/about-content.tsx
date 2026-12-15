@@ -58,6 +58,13 @@ const RESPONSIBILITIES = [
   },
 ];
 
+// ตัวเลขตาม Approved Brief ABOUT-UI-03 (ห้ามเพิ่มหรือเปลี่ยนค่าเอง)
+const METRICS = [
+  { value: "4", en: "Counters", th: "เคาน์เตอร์" },
+  { value: "~30", en: "Team Members", th: "สมาชิกทีม" },
+  { value: "~50", en: "New Hires Onboarded", th: "พนักงานใหม่ที่ได้รับ Onboarding" },
+];
+
 const SKILLS = [
   {
     name: "Product Knowledge Development",
@@ -95,7 +102,7 @@ export function AboutContent() {
   const { value: localized, langOf } = localProfile(profile, lang);
   return (
     <>
-      <section data-testid="about-hero" className="pt-28 sm:pt-36 lg:pt-44">
+      <section data-testid="about-hero" className="pt-24 sm:pt-28 lg:pt-32">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-widest2 text-teal"><T en="About" th={tx("about.eyebrow")} /></p>
@@ -165,11 +172,19 @@ export function AboutContent() {
       <section data-testid="about-responsibilities-section" className="pb-20 sm:pb-28">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <Reveal>
-            <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
+            <div>
               <div>
                 <h2 className={SECTION_LABEL}>
                   <T en="Key Responsibilities" th={tx("about.resp.title")} />
                 </h2>
+                <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3" data-testid="metric-cards">
+                  {METRICS.map((metric) => (
+                    <li key={metric.en} data-testid="metric-card" className="border border-hairline bg-ivory-soft px-6 py-5">
+                      <p className="font-serif text-4xl font-light text-teal" aria-hidden>{metric.value}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-soft"><T en={metric.en} th={metric.th} /></p>
+                    </li>
+                  ))}
+                </ul>
                 <ul className="mt-8 flex flex-col gap-5 border-t border-hairline pt-8" data-testid="responsibilities-list">
                   {RESPONSIBILITIES.map((item) => (
                     <li key={item.en} className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
@@ -181,11 +196,11 @@ export function AboutContent() {
                   ))}
                 </ul>
               </div>
-              <div data-testid="about-skills-section">
+              <div data-testid="about-skills-section" className="mt-16 sm:mt-20">
                 <h2 className={SECTION_LABEL}>
                   <T en="Skills & Competencies" th={tx("about.skills.title")} />
                 </h2>
-                <dl className="mt-8 flex flex-col gap-6 border-t border-hairline pt-8" data-testid="skills-list">
+                <dl className="mt-8 grid grid-cols-1 gap-x-12 gap-y-8 border-t border-hairline pt-8 md:grid-cols-2" data-testid="skills-list">
                   {SKILLS.map((skill) => (
                     <div key={skill.name} data-testid="skill-item">
                       <dt lang="en" className="font-mono text-[10px] uppercase tracking-widest text-teal">{skill.name}</dt>
