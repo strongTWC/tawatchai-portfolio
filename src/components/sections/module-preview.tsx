@@ -1,7 +1,10 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { ArrowRight, Eye } from "lucide-react";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
+import "@/components/ui/module-sheet.css";
 import { EnOnly, Label, T } from "@/lib/i18n/t";
 import { fill } from "@/lib/i18n/format";
 import { useLang } from "@/lib/i18n/provider";
@@ -53,6 +56,8 @@ const rowsNumbered = (k: Parameters<typeof tx>[0]) =>
     const m = r.match(/^(\S+) ([^:]+): (.*)$/);
     return m ? [m[1], m[2], m[3]] : [r, "", ""];
   });
+
+const subscribeNoop = () => () => {};
 
 function buildSamples(th: boolean): Record<string, { title: string; body: ReactNode }> {
   return {
@@ -200,8 +205,29 @@ function buildSamples(th: boolean): Record<string, { title: string; body: ReactN
   };
 }
 
+// สีและระยะของ BottomSheet ดึงจาก design tokens ของเว็บ (ivory, ink, hairline, stone) ไม่ใช้สีของเดโม
+const SHEET_THEME = {
+  "--bsh-bg": "#FAF8F5",
+  "--bsh-ink": "#121212",
+  "--bsh-muted": "#6A6662",
+  "--bsh-line": "#E8E2D9",
+  "--bsh-hi": "rgba(255, 255, 255, 0.6)",
+  "--bsh-hi-top": "rgba(255, 255, 255, 0.6)",
+  "--bsh-scrim": "#121212",
+  "--bsh-scrim-max": "0.5",
+  "--bsh-shade": "rgba(18, 18, 18, 0.18)",
+  "--bsh-grip": "rgba(18, 18, 18, 0.2)",
+  "--bsh-grip-hover": "rgba(18, 18, 18, 0.4)",
+  "--bsh-btn": "#F3EFEA",
+  "--bsh-btn-hover": "#E8E2D9",
+  "--bsh-radius": "0px",
+  "--bsh-max": "44rem",
+  "--bsh-side-width": "36rem",
+} as CSSProperties;
+
 export function ModulePreview({ index, summary }: { index: string; summary?: ReactNode }) {
-  const ref = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
   const { lang } = useLang();
   const th = lang === "th";
   const sample = buildSamples(th)[index];
@@ -211,7 +237,8 @@ export function ModulePreview({ index, summary }: { index: string; summary?: Rea
     <>
       <button
         type="button"
-        onClick={() => ref.current?.showModal()}
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
         data-testid="toolkit-preview-button"
         className="group flex min-h-[44px] w-full items-center justify-between gap-3 border border-teal bg-teal px-4 py-3 font-mono text-[11px] uppercase tracking-widest text-ivory transition-colors hover:bg-ink hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
       >
@@ -224,35 +251,43 @@ export function ModulePreview({ index, summary }: { index: string; summary?: Rea
         </span>
         <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
       </button>
-      <dialog
-        ref={ref}
-        aria-label={th ? fill(tx("preview.dialogAria"), { title: sample.title }) : `Sample: ${sample.title}`}
-        onClick={(e) => {
-          if (e.target === ref.current) ref.current?.close();
-        }}
-        className="m-auto w-[min(92vw,44rem)] max-h-[85dvh] border border-hairline bg-ivory p-0 text-ink backdrop:bg-ink/50"
-      >
-        <div data-lenis-prevent className="max-h-[85dvh] overflow-y-auto p-6 sm:p-8">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
-                <Label entry={contentLabel.illustrativeTemplate} /> · <Label entry={contentLabel.fictionalBrand} /> ·{" "}
-                <Label entry={contentLabel.notRealRecord} />
-              </p>
-              <h3 className="mt-3 font-serif text-2xl tracking-tight">{sample.title}</h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => ref.current?.close()}
-              className="shrink-0 border border-ink px-3 py-2 font-mono text-[10px] uppercase tracking-widest transition-colors hover:bg-ink hover:text-ivory"
+      {/* Portal ไปที่ body เพื่อให้ fixed ไม่ติด transform ของ Reveal; data-lenis-prevent ให้ Lenis ไม่แย่งการเลื่อน */}
+      {mounted &&
+        createPortal(
+          <div data-lenis-prevent>
+            <BottomSheet
+              open={open}
+              onOpenChange={setOpen}
+              label={th ? fill(tx("preview.dialogAria"), { title: sample.title }) : `Sample: ${sample.title}`}
+              snapPoints={[0.5, 0.9]}
+              defaultSnap={1}
+              className="module-sheet"
+              style={SHEET_THEME}
+              header={
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
+                    <Label entry={contentLabel.illustrativeTemplate} /> · <Label entry={contentLabel.fictionalBrand} /> ·{" "}
+                    <Label entry={contentLabel.notRealRecord} />
+                  </p>
+                  <h3 className="mt-3 font-serif text-2xl tracking-tight">{sample.title}</h3>
+                </div>
+              }
+              footer={
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="w-full border border-ink py-3 font-mono text-[11px] uppercase tracking-widest transition-colors hover:bg-ink hover:text-ivory"
+                >
+                  <T en="Close" th={tx("preview.close")} />
+                </button>
+              }
             >
-              <T en="Close" th={tx("preview.close")} />
-            </button>
-          </div>
-          {summary ? <div className="mt-5 text-sm leading-relaxed text-ink-soft">{summary}</div> : null}
-          <div className="mt-6">{sample.body}</div>
-        </div>
-      </dialog>
+              {summary ? <div className="mt-1 text-sm leading-relaxed text-ink-soft">{summary}</div> : null}
+              <div className="mt-6 pb-2">{sample.body}</div>
+            </BottomSheet>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

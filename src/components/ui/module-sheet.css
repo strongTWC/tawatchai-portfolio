@@ -1,0 +1,14 @@
+/* ปรับ BottomSheet ให้เข้ากับหน้า Toolkit: มุมตรง ปุ่มปิดสี่เหลี่ยม ตามภาษาการ์ดของเว็บ */
+.bsh.module-sheet .bsh-close {
+  border: 1px solid var(--bsh-ink);
+  border-radius: 0;
+  background: transparent;
+}
+.bsh.module-sheet .bsh-close:hover {
+  background: var(--bsh-ink);
+  color: var(--bsh-bg);
+  transform: none;
+}
+.bsh.module-sheet .bsh-handle span {
+  border-radius: 0;
+}
