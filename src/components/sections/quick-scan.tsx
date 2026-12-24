@@ -5,30 +5,10 @@ import { StatCard } from "@/components/sections/stat-card";
 import { T, useT } from "@/lib/i18n/t";
 import { tx, txEn } from "@/i18n/th";
 
+// ตัวเลขปีและ CHANEL ย้ายขึ้นไปอยู่ใน Hero แล้ว (HOME-UX-01) ส่วนนี้จึงเหลือเฉพาะเรื่องที่ไม่ซ้ำ
 // id เป็น key คงที่ (ไม่ใช้ข้อความที่เปลี่ยนตามภาษาเป็น key)
 // back: ต้นฉบับเป็นไทย ภาษาอังกฤษเป็นคำแปล (C-20, E5)
 const ITEMS = [
-  {
-    id: "years",
-    value: "15+",
-    label: { en: "Years in high-end retail", th: tx("home.highlights.1.label") },
-    note: { en: "Luxury sales, clienteling and service", th: tx("home.highlights.1.note") },
-    back: {
-      th: "ประสบการณ์กว่า 15 ปีในธุรกิจ Luxury Retail & Beauty ตั้งแต่ระดับปฏิบัติการหน้าเคาน์เตอร์จนถึงการพัฒนาทีม",
-      en: txEn("home.highlights.1.back"),
-    },
-  },
-  {
-    id: "chanel",
-    value: "10",
-    label: { en: "Years with CHANEL", th: tx("home.highlights.2.label") },
-    note: { en: "Beauty & skincare, Aug 2016 – Aug 2026", th: tx("home.highlights.2.note") },
-    // CI-7 (E6, Tong อนุมัติ 2026-12-10): ตัดข้อความเป้ายอดขาย 100% ที่ไม่มีหลักฐาน
-    back: {
-      th: "10 ปีกับแบรนด์ CHANEL พัฒนาจาก Makeup Specialist สู่ Senior Specialist",
-      en: txEn("home.highlights.2.back"),
-    },
-  },
   {
     id: "ojt",
     value: "OJT",
@@ -56,14 +36,14 @@ export function QuickScan() {
   const t = useT();
   return (
     <section data-testid="highlights-section" aria-label={t({ en: "Professional highlights", th: tx("home.highlights.aria") })} className="border-y border-hairline">
-      <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+      <div className="mx-auto max-w-7xl px-6 py-12 sm:px-10 sm:py-16 lg:px-16">
         <Reveal>
           <p className="font-mono text-[10px] uppercase tracking-widest text-teal">
             <T en="Professional Highlights" th={tx("home.highlights.eyebrow")} />
           </p>
           <div
             data-testid="highlights-grid"
-            className="mt-10 grid grid-cols-1 gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-10 grid grid-cols-1 gap-px bg-hairline sm:grid-cols-2"
           >
             {ITEMS.map((item) => (
               <StatCard key={item.id} value={item.value} label={item.label} note={item.note} back={item.back} />
