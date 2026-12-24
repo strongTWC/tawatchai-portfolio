@@ -9,6 +9,7 @@ import { ProjectCard } from "@/components/project-card/project-card";
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { EASE } from "@/components/layout/reveal";
+import { SELECTED_WORK } from "@/lib/projects";
 import { cn, slugify } from "@/lib/utils";
 import { T, useT } from "@/lib/i18n/t";
 import { fill } from "@/lib/i18n/format";
@@ -44,11 +45,11 @@ export function ProjectGrid({ projects, children }: { projects: Project[]; child
   }, [projects, category, query]);
 
   const browsing = category === "All" && !query.trim();
-  const cards = browsing ? filtered.filter((p) => !["p01", "p02", "p04"].includes(p.id)) : filtered;
+  const cards = browsing ? filtered.filter((p) => !SELECTED_WORK.some((id) => id === p.id)) : filtered;
 
   return (
     <div data-testid="project-grid">
-      {/* ลำดับหน้า: เคสเด่น → การ์ดรอง → Explore all projects + ตัวกรอง + กริด (แสดงเคสเด่นเฉพาะตอนไม่ได้ค้น/กรอง) */}
+      {/* ลำดับหน้า: ผลงานคัดสรร → Explore all projects + ตัวกรอง + กริด (แสดงผลงานคัดสรรเฉพาะตอนไม่ได้ค้น/กรอง) */}
       {browsing && children}
       <h2 className={cn("mb-6 font-serif text-3xl text-ink", browsing && children ? "mt-12" : "")}><T en="Explore all projects" th="สำรวจผลงานทั้งหมด" /></h2>
       <div className="flex flex-col gap-6 border-y border-hairline py-6 md:flex-row md:items-center md:justify-between">

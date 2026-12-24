@@ -6,7 +6,8 @@ import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/types/project";
 import type { ProjectHighlight } from "@/data/project-summaries";
 import { Metric } from "@/components/ui/metric";
-import { TypeBadge } from "@/components/ui/tag";
+import { TypeBadge, ValidationBadge } from "@/components/ui/tag";
+import type { ValidationStatus } from "@/data/hr-evidence";
 import { cn } from "@/lib/utils";
 import { T, useT } from "@/lib/i18n/t";
 import { fill } from "@/lib/i18n/format";
@@ -26,12 +27,15 @@ export function ProjectCard({
   variant = "standard",
   summary,
   highlight,
+  validation,
   className,
 }: {
   project: Project;
   variant?: "featured" | "standard" | "compact";
   summary?: { en: string; th: string };
   highlight?: ProjectHighlight;
+  /** ใส่เฉพาะงานที่มีบันทึกรองรับ (คนละความหมายกับประเภทงาน) */
+  validation?: ValidationStatus;
   className?: string;
 }) {
   const featured = variant === "featured";
@@ -94,7 +98,10 @@ export function ProjectCard({
             <span className="text-sm font-medium text-teal">
               <T en={project.category} th={categoryLabel[project.category]?.th} />
             </span>
-            <TypeBadge type={project.projectType} />
+            <span className="flex max-w-full flex-wrap items-center gap-2">
+              <TypeBadge type={project.projectType} />
+              {validation && <ValidationBadge status={validation} />}
+            </span>
           </div>
 
           <h3 lang={attrLang(langOf("title"))} className="mt-3 font-serif text-xl leading-snug tracking-tight sm:text-2xl">

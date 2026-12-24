@@ -144,7 +144,7 @@ Avoid: gradient text, glassmorphism, purple gradients, three identical centered 
 
 - Home: hero (left-aligned overline, headline, 1 supporting sentence, primary CTA "Recruiter Overview" + secondary "Explore Work", 3 key metrics) → highlights → featured case (STAR) → competencies → selected projects → contact. Experience numbers live in the hero only (`src/data/key-metrics.ts`); do not repeat them in the highlights or marquee.
 - HR: summary → target roles → key metrics → resume + contact → selected work (3) → role-based skills matrix. The resume button stays above the fold on desktop.
-- Projects page: filter by type (Training / Sales / Process), grid, each card links to a case page.
+- Projects page: selected work in the owner-approved order (Product Knowledge → OJT & Onboarding → Skincare with metrics → Toolkit link card → Interactive Assessment System, `SELECTED_WORK` in `src/lib/projects.ts`) → search and category filter → grid of the rest. Home shows the first three. The Toolkit card is a link, not a project record.
 - Case page: Context → Problem → Action → Result → What I'd do next. Result section first image-free, numbers and sources visible.
 
 ## 7. Content rules that affect design
