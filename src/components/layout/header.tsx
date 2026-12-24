@@ -3,11 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { IconButton, buttonClasses } from "@/components/ui/button";
-import { EASE } from "@/components/layout/reveal";
 import { LanguageSwitch } from "@/components/layout/language-switch";
 import { T, useT } from "@/lib/i18n/t";
 import { ui } from "@/i18n/ui";
@@ -28,6 +27,7 @@ const HR_LINK = { href: "/hr", label: "HR view · 30s", text: ui.nav.hr };
 const TAP = "relative after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']";
 
 export function Header() {
+  const reduce = useReducedMotion();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const t = useT();
@@ -136,18 +136,13 @@ export function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: EASE }}
+            transition={{ duration: reduce ? 0 : 0.15 }}
             className="fixed inset-x-0 bottom-0 top-16 z-40 bg-ivory overflow-y-auto sm:top-20 lg:hidden"
             data-testid="mobile-menu-overlay"
           >
             <nav aria-label={t(ui.header.mobileNav)} className="flex min-h-full flex-col justify-center gap-2 px-6 py-8">
               {LINKS.map((l, i) => (
-                <motion.div
-                  key={l.href}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.08 + i * 0.07, ease: EASE }}
-                >
+                <div key={l.href} className="rise">
                   <Link
                     href={l.href}
                     aria-current={pathname.startsWith(l.href) ? "page" : undefined}
@@ -160,14 +155,9 @@ export function Header() {
                     <span className="font-mono text-xs text-teal">{l.index}</span>
                     <span className="font-serif text-4xl font-light tracking-tight"><T en={l.text.en} th={l.text.th} /></span>
                   </Link>
-                </motion.div>
+                </div>
               ))}
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.08 + LINKS.length * 0.07, ease: EASE }}
-                className="mt-8"
-              >
+              <div className="rise mt-8">
                 <Link
                   href={HR_LINK.href}
                   data-testid="mobile-nav-link-hr-view"
@@ -175,7 +165,7 @@ export function Header() {
                 >
                   <T en={HR_LINK.text.en} th={HR_LINK.text.th} />
                 </Link>
-              </motion.div>
+              </div>
               <p className="mt-10 text-xs text-stone">
                 <T en={ui.header.tagline.en} th={ui.header.tagline.th} />
               </p>

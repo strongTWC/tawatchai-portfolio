@@ -11,7 +11,7 @@ export function Footer() {
         <div className="flex flex-col justify-between gap-12 md:flex-row md:items-end">
           <div>
             <p lang="en" className="font-serif text-4xl font-light tracking-tight sm:text-5xl">
-              Tawatchai<span className="text-teal">.</span>
+              Tawatchai<span className="text-teal-light">.</span>
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-stone-light">
               <T en={ui.footer.tagline.en} th={ui.footer.tagline.th} />

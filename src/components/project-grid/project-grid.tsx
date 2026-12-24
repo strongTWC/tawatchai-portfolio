@@ -1,14 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { projectSummaries } from "@/data/project-summaries";
 import { Search } from "lucide-react";
 import { PROJECT_CATEGORIES, type Project } from "@/types/project";
 import { ProjectCard } from "@/components/project-card/project-card";
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { EASE } from "@/components/layout/reveal";
 import { SELECTED_WORK } from "@/lib/projects";
 import { cn, slugify } from "@/lib/utils";
 import { T, useT } from "@/lib/i18n/t";
@@ -118,25 +116,14 @@ export function ProjectGrid({ projects, children }: { projects: Project[]; child
           </Button>
         </div>
       ) : (
-        <motion.div
-          layout
-          className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout">
-            {cards.map((project) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.5, ease: EASE }}
-              >
-                <ProjectCard project={project} summary={projectSummaries[project.id]} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        // การ์ดใหม่เลื่อนเข้าที่เล็กน้อย (.rise) ผลการกรองอ่านได้ทันที ไม่มี fade หรือการ์ดบินข้ามหน้า
+        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {cards.map((project) => (
+            <div key={project.id} className="rise">
+              <ProjectCard project={project} summary={projectSummaries[project.id]} />
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );

@@ -1,61 +1,46 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 export const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+/**
+ * MOTION-UX-01: เนื้อหาต้องอ่านได้ตั้งแต่ HTML แรกจาก server จึงขยับตำแหน่งอย่างเดียว ห้ามใช้ opacity
+ * โหมดลดการเคลื่อนไหวปิดด้วย CSS (.reveal ใน globals.css) เพราะ style เริ่มต้นจาก server ใส่ transform มาเสมอ
+ */
 export function Reveal({
   children,
   className,
   delay = 0,
-  y = 28,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
-  y?: number;
 }) {
-  const reduce = useReducedMotion();
   return (
     <motion.div
-      className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      className={cn("reveal", className)}
+      initial={{ y: 12 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.85, delay, ease: EASE }}
+      transition={{ duration: 0.5, delay, ease: EASE }}
     >
       {children}
     </motion.div>
   );
 }
 
-export function MaskedLines({
-  lines,
-  className,
-  lineClassName,
-  delay = 0.2,
-  stagger = 0.12,
-}: {
-  lines: ReactNode[];
-  className?: string;
-  lineClassName?: string;
-  delay?: number;
-  stagger?: number;
-}) {
-  const reduce = useReducedMotion();
+/** หัวข้อแยกบรรทัด: ทุกบรรทัดมองเห็นทันที แล้วเลื่อนเข้าที่ไล่กันเล็กน้อย (CSS ล้วน ไม่รอ JavaScript) */
+export function MaskedLines({ lines, lineClassName }: { lines: ReactNode[]; lineClassName?: string }) {
   return (
-    <span className={className}>
+    <span>
       {lines.map((line, i) => (
         <span key={i} className="mask-line">
-          <motion.span
-            className={lineClassName}
-            initial={reduce ? { opacity: 0 } : { y: "112%" }}
-            animate={{ y: "0%", opacity: 1 }}
-            transition={{ duration: 0.9, delay: delay + i * stagger, ease: EASE }}
-          >
+          <span className={cn("rise", lineClassName)} style={{ animationDelay: `${i * 60}ms` }}>
             {line}
-          </motion.span>
+          </span>
         </span>
       ))}
     </span>
