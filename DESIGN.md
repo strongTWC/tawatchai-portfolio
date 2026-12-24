@@ -142,7 +142,8 @@ Avoid: gradient text, glassmorphism, purple gradients, three identical centered 
 
 ## 6. Layout patterns
 
-- Home: hero (left-aligned name, role, 1-line value statement, 2 CTAs) → quick scan (role, years, specialties, languages) → featured case (STAR) → competencies → selected projects grid (2 columns) → contact.
+- Home: hero (left-aligned overline, headline, 1 supporting sentence, primary CTA "Recruiter Overview" + secondary "Explore Work", 3 key metrics) → highlights → featured case (STAR) → competencies → selected projects → contact. Experience numbers live in the hero only (`src/data/key-metrics.ts`); do not repeat them in the highlights or marquee.
+- HR: summary → target roles → key metrics → resume + contact → selected work (3) → role-based skills matrix. The resume button stays above the fold on desktop.
 - Projects page: filter by type (Training / Sales / Process), grid, each card links to a case page.
 - Case page: Context → Problem → Action → Result → What I'd do next. Result section first image-free, numbers and sources visible.
 
