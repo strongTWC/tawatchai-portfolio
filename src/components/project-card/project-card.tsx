@@ -54,10 +54,7 @@ export function ProjectCard({
       <Link
         href={`/projects/${project.slug}`}
         data-testid={`project-card-link-${project.slug}`}
-        // compact ไม่มีภาพ ข้อความที่มองเห็นจึงใช้เป็นชื่อลิงก์ได้เลย (WCAG 2.5.3 Label in Name)
-        aria-label={
-          variant === "compact" ? undefined : th ? fill(tx("card.aria"), { title: p.title }) : `View case study: ${project.title}`
-        }
+        // ไม่ใส่ aria-label: ชื่อลิงก์คือข้อความที่มองเห็นบนการ์ด (WCAG 2.5.3 Label in Name)
         className={featured ? "grid items-center gap-6 lg:grid-cols-[4fr_5fr] lg:gap-12" : "flex h-full flex-col"}
       >
         {variant !== "compact" && (

@@ -11,7 +11,7 @@ export function ArticleCard() {
   const t = useT();
   return (
     <article data-testid="article-card-ld-roadmap" className="group flex h-full flex-col">
-      <Link href="/insights/ld-career-roadmap" aria-label={t({ en: "Read the interactive guide: L&D career roadmap, Thailand", th: tx("home.article.aria") })} className="flex h-full flex-col">
+      <Link href="/insights/ld-career-roadmap" className="flex h-full flex-col">
         <div className="relative overflow-hidden border border-hairline bg-ivory-soft">
           <div className="relative aspect-[16/10]">
             <Image

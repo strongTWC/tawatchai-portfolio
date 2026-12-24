@@ -99,7 +99,7 @@ export function AssessmentFormsShowcase() {
                 lastTrigger.current = e.currentTarget;
                 setSelected(form.id);
               }}
-              aria-label={th ? fill(tx("forms.openAria"), { titleTh: form.titleTh }) : `Open ${form.titleEn}, 2 pages`}
+              aria-haspopup="dialog"
               className="group block w-full text-left"
             >
               <div className="rounded-[13px] border border-hairline bg-ivory-soft/[0.35] bg-gradient-to-br from-white/75 via-transparent to-white/50 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_3px_11px_rgba(18,18,18,0.05)] backdrop-blur-[7px] transition-colors group-hover:border-teal sm:p-3.5">

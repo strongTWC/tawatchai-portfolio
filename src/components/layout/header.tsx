@@ -141,7 +141,7 @@ export function Header() {
             data-testid="mobile-menu-overlay"
           >
             <nav aria-label={t(ui.header.mobileNav)} className="flex min-h-full flex-col justify-center gap-2 px-6 py-8">
-              {LINKS.map((l, i) => (
+              {LINKS.map((l) => (
                 <div key={l.href} className="rise">
                   <Link
                     href={l.href}
