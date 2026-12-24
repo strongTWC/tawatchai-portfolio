@@ -40,6 +40,17 @@ const config: Config = {
       maxWidth: {
         "8xl": "88rem",
       },
+      // UI-SYSTEM-01: ขนาดกลางของปุ่ม ตัวกรอง และช่องกรอก (DESIGN.md §4–5)
+      minHeight: {
+        control: "48px",
+        "control-sm": "44px",
+      },
+      borderRadius: {
+        control: "2px",
+      },
+      transitionDuration: {
+        control: "200ms",
+      },
     },
   },
   plugins: [],
