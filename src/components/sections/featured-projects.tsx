@@ -6,15 +6,19 @@ import { Reveal } from "@/components/layout/reveal";
 import { getSelectedProjects } from "@/lib/projects";
 import { T } from "@/lib/i18n/t";
 import { withEm } from "@/lib/i18n/format";
+import { cn } from "@/lib/utils";
 import { tx } from "@/i18n/th";
+
+/** งานที่เด่นที่สุดบนหน้า Home ลำดับผลงานยังเป็นไปตาม SELECTED_WORK (HOME-UX-02B) */
+const LEAD_SLUG = "ojt-onboarding-coaching-support";
 
 export function FeaturedProjects() {
   const featured = getSelectedProjects(3);
 
   return (
-    <section data-testid="featured-projects-section" className="pb-24 pt-8 sm:pb-32 sm:pt-12 lg:pb-40 lg:pt-16">
+    <section data-testid="featured-projects-section" className="pb-24 pt-8 sm:pb-32 lg:pb-40 lg:pt-10">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
-        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
             eyebrow={<T en="Featured Projects" th={tx("home.featured.eyebrow")} />}
             title={
@@ -35,15 +39,24 @@ export function FeaturedProjects() {
           </Reveal>
         </div>
 
-        <ul className="mt-14 divide-y divide-hairline">
-          {featured.map((project, i) => (
-            <li key={project.id} className="py-8 first:pt-0 lg:py-10">
-              <Reveal>
-                <ProjectCard project={project} variant="row" lead={i === 0} />
-              </Reveal>
-            </li>
-          ))}
-          <li className="pt-8 lg:pt-10">
+        <ul className="mt-10 divide-y divide-hairline">
+          {featured.map((project) => {
+            const lead = project.slug === LEAD_SLUG;
+            return (
+              <li
+                key={project.id}
+                className={cn(
+                  "py-8 first:pt-0",
+                  lead && "lg:py-12 lg:[&_a]:grid-cols-[3fr_2fr] max-sm:[&_h3]:text-2xl md:[&_h3]:text-3xl"
+                )}
+              >
+                <Reveal>
+                  <ProjectCard project={project} variant="row" lead={lead} />
+                </Reveal>
+              </li>
+            );
+          })}
+          <li className="pt-8">
             <Reveal>
               <ArticleCard />
             </Reveal>
