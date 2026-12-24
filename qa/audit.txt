@@ -1,12 +1,12 @@
-visible ms / {"h1":1064,"lead":1231,"cta":1381}
+visible ms / {"h1":1070,"lead":1221,"cta":1371}
  SSR opacity:0 blocks 16
-visible ms /hr {"h1":32,"cta":32}
+visible ms /hr {"h1":21,"cta":21}
  SSR opacity:0 blocks 1
-visible ms /projects {"h1":560}
+visible ms /projects {"h1":544}
  SSR opacity:0 blocks 8
-visible ms /about {"h1":571}
+visible ms /about {"h1":543}
  SSR opacity:0 blocks 5
-visible ms /practice {"h1":16}
+visible ms /practice {"h1":22}
  SSR opacity:0 blocks 0
 pages 156 overflow [] clip [] errs []
 small targets, 390 en:
@@ -101,8 +101,8 @@ small targets, 390 en:
     '/insights/ld-career-roadmap@1440th:2',
     '/contact@1440th:2',
     '/projects/skincare-sales-development-initiative@1440th:7',
-    '/projects/luxury-clienteling-playbook@1440th:7',
-    '/projects/product-knowledge-development-programme@1440th:7'
+    '/projects/product-knowledge-development-programme@1440th:7',
+    '/projects/luxury-clienteling-playbook@1440th:7'
   ]
 }
 contrast ex [
@@ -162,11 +162,11 @@ contrast ex [
 ]
 / 336 en h=7400 {"h1":[152,278],"work":[502,550],"hl":[1160,1668],"img":[736,1096],"resume":null,"table":null}
 /hr 336 en h=5751 {"h1":[128,194],"work":null,"hl":null,"img":null,"resume":[762,810],"table":[3058,5014]}
-/ 336 th h=7395 {"h1":[158,316],"work":[545,593],"hl":[1213,1740],"img":[789,1149],"resume":null,"table":null}
-/hr 336 th h=5827 {"h1":[134,215],"work":null,"hl":null,"img":null,"resume":[801,849],"table":[3008,5062]}
+/ 336 th h=7463 {"h1":[180,338],"work":[594,642],"hl":[1281,1809],"img":[857,1217],"resume":null,"table":null}
+/hr 336 th h=5854 {"h1":[134,215],"work":null,"hl":null,"img":null,"resume":[828,876],"table":[3036,5090]}
 / 375 en h=7366 {"h1":[152,278],"work":[502,550],"hl":[1209,1717],"img":[736,1145],"resume":null,"table":null}
 /hr 375 en h=5463 {"h1":[128,194],"work":null,"hl":null,"img":null,"resume":[743,791],"table":[2850,4726]}
-/ 375 th h=7388 {"h1":[158,316],"work":[481,529],"hl":[1198,1725],"img":[725,1134],"resume":null,"table":null}
+/ 375 th h=7407 {"h1":[158,316],"work":[481,529],"hl":[1217,1744],"img":[744,1153],"resume":null,"table":null}
 /hr 375 th h=5577 {"h1":[134,215],"work":null,"hl":null,"img":null,"resume":[801,849],"table":[2831,4813]}
 / 390 en h=7281 {"h1":[152,278],"work":[502,550],"hl":[1227,1736],"img":[736,1163],"resume":null,"table":null}
 /hr 390 en h=5340 {"h1":[128,194],"work":null,"hl":null,"img":null,"resume":[743,791],"table":[2767,4603]}
@@ -174,7 +174,7 @@ contrast ex [
 /hr 390 th h=5530 {"h1":[134,215],"work":null,"hl":null,"img":null,"resume":[801,849],"table":[2807,4766]}
 / 768 en h=7512 {"h1":[184,340],"work":[480,528],"hl":[1618,1992],"img":[694,1554],"resume":null,"table":null}
 /hr 768 en h=3700 {"h1":[160,200],"work":null,"hl":null,"img":null,"resume":[640,688],"table":[1918,3103]}
-/ 768 th h=7613 {"h1":[190,396],"work":[514,562],"hl":[1663,2050],"img":[739,1599],"resume":null,"table":null}
+/ 768 th h=7663 {"h1":[190,396],"work":[544,592],"hl":[1713,2100],"img":[789,1649],"resume":null,"table":null}
 /hr 768 th h=3787 {"h1":[166,215],"work":null,"hl":null,"img":null,"resume":[679,727],"table":[1905,3190]}
 / 1024 en h=5077 {"h1":[168,360],"work":[500,548],"hl":[730,1105],"img":[178,616],"resume":null,"table":null}
 /hr 1024 en h=3261 {"h1":[160,256],"work":null,"hl":null,"img":null,"resume":[538,586],"table":[1719,2664]}
@@ -182,5 +182,5 @@ contrast ex [
 /hr 1024 th h=3387 {"h1":[166,296],"work":null,"hl":null,"img":null,"resume":[554,602],"table":[1673,2790]}
 / 1440 en h=5187 {"h1":[184,376],"work":[516,564],"hl":[763,1138],"img":[128,699],"resume":null,"table":null}
 /hr 1440 en h=2956 {"h1":[160,208],"work":null,"hl":null,"img":null,"resume":[445,493],"table":[1534,2359]}
-/ 1440 th h=5287 {"h1":[174,429],"work":[546,594],"hl":[787,1175],"img":[140,711],"resume":null,"table":null}
+/ 1440 th h=5337 {"h1":[174,429],"work":[577,625],"hl":[837,1225],"img":[165,736],"resume":null,"table":null}
 /hr 1440 th h=3024 {"h1":[166,231],"work":null,"hl":null,"img":null,"resume":[462,510],"table":[1557,2427]}

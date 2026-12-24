@@ -1,4 +1,4 @@
-# UI-SYSTEM-01: Known Issues (commit 5903ff3)
+# UI-SYSTEM-01: Known Issues (commit 33129e7)
 
 ผลด้านล่างคงเป็น FAIL ตามที่วัดได้ ไม่มีการแก้ Test หรือเปลี่ยนผลเป็น PASS
 
@@ -7,7 +7,11 @@
 | KI-1 Contrast | FAIL | ตัวอักษรสี stone-light (2.26–2.58:1) และ gold (2.05:1) ต่ำกว่า 4.5:1 ใน 9 หน้า จำนวนจุดต่อหน้า: Home 6, About 6, Practice 2, Planner 1, Roadmap 2, Contact 2, Case study 7–8 หน้า /projects, /hr และ /toolkit ไม่พบ | เท่ากับ main | MOTION-UX-01 (Accessibility) |
 | KI-2 AC-6 | FAIL | หน้า About โหมดไทย คำว่า "CHANEL" 1 จุดไม่มี lang="en" ส่วนการสุ่มตรวจระหว่างสลับภาษา PASS | เหมือน main | ABOUT-UX-01 |
 | KI-3 AC-17 | FAIL (Roadmap) | ตัวเลขหน้า Roadmap โหมดไทยไม่ตรงกับ baseline เพราะชุดทดสอบต้องเทียบกับเวอร์ชันก่อนมีระบบสองภาษา ส่วน Practice และ Planner PASS | เหมือน main | ต้องกำหนด baseline ใหม่โดย Owner |
-| KI-4 ภาพหน้าเต็ม | ข้อจำกัด | เนื้อหาที่ Fade-in จะแสดงเมื่อเลื่อนไปถึงเท่านั้น ภาพถ่ายทั้งหน้าที่เลื่อนเร็วเกินไปจึงมีส่วนที่ว่าง | เหมือน main | MOTION-UX-01 |
+
+## Screenshot Capture Issue (ไม่ใช่ Functional Defect ตามที่ Owner รับทราบ 2026-12-24)
+- หัวข้อ Selected Work และปุ่ม View All Projects หายไปจากภาพ After ของ Home รอบแรก เพราะสคริปต์เลื่อนหน้าเร็วกว่าที่ Fade-in จะเริ่ม
+- เมื่อเลื่อนถึงส่วนนั้น ทั้งหัวข้อและปุ่มแสดงครบทั้ง 16 configurations (2 ความกว้าง, EN/TH, Reduced Motion เปิด/ปิด, วิธีเลื่อน 2 แบบ) ตรวจบน 5903ff3
+- ภาพชุดนี้ถ่ายใหม่บน 33129e7 หลัง Animation แสดงผลครบ
 
 NOT TESTED: Lint (ไม่มี ESLint ในโปรเจกต์), Firefox, Safari/WebKit
 
