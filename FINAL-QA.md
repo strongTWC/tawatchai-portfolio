@@ -3,6 +3,11 @@
 Branch `feat/ui-system-01-component-standardization`, PR #81 (Draft), เทียบกับ main `a3aa59d`
 ผลทั้งหมดรันใหม่บน commit นี้ด้วย production build ในเครื่อง ยกเว้น CI และ Vercel ที่อ่านสถานะจาก GitHub
 
+## สถานะสำหรับ Independent QA
+- ตรวจที่ commit `a6bcc53` ซึ่ง Freeze ไว้ระหว่างรอผล
+- Lint และ Safari จริงคงเป็น NOT TESTED
+- ยังไม่ Merge จนกว่า Owner จะให้ Final Approval
+
 ## Mandatory fixes
 | รายการ | ผล | หลักฐาน |
 |---|---|---|
@@ -29,7 +34,7 @@ AC-17 เทียบกับ main ปัจจุบันยัง FAIL ท�
 | Safari จริงบน macOS / iOS | NOT TESTED ใช้ WebKitGTK แทนไม่ได้ทั้งหมด |
 | Keyboard: เมนู, ตัวกรอง, Practice จนจบ, Dialog แบบฟอร์ม | PASS |
 | ตัวกรองหมวดหมู่ Projects และ HR ได้ผลเหมือน main | PASS |
-| Lint ใน Repo / CI | NOT TESTED ไม่มี ESLint ในโปรเจกต์ ต้องขอ Owner Exception |
+| Lint ใน Repo / CI | NOT TESTED ได้ Owner Exception เฉพาะ PR #81 (ข้อความในแชท 2026-12-24 20:39 น.) Tech Debt อยู่ใน PR #82 |
 | ESLint ภายนอก (eslint-config-next 15.5.29) บน `src/` | 0 errors, 0 warnings ไม่นับเป็น Lint ของโปรเจกต์ |
 | หน้าเว็บจริงบน Vercel Preview | NOT TESTED เครือข่ายของเครื่องทดสอบเข้า vercel.app ไม่ได้ |
 
