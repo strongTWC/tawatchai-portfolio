@@ -1,0 +1,23 @@
+PASS other pages same as main: 44 views []
+PASS home axe en 336 [[],[]]
+  clamped summaries en 336 4
+PASS home axe en 390 [[],[]]
+  clamped summaries en 390 3
+PASS home axe en 768 [[],[]]
+  clamped summaries en 768 0
+PASS home axe en 1440 [[],[]]
+  clamped summaries en 1440 0
+PASS home axe th 336 [[],[]]
+  clamped summaries th 336 4
+PASS home axe th 390 [[],[]]
+  clamped summaries th 390 3
+PASS home axe th 768 [[],[]]
+  clamped summaries th 768 0
+PASS home axe th 1440 [[],[]]
+  clamped summaries th 1440 0
+PASS focus ring on every stop 37 []
+PASS tab order follows page, main stops 22 
+   hero-recruiter-button | hero-explore-work-button | view-all-projects-button | project-card-link-product-knowledge-developme | project-card-link-ojt-onboarding-coaching-sup | project-card-link-skincare-sales-development- | /insights/ld-career-roadmap | highlight-cell | highlight-cell | Pause | learning-card-cta | Clienteling | Skincare & Fragrance | Service Excellence | Knowledge Design | OJT | Workshops | Curriculum Design | Onboarding | Facilitation | contact-cta-button | contact-cta-projects-button
+PASS no-JS: metrics and lead card visible 
+PASS motion: no hidden content in hero/work 
+failures 0

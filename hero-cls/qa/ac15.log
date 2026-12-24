@@ -1,0 +1,4 @@
+PASS | AC-15 | EN loads no Thai font; TH loads at most 2 Thai woff2 | {"en":[],"th":["e2e5214eb9ed2ea9.woff2","43ec41667659ee50.woff2"]}
+
+1/1 passed
+exit 0

@@ -1,0 +1,4 @@
+336 text same true count 263 263 diff 1 [["DIV.rise mt-8 flex flex-wrap gap-4 24 418 288 112","DIV.rise mt-8 flex flex-col items-start gap- 24 418 202 112"]]
+375 text same true count 263 263 diff 1 [["DIV.rise mt-8 flex flex-wrap gap-4 24 429 327 112","DIV.rise mt-8 flex flex-col items-start gap- 24 429 202 112"]]
+390 text same true count 263 263 diff 1 [["DIV.rise mt-8 flex flex-wrap gap-4 24 434 342 112","DIV.rise mt-8 flex flex-col items-start gap- 24 434 202 112"]]
+430 text same true count 263 263 diff 242 [["SECTION.home-hero 0 0 430 1154","SECTION.home-hero 0 0 430 1218"],["DIV.mx-auto grid max-w-7xl grid-cols-1 gap-8 0 112 430 1010","DIV.mx-auto grid max-w-7xl grid-cols-1 gap-8 0 112 430 1074"],["DIV.flex flex-col items-start lg:col-span-7 24 112 382 347","DIV.flex flex-col items-start lg:col-span-7 24 112 382 411"]]

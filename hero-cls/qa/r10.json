@@ -1,0 +1,81 @@
+[
+ {
+  "id": "AC-10",
+  "name": "switcher: 44px targets, focus ring, aria-pressed, keyboard, announcement",
+  "ok": true,
+  "detail": {
+   "390": {
+    "role": "group",
+    "label": "Language / ภาษา",
+    "buttons": [
+     {
+      "t": "EN English",
+      "visible": "EN",
+      "lang": "en",
+      "label": "English",
+      "pressed": "true",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "t": "TH ภาษาไทย",
+      "visible": "TH",
+      "lang": "th",
+      "label": "ภาษาไทย",
+      "pressed": "false",
+      "w": 44,
+      "h": 44
+     }
+    ],
+    "keyboard": {
+     "focused": {
+      "t": "TH",
+      "ring": true
+     },
+     "after": {
+      "pressed": "true",
+      "live": "เลือกภาษาไทยแล้ว",
+      "lang": "th"
+     },
+     "backWithSpace": "en"
+    }
+   },
+   "1440": {
+    "role": "group",
+    "label": "Language / ภาษา",
+    "buttons": [
+     {
+      "t": "EN English",
+      "visible": "EN",
+      "lang": "en",
+      "label": "English",
+      "pressed": "true",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "t": "TH ภาษาไทย",
+      "visible": "TH",
+      "lang": "th",
+      "label": "ภาษาไทย",
+      "pressed": "false",
+      "w": 44,
+      "h": 44
+     }
+    ],
+    "keyboard": {
+     "focused": {
+      "t": "TH",
+      "ring": true
+     },
+     "after": {
+      "pressed": "true",
+      "live": "เลือกภาษาไทยแล้ว",
+      "lang": "th"
+     },
+     "backWithSpace": "en"
+    }
+   }
+  }
+ }
+]

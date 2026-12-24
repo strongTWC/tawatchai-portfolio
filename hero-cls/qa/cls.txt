@@ -1,0 +1,20 @@
+PASS TH 390 round 1 live 0.1663 fix 0.057
+PASS TH 390 round 2 live 0.1668 fix 0.057
+PASS TH 390 round 3 live 0.1665 fix 0.057
+FAIL TH 336 CLS live 0.1144 fix 0.1096
+PASS TH 336 overflow, metrics before portrait 
+PASS TH 375 CLS live 0.1766 fix 0.0886
+PASS TH 375 overflow, metrics before portrait 
+PASS TH 430 CLS live 0.0848 fix 0.0788
+PASS TH 430 overflow, metrics before portrait 
+FAIL en 336 geometry and text same as live cls 0 -> 0
+FAIL en 375 geometry and text same as live cls 0 -> 0
+FAIL en 390 geometry and text same as live cls 0 -> 0
+FAIL en 430 geometry and text same as live cls 0 -> 0
+PASS en 768 geometry and text same as live cls 0 -> 0
+PASS en 1024 geometry and text same as live cls 0 -> 0
+PASS en 1440 geometry and text same as live cls 0 -> 0
+PASS th 768 geometry and text same as live cls 0.067 -> 0.0671
+PASS th 1024 geometry and text same as live cls 0.0533 -> 0.0533
+PASS th 1440 geometry and text same as live cls 0.0147 -> 0.0147
+failures 5

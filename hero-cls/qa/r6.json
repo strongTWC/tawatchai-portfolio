@@ -1,0 +1,40 @@
+[
+ {
+  "id": "AC-6",
+  "name": "static scan: Thai text has lang=th, English text in TH mode has lang=en (EN mode compared with baseline)",
+  "ok": true,
+  "detail": {
+   "newIssues": {},
+   "baselineThaiWithoutLang": {
+    "/": 0,
+    "/about": 0,
+    "/projects": 0,
+    "/toolkit": 0,
+    "/practice": 0,
+    "/planner": 0,
+    "/insights/ld-career-roadmap": 0,
+    "/hr": 0,
+    "/contact": 0,
+    "/projects/product-knowledge-development-programme": 0,
+    "/this-page-does-not-exist": 0
+   }
+  }
+ },
+ {
+  "id": "AC-6",
+  "name": "commit sampling: html lang never 'th' while nav text is English (and vice versa)",
+  "ok": true,
+  "detail": {
+   "samples": 32,
+   "mismatch": [],
+   "first": {
+    "lang": "en",
+    "thai": false
+   },
+   "last": {
+    "lang": "th",
+    "thai": true
+   }
+  }
+ }
+]

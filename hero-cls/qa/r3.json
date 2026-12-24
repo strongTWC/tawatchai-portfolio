@@ -1,0 +1,14 @@
+[
+ {
+  "id": "AC-3",
+  "name": "switch keeps path and hash, no navigation event",
+  "ok": true,
+  "detail": {
+   "before": "http://localhost:3100/toolkit#toolkit-flow",
+   "afterTh": "http://localhost:3100/toolkit#toolkit-flow",
+   "afterEn": "http://localhost:3100/toolkit#toolkit-flow",
+   "marker": 42,
+   "navs": 0
+  }
+ }
+]
