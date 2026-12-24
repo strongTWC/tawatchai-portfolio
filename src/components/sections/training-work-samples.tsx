@@ -51,7 +51,7 @@ export function TrainingWorkSamples({ samples }: { samples: WorkSample[] }) {
           <DemonstrationStatus />
           <h2
             id="training-work-samples-title"
-            className="mt-6 font-serif text-2xl tracking-tight sm:text-3xl"
+            className="mt-6 scroll-mt-40 font-serif text-2xl tracking-tight sm:text-3xl"
           >
             <T en="Training Work Samples" th={tx("ws.title")} />
           </h2>

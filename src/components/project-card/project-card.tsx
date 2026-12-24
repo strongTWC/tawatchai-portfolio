@@ -50,7 +50,10 @@ export function ProjectCard({
       <Link
         href={`/projects/${project.slug}`}
         data-testid={`project-card-link-${project.slug}`}
-        aria-label={th ? fill(tx("card.aria"), { title: p.title }) : `View case study: ${project.title}`}
+        // compact ไม่มีภาพ ข้อความที่มองเห็นจึงใช้เป็นชื่อลิงก์ได้เลย (WCAG 2.5.3 Label in Name)
+        aria-label={
+          variant === "compact" ? undefined : th ? fill(tx("card.aria"), { title: p.title }) : `View case study: ${project.title}`
+        }
         className={featured ? "grid items-center gap-6 lg:grid-cols-[4fr_5fr] lg:gap-12" : "flex h-full flex-col"}
       >
         {variant !== "compact" && (
@@ -81,7 +84,13 @@ export function ProjectCard({
         )}
 
         <div className={cn("flex flex-1 flex-col", featured && "min-w-0")}>
-          <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-2", variant !== "compact" && "mt-5")}>
+          <div
+            className={cn(
+              "flex gap-x-3 gap-y-2",
+              // compact เรียงบน-ล่างเสมอ หัวข้อของการ์ดที่อยู่แถวเดียวกันจึงเริ่มระดับเดียวกัน
+              variant === "compact" ? "flex-col items-start" : "mt-5 flex-wrap items-center"
+            )}
+          >
             <span className="text-sm font-medium text-teal">
               <T en={project.category} th={categoryLabel[project.category]?.th} />
             </span>

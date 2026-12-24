@@ -7,7 +7,7 @@ import { getProjectBySlug } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "HR view",
   description:
-    "A one-page summary for recruiters: target roles, three proof points, and a map from common Retail Training and L&D job requirements to the work on this site.",
+    "A one-page summary for recruiters: target roles, key experience metrics, selected work, and a map from common Retail Training and L&D job requirements to the work on this site.",
 };
 
 // แปลง target เป็นลิงก์จริง และตัดรายการที่ project ไม่ได้ Published ออก
@@ -23,6 +23,11 @@ const ROWS: HrEvidenceRow[] = HR_EVIDENCE.flatMap((e) => {
     : [];
 });
 
+// ผลงานคัดสรรสำหรับ recruiter เรียงตาม Brief (HR-UX-01)
+const SELECTED = ["product-knowledge-development-programme", "ojt-onboarding-coaching-support"]
+  .map(getProjectBySlug)
+  .filter((p) => p !== undefined);
+
 export default function HrPage() {
-  return <HrContent rows={ROWS} />;
+  return <HrContent rows={ROWS} selected={SELECTED} />;
 }
