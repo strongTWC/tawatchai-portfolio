@@ -87,7 +87,7 @@ export function Competencies() {
                 >
                   <div className="flex items-start justify-between">
                     <Icon className="h-6 w-6 text-teal" strokeWidth={1.5} aria-hidden />
-                    <span className="font-mono text-xs text-stone-light">{cell.index}</span>
+                    <span className="font-mono text-xs text-stone">{cell.index}</span>
                   </div>
                   <div className="mt-10">
                     <h3 className="font-serif text-2xl tracking-tight"><T en={cell.title} th={cell.titleTh} /></h3>

@@ -12,6 +12,8 @@ const config: Config = {
         hairline: "#E8E2D9",
         gold: "#C5A059",
         pine: "#4C956C",
+        // ข้อความสถานะโทนทองบนพื้นสว่าง (gold ใช้กับเส้นและรูปทรงเท่านั้น)
+        warning: "#8A5A00",
         ink: {
           DEFAULT: "#121212",
           soft: "#2A2A2A",
@@ -24,6 +26,8 @@ const config: Config = {
         teal: {
           DEFAULT: "#005F60",
           hover: "#0A7273",
+          // บนพื้นเข้ม (ink-deep): teal ปกติได้แค่ราว 2.6:1
+          light: "#5FB3B4",
           wash: "rgba(0, 95, 96, 0.08)",
         },
       },

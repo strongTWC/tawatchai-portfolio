@@ -81,7 +81,7 @@ function Landscape() {
             );
           })}
         </ul>
-        <p lang={lt} className={cn("mt-3 text-xs text-stone-light", ft)}>
+        <p lang={lt} className={cn("mt-3 text-xs text-stone", ft)}>
           {t(
             "ทุกองค์กร n=1,217 ส่วนใหญ่อยู่ในสหราชอาณาจักร ไม่ใช่ข้อมูลตลาดไทย ในองค์กรขนาดเล็ก 36% ไม่มีฝ่าย L&D (งานอยู่กับฝ่ายปฏิบัติการหรือผู้จัดการ) ส่วนองค์กรใหญ่ 41% มีฝ่ายเฉพาะทางภายใน HR",
             e("roadmap.cipd.footnote"),
@@ -141,7 +141,7 @@ function Roles() {
             <div className="relative mt-2 h-2 bg-hairline" role="img" aria-label={t(`ช่วงเงินเดือน ${r.range}`, e("roadmap.roles.salaryAria").replace("{range}", rEn.range))}>
               <div className="absolute h-full bg-gold" style={{ left: `${(r.min / maxSal) * 100}%`, width: `${((r.max - r.min) / maxSal) * 100}%` }} />
             </div>
-            <p lang={lt} className={cn("mt-2 text-xs text-stone-light", ft)}>
+            <p lang={lt} className={cn("mt-2 text-xs text-stone", ft)}>
               {t(
                 "ช่วงตัวเลขที่ผู้เขียนรวบรวมจากหน้าเงินเดือนและประกาศงานบน JobsDB ยังไม่ได้ตรวจซ้ำทีละตำแหน่ง ใช้เป็นภาพคร่าว ๆ เท่านั้น ชื่อตำแหน่งและเงินเดือนต่างกันไปตามบริษัท",
                 e("roadmap.roles.salaryNote"),
@@ -190,7 +190,7 @@ function Radar({ values, max }: { values: { label: string; v: number }[]; max: n
 function AcademySkills() {
   // 0 = ยังไม่ประเมิน, 1 = ควรพัฒนา, 2 = พอใช้, 3 = แข็งแรง
   const [lv, setLv] = useState<Record<string, number>>({});
-  const tone = ["border-hairline text-stone", "border-gold text-gold", "border-teal/50 text-teal", "border-teal bg-teal text-ivory"];
+  const tone = ["border-hairline text-stone", "border-gold text-warning", "border-teal/50 text-teal", "border-teal bg-teal text-ivory"];
   const { t, ft, lt, le } = useRoadmapLang();
   const name = t(["ยังไม่ประเมิน", "ควรพัฒนา", "พอใช้", "แข็งแรง"], CHECKLIST_LEVELS_EN);
   const count = (n: number) => ACADEMY_SKILLS.filter((k) => (lv[k] ?? 0) === n).length;
@@ -283,7 +283,7 @@ function Skills() {
         <ul className="space-y-2 lg:col-span-3">
           {shown.map((c) => (
             <li key={c.name} className="border border-hairline bg-white px-4 py-3">
-              <p className="text-sm"><span lang={le}>{c.name}</span>{c.star && <span lang={lt} className={cn("ml-2 text-[11px] text-gold", ft)}>{t("★ ตรงกับช่องว่างที่ไทยรายงาน", e("comp.starNote"))}</span>}</p>
+              <p className="text-sm"><span lang={le}>{c.name}</span>{c.star && <span lang={lt} className={cn("ml-2 text-[11px] text-warning", ft)}>{t("★ ตรงกับช่องว่างที่ไทยรายงาน", e("comp.starNote"))}</span>}</p>
               <p lang={lt} className={cn("mt-1 text-xs leading-relaxed text-stone", ft)}>{t(c.desc, COMPETENCY_DESC_EN[c.name])}</p>
               <div role="radiogroup" aria-label={c.name} className="mt-3 grid grid-cols-3 gap-1">
                 {[1, 2, 3].map((n) => (
@@ -406,7 +406,7 @@ function Law() {
                 ))}
             </>
           ) : <p>{t("ใส่จำนวนลูกจ้างเพื่อเริ่มคำนวณ", e("law.calc.empty"))}</p>}
-          <p className="text-xs text-stone-light">{t("ตัวอย่างเพื่อทำความเข้าใจ ไม่ใช่คำปรึกษาทางกฎหมายหรือภาษี โปรดยืนยันกับกรมพัฒนาฝีมือแรงงาน (กพร.) และกรมสรรพากร", e("law.disclaimer"))}</p>
+          <p className="text-xs text-stone">{t("ตัวอย่างเพื่อทำความเข้าใจ ไม่ใช่คำปรึกษาทางกฎหมายหรือภาษี โปรดยืนยันกับกรมพัฒนาฝีมือแรงงาน (กพร.) และกรมสรรพากร", e("law.disclaimer"))}</p>
         </div>
       </div>
       <ul className="space-y-3">
@@ -414,7 +414,7 @@ function Law() {
           const m = t(raw, MEASURES_EN[i]);
           return (
           <li key={i} className={CARD}>
-            <div className="flex flex-wrap items-baseline justify-between gap-2"><p lang={lt} className={cn("text-base", ft)}>{m.name}</p><span lang={lt} className={cn("text-xs text-gold", ft)}>{m.status}</span></div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2"><p lang={lt} className={cn("text-base", ft)}>{m.name}</p><span lang={lt} className={cn("text-xs text-warning", ft)}>{m.status}</span></div>
             <p lang={lt} className={cn("mt-2 text-sm leading-relaxed text-stone", ft)}>{m.detail}</p>
           </li>
           );
@@ -441,7 +441,7 @@ export default function LdRoadmapPage() {
             e("roadmap.lead"),
           )}
         </p>
-        <p lang={lt} className={cn("mt-3 max-w-2xl text-sm text-stone-light", ft)}>
+        <p lang={lt} className={cn("mt-3 max-w-2xl text-sm text-stone", ft)}>
           {t("ตัวเลขทุกชุดมาจากแหล่งที่ระบุท้ายหน้า เป็นสรุปเพื่อประกอบการตัดสินใจ ควรตรวจกับแหล่งต้นทางก่อนใช้จริง", e("roadmap.sourceNote"))}
         </p>
 

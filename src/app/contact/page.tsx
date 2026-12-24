@@ -49,7 +49,7 @@ export default function ContactPage() {
             >
               <Mail className="h-6 w-6 text-teal" strokeWidth={1.5} aria-hidden />
               <div className="mt-12">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-stone-light"><T en="Email" th={tx("contact.email")} /></p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-stone"><T en="Email" th={tx("contact.email")} /></p>
                 <a
                   data-testid="contact-email-value"
                   href={`mailto:${profile.email}`}
@@ -68,7 +68,7 @@ export default function ContactPage() {
             >
               <Linkedin className="h-6 w-6 text-teal" strokeWidth={1.5} aria-hidden />
               <div className="mt-12">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-stone">
                   <T en="LinkedIn" th="LinkedIn" />
                 </p>
                 <a

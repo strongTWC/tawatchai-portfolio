@@ -46,7 +46,7 @@ export function ProjectDetailArticle({ project }: { project: Project }) {
             <TypeBadge type={project.projectType} />
             <span
               data-testid="project-completed-at"
-              className="font-mono text-[10px] uppercase tracking-widest text-stone-light"
+              className="font-mono text-[10px] uppercase tracking-widest text-stone"
             >
               {th
                 ? project.completedAt
@@ -99,7 +99,7 @@ export function ProjectDetailArticle({ project }: { project: Project }) {
                 aria-label={t({ en: "Cover image to be added", th: tx("case.noImageAria") })}
               >
                 <span className="font-serif text-8xl font-light text-stone-light/50">T</span>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-stone">
                   <T en="Image to be added" th={tx("case.noImage")} />
                 </span>
               </div>
@@ -149,7 +149,7 @@ export function ProjectDetailArticle({ project }: { project: Project }) {
                 { id: "03", title: "Objective", titleTh: tx("case.objective"), body: cs.objective, path: "caseStudy.objective" as const },
               ].map((section, i) => (
                 <Reveal key={section.id} delay={i * 0.04} className="border-t border-hairline py-10">
-                  <p className="font-mono text-xs text-stone-light">{section.id}</p>
+                  <p className="font-mono text-xs text-stone">{section.id}</p>
                   <h2 className="mt-3 font-serif text-2xl tracking-tight sm:text-3xl">
                     <T en={section.title} th={section.titleTh} />
                   </h2>
@@ -160,7 +160,7 @@ export function ProjectDetailArticle({ project }: { project: Project }) {
               ))}
 
               <Reveal className="border-t border-hairline py-10">
-                <p className="font-mono text-xs text-stone-light">04</p>
+                <p className="font-mono text-xs text-stone">04</p>
                 <h2 className="mt-3 font-serif text-2xl tracking-tight sm:text-3xl">
                   <T en="Approach & Activities" th={tx("case.approach")} />
                 </h2>
@@ -194,7 +194,7 @@ export function ProjectDetailArticle({ project }: { project: Project }) {
                       className="h-auto w-full border border-hairline"
                     />
                     {!th && (
-                      <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-widest text-stone-light">
+                      <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-widest text-stone">
                         Simulated illustration to explain the training activity. Not original training media.
                       </figcaption>
                     )}
@@ -203,7 +203,7 @@ export function ProjectDetailArticle({ project }: { project: Project }) {
               )}
 
               <Reveal className="border-t border-b border-hairline py-10">
-                <p className="font-mono text-xs text-stone-light">05</p>
+                <p className="font-mono text-xs text-stone">05</p>
                 <h2 className="mt-3 font-serif text-2xl tracking-tight sm:text-3xl">
                   <T en="Key Outcomes" th={tx("case.outcomes")} />
                 </h2>
@@ -243,7 +243,7 @@ export function NextProjectBand({ next }: { next: Project }) {
         className="group mx-auto flex max-w-7xl flex-col gap-6 px-6 py-16 sm:px-10 sm:py-20 lg:flex-row lg:items-center lg:justify-between lg:px-16"
       >
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest2 text-teal-hover">
+          <p className="font-mono text-xs uppercase tracking-widest2 text-teal-light">
             <T en="Next case study" th={tx("case.next")} />
           </p>
           <p lang={nextLang} className="mt-4 max-w-3xl font-serif text-2xl font-light tracking-tight transition-opacity duration-300 group-hover:opacity-70 sm:text-3xl lg:text-4xl">

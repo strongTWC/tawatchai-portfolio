@@ -16,13 +16,14 @@ Existing brand values are kept (from `tailwind.config.ts`). Source of truth for 
 | `ink-soft` | #2A2A2A | - | Primary button hover, unselected filter text |
 | `ink-deep` | #0D0D0D | #0D0D0D | Page background (dark) |
 | `stone` | #6A6662 | #A6A099 | Secondary text, captions, metadata (light: 5.3:1 on ivory) |
-| `stone-light` | #A6A099 | - | Decorative only. Never for text (2.5:1 on ivory) |
+| `stone-light` | #A6A099 | - | Text on `ink-deep` bands only. On light backgrounds: decoration, never text (2.5:1 on ivory) |
 | `hairline` | #E8E2D9 | #2A2A2A | Borders, dividers |
 | `teal` | #005F60 | #5FB3B4 | Accent: links, selected states, focus ring, active nav |
+| `teal-light` | - | #5FB3B4 | Teal text on `ink-deep` bands (contact band, footer, next case study) |
 | `teal-hover` | #0A7273 | #7CC4C5 | Hover state of teal fills |
 | `teal-wash` | rgba(0,95,96,.08) | rgba(95,179,180,.12) | Tag backgrounds, selected states |
 | `success` | #2E6B3F | #7BC08F | Status: completed, published |
-| `warning` | #8A5A00 | #E0B25A | Status: in progress |
+| `warning` | #8A5A00 | #E0B25A | Status: in progress; gold-toned text on light backgrounds (`gold` is for lines and shapes only) |
 | `error` | #9B2C2C | #E88A8A | Form errors |
 
 Rules:
@@ -98,7 +99,7 @@ One elevation for floating UI (menus, mobile nav):
 - Icon button (`IconButton`): 44×44, 1px `hairline` border, icon 18px, `label` is required.
 - States: focus 2px `teal` outline, offset 3px. Disabled 40% opacity. Toggle (`pressed`) `teal` border and text on `teal-wash`.
   Loading shows a spinner, sets `aria-busy`, ignores clicks and keeps focus.
-- Pages not yet moved to these buttons: Practice, Planner, Roadmap, 404, case stepper, toolkit previews (later phases).
+- Pages not yet moved to these buttons: Planner, Roadmap, 404, case stepper, toolkit previews (later phases).
 
 **Filters** (`ui/segmented-control.tsx`): one choice from a set, built on native radio inputs. 44px high, 14px, wraps to new
 lines, never scrolls sideways. Selected: bg `teal`, text `ivory`. Other: `hairline` border, `ink-soft` text.
@@ -146,6 +147,14 @@ Avoid: gradient text, glassmorphism, purple gradients, three identical centered 
 - HR: summary → target roles → key metrics → resume + contact → selected work (3) → role-based skills matrix. The resume button stays above the fold on desktop.
 - Projects page: selected work in the owner-approved order (Product Knowledge → OJT & Onboarding → Skincare with metrics → Toolkit link card → Interactive Assessment System, `SELECTED_WORK` in `src/lib/projects.ts`) → search and category filter → grid of the rest. Home shows the first three. The Toolkit card is a link, not a project record.
 - Case page: Context → Problem → Action → Result → What I'd do next. Result section first image-free, numbers and sources visible.
+
+## 6b. Motion
+
+- Text, buttons and navigation are readable from the first HTML the server sends. Entrance motion moves position only
+  (12px, up to 0.5s) and never uses opacity, masks or a delay that hides content.
+- Above the fold uses CSS (`.rise`), so it does not wait for JavaScript. Below the fold uses `Reveal`.
+- `prefers-reduced-motion`: no entrance motion, parallax, marquee or smooth scrolling.
+- Practice: changing step moves focus to the start of the new step. Feedback is an `aria-live` region.
 
 ## 7. Content rules that affect design
 

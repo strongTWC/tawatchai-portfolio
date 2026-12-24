@@ -22,10 +22,10 @@ export function ContactCta() {
             <T
               en={
                 <>
-                  Let&apos;s shape how your teams <em className="italic text-teal">learn</em>
+                  Let&apos;s shape how your teams <em className="italic text-teal-light">learn</em>
                 </>
               }
-              th={withEm(tx("home.cta.title"), "italic text-teal")}
+              th={withEm(tx("home.cta.title"), "italic text-teal-light")}
             />
           }
         >

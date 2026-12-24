@@ -17,7 +17,7 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className={cn("max-w-3xl", className)}>
-      <p className="font-mono text-xs uppercase tracking-widest2 text-teal">{eyebrow}</p>
+      <p className={cn("font-mono text-xs uppercase tracking-widest2", dark ? "text-teal-light" : "text-teal")}>{eyebrow}</p>
       <h2
         className={cn(
           "mt-5 font-serif text-2xl font-light tracking-tight sm:text-3xl lg:text-4xl",
