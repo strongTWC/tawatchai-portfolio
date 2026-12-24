@@ -23,9 +23,10 @@ export function StatCard({ value, label, note, back }: Props) {
   const { lang } = useLang();
   const th = lang === "th";
   const l = label[lang];
-  const state = th
-    ? (flipped ? tx("home.highlights.card.ariaOpen") : tx("home.highlights.card.ariaClosed")).replace("{label}", l)
-    : `${l}. ${flipped ? "Showing background details" : "Press to show background details"}`;
+  // ชื่อปุ่มสำหรับ screen reader คือข้อความที่มองเห็นบนการ์ด ตามด้วยคำแนะนำนี้ (WCAG 2.5.3 Label in Name)
+  const hint = th
+    ? (flipped ? tx("home.highlights.card.ariaOpen") : tx("home.highlights.card.ariaClosed")).replace("{label}", "").trim()
+    : flipped ? "Showing background details" : "Press to show background details";
 
   const canHover = () =>
     typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches;
@@ -35,7 +36,6 @@ export function StatCard({ value, label, note, back }: Props) {
       type="button"
       data-testid="highlight-cell"
       aria-pressed={flipped}
-      aria-label={state}
       onMouseEnter={() => canHover() && setFlipped(true)}
       onMouseLeave={() => canHover() && setFlipped(false)}
       onBlur={() => setFlipped(false)}
@@ -73,6 +73,7 @@ export function StatCard({ value, label, note, back }: Props) {
           <span className={`mt-4 block text-sm leading-relaxed${th ? " font-thai" : ""}`}>{back[lang]}</span>
         </span>
       </span>
+      <span className="sr-only">{hint}</span>
     </button>
   );
 }

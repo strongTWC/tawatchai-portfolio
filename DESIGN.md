@@ -12,20 +12,23 @@ Existing brand values are kept (from `tailwind.config.ts`). Source of truth for 
 |---|---|---|---|
 | `ivory` | #FAF8F5 | - | Page background (light) |
 | `ivory-soft` | #F3EFEA | #161616 | Alternate section, cards |
-| `ink` | #121212 | #F3EFEA | Headings, body text |
+| `ink` | #121212 | #F3EFEA | Headings, body text, primary button |
+| `ink-soft` | #2A2A2A | - | Primary button hover, unselected filter text |
 | `ink-deep` | #0D0D0D | #0D0D0D | Page background (dark) |
 | `stone` | #6A6662 | #A6A099 | Secondary text, captions, metadata (light: 5.3:1 on ivory) |
-| `stone-light` | #A6A099 | - | Decorative only. Never for text (2.5:1 on ivory) |
+| `stone-light` | #A6A099 | - | Text on `ink-deep` bands only. On light backgrounds: decoration, never text (2.5:1 on ivory) |
 | `hairline` | #E8E2D9 | #2A2A2A | Borders, dividers |
-| `teal` | #005F60 | #5FB3B4 | Primary: buttons, links, focus ring, active nav |
-| `teal-hover` | #0A7273 | #7CC4C5 | Hover state of primary |
+| `teal` | #005F60 | #5FB3B4 | Accent: links, selected states, focus ring, active nav |
+| `teal-light` | - | #5FB3B4 | Teal text on `ink-deep` bands (contact band, footer, next case study) |
+| `teal-hover` | #0A7273 | #7CC4C5 | Hover state of teal fills |
 | `teal-wash` | rgba(0,95,96,.08) | rgba(95,179,180,.12) | Tag backgrounds, selected states |
 | `success` | #2E6B3F | #7BC08F | Status: completed, published |
-| `warning` | #8A5A00 | #E0B25A | Status: in progress |
+| `warning` | #8A5A00 | #E0B25A | Status: in progress; gold-toned text on light backgrounds (`gold` is for lines and shapes only) |
 | `error` | #9B2C2C | #E88A8A | Form errors |
 
 Rules:
-- Teal is the only accent. Use it on at most one primary action per view.
+- Teal is the only accent. It marks links, selected states and focus. Primary buttons are `ink`, not teal
+  (UI-SYSTEM-01, approved by Tong 2026-12-24).
 - Text contrast: body 4.5:1 minimum; large text (24px+) 3:1 minimum.
 - Dark mode is a full token swap, not an inverted image. Photos get a 10% dark overlay.
 
@@ -75,9 +78,9 @@ Base unit 8px. Allowed steps: 4, 8, 12, 16, 24, 32, 48, 64, 96.
 
 Radius scale:
 - `none` 0: photos, full-bleed images (editorial feel)
-- `sm` 2px: inputs, buttons
+- `rounded-control` 2px: inputs, buttons, filters, type badges
 - `md` 4px: cards
-- `full` 999px: tags only
+- `full` 999px: tags and validation badges only
 
 Depth: no shadows at rest. Use hairline borders for separation.
 One elevation for floating UI (menus, mobile nav):
@@ -85,18 +88,38 @@ One elevation for floating UI (menus, mobile nav):
 
 ## 5. Components
 
-**Buttons**
-- Primary: bg `teal`, text `ivory` (dark: bg `teal`-dark value #5FB3B4, text `ink-deep`). Height 48px, padding 0 24px, weight 500.
-  - Hover: bg `teal-hover`. Focus: 2px `teal` outline, offset 3px. Disabled: 40% opacity, no pointer.
-- Secondary: 1px `ink` border, text `ink`. Hover: bg `ivory-soft`.
-- Quiet (text link with arrow): `teal` text, underline sweep on hover (existing `.link-sweep`).
+**Buttons** (`ui/button.tsx`; UI-SYSTEM-01, 2026-12-24)
+- Use a link (`ArrowButton`, or `buttonClasses` on `<a>`/`<Link>`) to go somewhere or open a file. Use `Button` for an action on the page.
+- All: `sans` 14px, weight 500, sentence case, no letter-spacing. Height 48px (`min-h-control`) or 44px in tight rows
+  (`min-h-control-sm`). Padding 0 24px (16px at 44px). 1px border, 2px radius, icon 16px, 200ms (`duration-control`).
+- Primary: bg `ink`, text `ivory`. Hover: bg `ink-soft`. One per group.
+- Secondary: transparent, 1px `ink` border, text `ink`. Hover: 5% `ink` tint.
+- Tertiary: `teal` text, underline on hover.
+- On dark bands (`ink-deep`): `inverse` (bg `ivory`, text `ink`) and `inverse-secondary` (40% `ivory` border), because an ink button is invisible there.
+- Icon button (`IconButton`): 44×44, 1px `hairline` border, icon 18px, `label` is required.
+- States: focus 2px `teal` outline, offset 3px. Disabled 40% opacity. Toggle (`pressed`) `teal` border and text on `teal-wash`.
+  Loading shows a spinner, sets `aria-busy`, ignores clicks and keeps focus.
+- Pages not yet moved to these buttons: Planner, Roadmap, 404, case stepper, toolkit previews (later phases).
+
+**Filters** (`ui/segmented-control.tsx`): one choice from a set, built on native radio inputs. 44px high, 14px, wraps to new
+lines, never scrolls sideways. Selected: bg `teal`, text `ivory`. Other: `hairline` border, `ink-soft` text.
+Arrow keys move the choice; Tab enters and leaves the group once.
 
 **Links**: `teal` color, underline on hover. Inline body links always underlined.
 
 **Inputs** (contact form): height 48px, 1px `hairline` border, bg `ivory`. Focus: border `teal` + 2px outline. Error: border `error` + text message below in `small`. Labels always visible (no placeholder-only labels).
 
-**Cards** (project card): bg `ivory-soft`, 1px `hairline` border, `md` radius, 24px padding. Hover: border `stone-light`. No lift shadow.
-- Structure: cover image (4:3, `none` radius) → label (role/type) → `h3` title → one-line result → tags.
+**Cards** (`project-card.tsx`): no fill and no shadow; the cover has a 1px `hairline` border.
+- `featured`: large cover beside the text, optional `highlight` (intro, metrics, what changed).
+- `standard`: cover (16:10) → category + type badge → `h3` title → summary → "View case study".
+- `compact`: the same without the cover, for short lists.
+- Metrics are optional and never shown on a `Proposed Framework`.
+
+**Status badges** (`ui/tag.tsx`): two separate badges, never merged.
+- `TypeBadge` (where the work comes from): square, 12px, sentence case. Historical Experience = `ink` line, round dot.
+  Portfolio Demonstration = `stone` line, square dot. Proposed Framework = dashed `teal` line, hollow dot.
+- `ValidationBadge` (how far it was reviewed): pill on `teal-wash`. Only when there is a record of the review.
+- Meaning is carried by text, line and dot shape, not by colour alone.
 
 **Tags**: `small` text, `teal-wash` bg, `teal` text, `full` radius, 4px 12px padding.
 
@@ -110,7 +133,7 @@ Thai nav: ผลงาน · ชุดเครื่องมือ · ทด�
 
 **Footer**: `ivory-soft` bg, 3 columns desktop / stacked mobile. Include email, LinkedIn, location (Bangkok).
 
-**Case-study metric block** (for STAR and other results): number in `h2` serif, one-line label in `small` `stone`. Only numbers you can source (see Section 7).
+**Metric block** (`ui/metric.tsx`, inside a `<dl>`): number in serif 24px (`lg`: 36–48px), label in `small` `stone`, optional context line. `approximate` shows `~` and is read as "approximately / ประมาณ". Only numbers you can source (see Section 7).
 
 **Icons**: lucide-react, 20px, stroke 1.5, `ink` or `stone`. No emoji as icons.
 
@@ -120,9 +143,18 @@ Avoid: gradient text, glassmorphism, purple gradients, three identical centered 
 
 ## 6. Layout patterns
 
-- Home: hero (left-aligned name, role, 1-line value statement, 2 CTAs) → quick scan (role, years, specialties, languages) → featured case (STAR) → competencies → selected projects grid (2 columns) → contact.
-- Projects page: filter by type (Training / Sales / Process), grid, each card links to a case page.
+- Home: hero (left-aligned overline, headline, 1 supporting sentence, primary CTA "Recruiter Overview" + secondary "Explore Work", 3 key metrics) → highlights → featured case (STAR) → competencies → selected projects → contact. Experience numbers live in the hero only (`src/data/key-metrics.ts`); do not repeat them in the highlights or marquee.
+- HR: summary → target roles → key metrics → resume + contact → selected work (3) → role-based skills matrix. The resume button stays above the fold on desktop.
+- Projects page: selected work in the owner-approved order (Product Knowledge → OJT & Onboarding → Skincare with metrics → Toolkit link card → Interactive Assessment System, `SELECTED_WORK` in `src/lib/projects.ts`) → search and category filter → grid of the rest. Home shows the first three. The Toolkit card is a link, not a project record.
 - Case page: Context → Problem → Action → Result → What I'd do next. Result section first image-free, numbers and sources visible.
+
+## 6b. Motion
+
+- Text, buttons and navigation are readable from the first HTML the server sends. Entrance motion moves position only
+  (12px, up to 0.5s) and never uses opacity, masks or a delay that hides content.
+- Above the fold uses CSS (`.rise`), so it does not wait for JavaScript. Below the fold uses `Reveal`.
+- `prefers-reduced-motion`: no entrance motion, parallax, marquee or smooth scrolling.
+- Practice: changing step moves focus to the start of the new step. Feedback is an `aria-live` region.
 
 ## 7. Content rules that affect design
 

@@ -30,8 +30,6 @@ export const copyEn = {
   "gaps.0": "AI, digital and data",
   "gaps.1": "Leadership and behaviour",
   "gaps.2": "Innovation and problem-solving",
-  "home.highlights.1.back": "15+ years in luxury retail and beauty, from front-counter work to team development.",
-  "home.highlights.2.back": "10 years with CHANEL, progressing from Makeup Specialist to Senior Specialist.",
   "home.highlights.3.back": "Expertise in on-the-floor coaching (On-the-Job Training), designing short courses and assessing real selling skills.",
   "home.highlights.4.back": "Supported coaching and skill development for approximately 30 colleagues.",
   "law.calc.deduction": "200% deduction example: a training cost of {s} THB counts as about {2s} THB of tax-deductible expense, if all conditions are met",

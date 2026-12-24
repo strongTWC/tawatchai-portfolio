@@ -1,18 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { buttonClasses, type ButtonVariant } from "@/components/ui/button";
 
-type Variant = "primary" | "outline" | "teal" | "ghost-light";
-
-const VARIANTS: Record<Variant, string> = {
-  primary:
-    "border border-ink bg-ink text-ivory hover:bg-transparent hover:text-ink",
-  outline: "border border-ink text-ink hover:bg-ink hover:text-ivory",
-  teal: "border border-teal bg-teal text-ivory hover:bg-transparent hover:text-teal",
-  "ghost-light":
-    "border border-white/25 text-ivory hover:bg-ivory hover:text-ink",
-};
-
+/** ลิงก์หน้าตาปุ่ม พร้อมลูกศร ใช้กับการไปหน้าอื่นหรือเปิดไฟล์เท่านั้น */
 export function ArrowButton({
   href,
   children,
@@ -23,19 +13,15 @@ export function ArrowButton({
 }: {
   href: string;
   children: React.ReactNode;
-  variant?: Variant;
+  variant?: ButtonVariant;
   className?: string;
   testId?: string;
   external?: boolean;
 }) {
-  const classes = cn(
-    "group inline-flex items-center justify-center gap-3 px-7 py-4 font-mono text-xs uppercase tracking-widest transition-colors duration-300",
-    VARIANTS[variant],
-    className
-  );
+  const classes = buttonClasses({ variant, className });
   const icon = (
     <ArrowRight
-      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+      className="h-4 w-4 transition-transform duration-control group-hover:translate-x-0.5 motion-reduce:transition-none"
       aria-hidden
     />
   );

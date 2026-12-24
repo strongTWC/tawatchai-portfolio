@@ -3,13 +3,13 @@ import { ArrowButton } from "@/components/ui/arrow-button";
 import { ProjectCard } from "@/components/project-card/project-card";
 import { ArticleCard } from "@/components/project-card/article-card";
 import { Reveal } from "@/components/layout/reveal";
-import { getFeaturedProjects } from "@/lib/projects";
+import { getSelectedProjects } from "@/lib/projects";
 import { T } from "@/lib/i18n/t";
 import { withEm } from "@/lib/i18n/format";
 import { tx } from "@/i18n/th";
 
 export function FeaturedProjects() {
-  const featured = getFeaturedProjects().slice(0, 3);
+  const featured = getSelectedProjects(3);
 
   return (
     <section data-testid="featured-projects-section" className="py-24 sm:py-32 lg:py-40">
@@ -29,7 +29,7 @@ export function FeaturedProjects() {
             }
           />
           <Reveal delay={0.1} className="shrink-0">
-            <ArrowButton href="/projects" variant="outline" testId="view-all-projects-button">
+            <ArrowButton href="/projects" variant="secondary" testId="view-all-projects-button">
               <T en="View all projects" th={tx("home.featured.viewAll")} />
             </ArrowButton>
           </Reveal>

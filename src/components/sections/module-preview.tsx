@@ -20,7 +20,7 @@ const HEAD = "border border-hairline bg-ivory-soft px-3 py-2 text-left font-mono
 
 function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
-    <div className="overflow-x-auto">
+    <div tabIndex={0} className="overflow-x-auto">
       <table className="w-full min-w-[32rem] border-collapse">
         <thead>
           <tr>
@@ -47,7 +47,7 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   );
 }
 
-const BLANK = <span className="text-stone-light">________</span>;
+const BLANK = <span className="text-stone">________</span>;
 
 // โหมด TH: ข้อความจาก register (key preview.*) แยกตาราง/แถวด้วย " · " ตามรูปแบบใน register
 const split = (k: Parameters<typeof tx>[0]) => tx(k).split(" · ");
@@ -265,7 +265,7 @@ export function ModulePreview({ index, summary }: { index: string; summary?: Rea
               style={SHEET_THEME}
               header={
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-stone">
                     <Label entry={contentLabel.illustrativeTemplate} /> · <Label entry={contentLabel.fictionalBrand} /> ·{" "}
                     <Label entry={contentLabel.notRealRecord} />
                   </p>

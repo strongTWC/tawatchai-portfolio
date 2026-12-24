@@ -56,7 +56,7 @@ export function SkillProof({ skills }: { skills: string[] }) {
             </div>
           )
         ) : (
-          <p className="text-sm text-stone-light">
+          <p className="text-sm text-stone">
             <T en="Select a skill to see what it looked like in practice." th={tx("about.skills.hint")} />
           </p>
         )}

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/layout/reveal";
 import { ProjectCard } from "@/components/project-card/project-card";
-import { projectSummaries } from "@/data/project-summaries";
+import { ToolkitCard } from "@/components/project-card/toolkit-card";
+import { projectHighlights, projectSummaries } from "@/data/project-summaries";
 import { ProjectGrid } from "@/components/project-grid/project-grid";
-import { getPublishedProjects } from "@/lib/projects";
+import { getPublishedProjects, getSelectedProjects } from "@/lib/projects";
 import { T } from "@/lib/i18n/t";
 import { withEm } from "@/lib/i18n/format";
 import { tx } from "@/i18n/th";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   const published = getPublishedProjects();
-  const featured = published.find((p) => p.id === "p02");
+  const [productKnowledge, ojt, skincare, assessmentSystem] = getSelectedProjects();
 
   return (
     <>
@@ -47,27 +48,34 @@ export default function ProjectsPage() {
       <section className="py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <ProjectGrid projects={published}>
-            {featured && (
-              <section data-testid="featured-case-study-section" className="mt-10 border-b border-hairline pb-14">
-                <div className="w-full">
-                  <Reveal>
-                    <h2 className="font-mono text-xs uppercase tracking-widest2 text-teal">
-                      <T en="Featured case study" th={tx("projects.featuredLabel")} />
-                    </h2>
-                    <div className="mt-6">
-                      <ProjectCard project={featured} wide spotlight />
-                    </div>
-                  </Reveal>
-                  <div className="mt-12 grid gap-10 sm:grid-cols-2">
-                    {published.filter((p) => p.id === "p01" || p.id === "p04").map((project) => (
-                      <ProjectCard key={project.id} project={project} summary={projectSummaries[project.id]} />
-                    ))}
-                  </div>
+            <section data-testid="selected-work-section" aria-labelledby="selected-work-title" className="border-b border-hairline pb-14">
+              <h2 id="selected-work-title" className="font-serif text-3xl text-ink">
+                <T en="Selected work" th={tx("hr.selected.title")} />
+              </h2>
+              <div className="mt-8 grid gap-10 sm:grid-cols-2">
+                {[productKnowledge, ojt].map(
+                  (p) => p && <ProjectCard key={p.id} project={p} summary={projectSummaries[p.id]} />
+                )}
+              </div>
+              {skincare && (
+                <div data-testid="featured-case-study-section" className="mt-14 border-t border-hairline pt-14">
+                  <ProjectCard project={skincare} variant="featured" highlight={projectHighlights[skincare.id]} />
                 </div>
-              </section>
-            )}
+              )}
+              <div className="mt-14 grid gap-10 border-t border-hairline pt-10 sm:grid-cols-2">
+                <ToolkitCard />
+                {assessmentSystem && (
+                  <ProjectCard
+                    project={assessmentSystem}
+                    variant="compact"
+                    summary={projectSummaries[assessmentSystem.id]}
+                    validation="Prototype in Development"
+                  />
+                )}
+              </div>
+            </section>
           </ProjectGrid>
-          <p className="mt-16 font-mono text-[10px] uppercase tracking-widest text-stone-light">
+          <p className="mt-16 text-xs text-stone">
             <T en="AI-generated illustration" th={tx("projects.aiNote")} />
           </p>
         </div>
