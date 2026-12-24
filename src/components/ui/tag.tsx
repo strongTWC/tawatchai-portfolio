@@ -1,56 +1,44 @@
 import { cn } from "@/lib/utils";
 import type { ProjectType } from "@/types/project";
-import { Label, T } from "@/lib/i18n/t";
-import { tx } from "@/i18n/th";
-import { projectTypeLabel } from "@/i18n/labels";
+import type { ValidationStatus } from "@/data/hr-evidence";
+import { Label } from "@/lib/i18n/t";
+import { projectTypeLabel, validationLabel } from "@/i18n/labels";
 
-const TYPE_STYLES: Record<ProjectType, string> = {
-  "Historical Experience": "border-ink/25 text-ink",
-  "Portfolio Demonstration": "border-stone/40 text-stone",
-  "Proposed Framework": "border-teal/50 text-teal",
+/**
+ * ป้ายสถานะ 2 ชนิด แยกจากกันเสมอ (DESIGN.md §7)
+ * - TypeBadge: ที่มาของงาน (กรอบเหลี่ยม)
+ * - ValidationBadge: ระดับการตรวจสอบ ใช้เมื่อมีหลักฐานเท่านั้น (กรอบมน)
+ * แยกความหมายด้วยข้อความ เส้นกรอบ และรูปจุด ไม่พึ่งสีอย่างเดียว
+ * type/status เป็น key (ห้ามแปล) แสดงผลผ่าน label map (N7/V1)
+ */
+const TYPE_STYLES: Record<ProjectType, { box: string; dot: string }> = {
+  "Historical Experience": { box: "border-ink/40 text-ink", dot: "rounded-full bg-current" },
+  "Portfolio Demonstration": { box: "border-stone/50 text-stone", dot: "bg-current" },
+  // เส้นประ + จุดกลวง: ยังไม่ได้นำไปใช้จริง
+  "Proposed Framework": { box: "border-dashed border-teal text-teal", dot: "rounded-full border border-current" },
 };
 
-export function TypeBadge({
-  type,
-  className,
-}: {
-  type: ProjectType;
-  className?: string;
-}) {
+export function TypeBadge({ type, className }: { type: ProjectType; className?: string }) {
+  const style = TYPE_STYLES[type];
   return (
     <span
       data-testid="project-type-badge"
       className={cn(
-        "inline-flex items-center gap-2 border px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest",
-        TYPE_STYLES[type],
+        "inline-flex max-w-full items-center gap-2 rounded-control border px-2.5 py-1 text-xs font-medium",
+        style.box,
         className
       )}
     >
-      <span className="h-1 w-1 rounded-full bg-current" aria-hidden />
-      {/* type คือ key (ห้ามแปล) แสดงผลผ่าน label map (N7/V1) */}
+      <span className={cn("h-1.5 w-1.5 shrink-0", style.dot)} aria-hidden />
       <Label entry={projectTypeLabel[type]} />
     </span>
   );
 }
 
-export function CategoryTag({ children, className }: { children: React.ReactNode; className?: string }) {
+export function ValidationBadge({ status, className }: { status: ValidationStatus; className?: string }) {
   return (
-    <span className={cn("font-mono text-[10px] uppercase tracking-widest text-teal", className)}>
-      {children}
-    </span>
-  );
-}
-
-export function PlaceholderChip({ className }: { className?: string }) {
-  return (
-    <span
-      data-testid="placeholder-chip"
-      className={cn(
-        "inline-flex items-center border border-dashed border-stone/50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-stone",
-        className
-      )}
-    >
-      <T en="Placeholder" th={tx("tag.placeholder")} />
+    <span className={cn("inline-block max-w-full rounded-full bg-teal-wash px-3 py-1 text-xs font-medium text-teal", className)}>
+      <Label entry={validationLabel[status]} />
     </span>
   );
 }

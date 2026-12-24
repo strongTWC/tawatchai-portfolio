@@ -50,8 +50,8 @@ export const SKILL_PROOF: Record<string, Proof> = {
     source: "cv",
   },
   Onboarding: {
-    en: "Supported onboarding and OJT for nearly 50 new hires, with a practical rubric to check readiness to serve to luxury brand standard.",
-    th: "ดูแล onboarding และ OJT พนักงานใหม่เกือบ 50 คน พร้อม Practical Rubric ประเมินความพร้อมตามมาตรฐานแบรนด์ลักชัวรี",
+    en: "Supported onboarding and OJT for approximately 50 new hires, with a practical rubric to check readiness to serve to luxury brand standard.",
+    th: "ดูแล onboarding และ OJT พนักงานใหม่ประมาณ 50 คน พร้อม Practical Rubric ประเมินความพร้อมตามมาตรฐานแบรนด์ลักชัวรี",
     source: "cv",
   },
   "Visual Merchandising": {

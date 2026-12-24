@@ -50,20 +50,6 @@ html[data-lang="th"] :is(.text-xs, .text-\[11px\], .text-\[10px\], .text-\[9px\]
   font-size: 13px !important;
 }
 
-/* TH-ED01 (owner-approved 2026-12-12): H1 ของ hero ภาษาไทยเท่านั้น
-   บรรทัด 3 "การเรียนรู้และพัฒนา" กว้างกว่าคอลัมน์ในสองช่วงนี้ ลดขนาดเล็กน้อยให้คง 3 บรรทัด
-   (วัดกับข้อความและฟอนต์ปัจจุบัน ถ้าเปลี่ยนข้อความหรือฟอนต์ต้องวัดช่วงใหม่) */
-@media (min-width: 336px) and (max-width: 359.98px) {
-  html[data-lang="th"] [data-testid="home-hero"] h1 {
-    font-size: calc((100vw - 3rem) / 8.65); /* 33.3px @336 → 35.95px @359 (เดิม 36px) */
-  }
-}
-@media (min-width: 1024px) and (max-width: 1039.98px) {
-  html[data-lang="th"] [data-testid="home-hero"] h1 {
-    font-size: 5.75vw; /* 58.9px @1024 → 59.7px @1039 (เดิม 60px) */
-  }
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -132,15 +118,42 @@ body {
   }
 }
 
-/* Masked line reveal primitives */
-.mask-line {
-  display: block;
-  overflow: hidden;
-}
-
+/* Headline lines */
+.mask-line,
 .mask-line > span {
   display: block;
-  will-change: transform;
+}
+
+/* MOTION-UX-01: ขยับตำแหน่งอย่างเดียว ข้อความจึงอ่านได้และ contrast คงที่ตลอดเวลา */
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+  }
+}
+.rise {
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes portrait-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+.portrait-in {
+  animation: portrait-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .portrait-in {
+    animation: none;
+  }
+  .reveal {
+    transform: none !important;
+  }
+}
+@media (scripting: none) {
+  .reveal {
+    transform: none !important;
+  }
 }
 
 /* Hairline link underline sweep */

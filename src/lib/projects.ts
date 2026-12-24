@@ -5,8 +5,17 @@ export function getPublishedProjects(): Project[] {
   return projects.filter((p) => p.publicationStatus === "Published");
 }
 
-export function getFeaturedProjects(): Project[] {
-  return getPublishedProjects().filter((p) => p.featured);
+/**
+ * ผลงานคัดสรรสำหรับ recruiter สาย Retail Training / L&D เรียงตามลำดับที่ Owner อนุมัติ (PROJECT-UX-01)
+ * หน้า Home ใช้ 3 รายการแรก หน้า Projects ใช้ทั้งหมด (Retail Assessment Toolkit อยู่คนละ route จึงเป็นการ์ดลิงก์ ไม่ใช่ project record)
+ */
+export const SELECTED_WORK = ["p01", "p04", "p02", "p18"] as const;
+
+export function getSelectedProjects(limit = SELECTED_WORK.length as number): Project[] {
+  const published = getPublishedProjects();
+  return SELECTED_WORK.slice(0, limit)
+    .map((id) => published.find((p) => p.id === id))
+    .filter((p) => p !== undefined);
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {

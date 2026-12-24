@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ClipboardCheck, Download, ExternalLink, FileText } from "lucide-react";
 import { Reveal } from "@/components/layout/reveal";
+import { buttonClasses } from "@/components/ui/button";
 import { Label } from "@/lib/i18n/t";
 import { projectTypeLabel } from "@/i18n/labels";
 import type { WorkSample } from "@/data/work-samples";
@@ -50,7 +51,7 @@ export function TrainingWorkSamples({ samples }: { samples: WorkSample[] }) {
           <DemonstrationStatus />
           <h2
             id="training-work-samples-title"
-            className="mt-6 font-serif text-2xl tracking-tight sm:text-3xl"
+            className="mt-6 scroll-mt-40 font-serif text-2xl tracking-tight sm:text-3xl"
           >
             <T en="Training Work Samples" th={tx("ws.title")} />
           </h2>
@@ -123,7 +124,7 @@ export function TrainingWorkSamples({ samples }: { samples: WorkSample[] }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-testid="work-sample-view"
-                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-teal px-5 py-3 text-center text-sm font-medium text-ivory transition-colors hover:bg-teal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal"
+                      className={buttonClasses()}
                     >
                       <T en="View PDF" th={tx("ws.view")} />
                       <ExternalLink className="h-4 w-4" aria-hidden />
@@ -135,7 +136,7 @@ export function TrainingWorkSamples({ samples }: { samples: WorkSample[] }) {
                       href={s.pdf}
                       download
                       data-testid="work-sample-download"
-                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-teal px-5 py-3 text-center text-sm font-medium text-teal transition-colors hover:bg-teal-wash focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal"
+                      className={buttonClasses({ variant: "secondary" })}
                     >
                       <Download className="h-4 w-4" aria-hidden />
                       <T en="Download PDF" th={tx("ws.download")} />

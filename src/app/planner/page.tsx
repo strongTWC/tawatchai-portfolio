@@ -77,7 +77,7 @@ export default function PlannerPage() {
             <span lang="th" className="font-thai"> ประเมินตนเอง 1–5 แล้วดูช่องว่างและขั้นตอนถัดไป</span>
           </EnOnly>
         </p>
-        <p className="no-print mt-3 text-sm text-stone-light">
+        <p className="no-print mt-3 text-sm text-stone">
           <T
             en="Runs in your browser only. Nothing is saved or sent. A self-rating is a conversation starter, not a validated test."
             th={tx("planner.privacy")}
@@ -228,7 +228,7 @@ export default function PlannerPage() {
                   </p>
                 )}
               </div>
-              <p className="mt-6 text-xs text-stone-light">
+              <p className="mt-6 text-xs text-stone">
                 <T en="Self-assessment · Illustrative · Not a validated test" th={tx("planner.footer")} />
               </p>
               <div className="no-print mt-6 flex flex-wrap gap-3">

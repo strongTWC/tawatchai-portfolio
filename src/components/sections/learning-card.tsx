@@ -22,7 +22,7 @@ export function LearningCard() {
                 />
               </p>
             </div>
-            <ArrowButton href="/practice" variant="outline" testId="learning-card-cta" className="shrink-0 self-start md:self-center">
+            <ArrowButton href="/practice" variant="secondary" testId="learning-card-cta" className="shrink-0 self-start md:self-center">
               <T en="Explore Interactive Learning" th={tx("home.learning.cta")} />
             </ArrowButton>
           </div>

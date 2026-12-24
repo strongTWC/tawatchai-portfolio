@@ -1,12 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { projectSummaries } from "@/data/project-summaries";
 import { Search } from "lucide-react";
 import { PROJECT_CATEGORIES, type Project } from "@/types/project";
 import { ProjectCard } from "@/components/project-card/project-card";
-import { EASE } from "@/components/layout/reveal";
+import { Button } from "@/components/ui/button";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { SELECTED_WORK } from "@/lib/projects";
 import { cn, slugify } from "@/lib/utils";
 import { T, useT } from "@/lib/i18n/t";
 import { fill } from "@/lib/i18n/format";
@@ -42,37 +43,28 @@ export function ProjectGrid({ projects, children }: { projects: Project[]; child
   }, [projects, category, query]);
 
   const browsing = category === "All" && !query.trim();
-  const cards = browsing ? filtered.filter((p) => !["p01", "p02", "p04"].includes(p.id)) : filtered;
+  const cards = browsing ? filtered.filter((p) => !SELECTED_WORK.some((id) => id === p.id)) : filtered;
 
   return (
     <div data-testid="project-grid">
-      {/* ลำดับหน้า: เคสเด่น → การ์ดรอง → Explore all projects + ตัวกรอง + กริด (แสดงเคสเด่นเฉพาะตอนไม่ได้ค้น/กรอง) */}
+      {/* ลำดับหน้า: ผลงานคัดสรร → Explore all projects + ตัวกรอง + กริด (แสดงผลงานคัดสรรเฉพาะตอนไม่ได้ค้น/กรอง) */}
       {browsing && children}
       <h2 className={cn("mb-6 font-serif text-3xl text-ink", browsing && children ? "mt-12" : "")}><T en="Explore all projects" th="สำรวจผลงานทั้งหมด" /></h2>
       <div className="flex flex-col gap-6 border-y border-hairline py-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label={t({ en: "Filter projects by category", th: tx("grid.filterAria") })}>
-          {["All", ...PROJECT_CATEGORIES].map((c) => (
-            <button
-              key={c}
-              type="button"
-              data-testid={`filter-pill-${slugify(c)}`}
-              onClick={() => setCategory(c)}
-              aria-pressed={category === c}
-              className={cn(
-                "border px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest transition-colors duration-300",
-                category === c
-                  ? "border-teal bg-teal text-ivory"
-                  : "border-hairline text-stone hover:border-ink hover:text-ink"
-              )}
-            >
-              {c === "All" ? <T en="All" th={tx("grid.all")} /> : <T en={c} th={categoryLabel[c]?.th} />}{" "}
-              <span className="ml-1 opacity-60">{counts[c] ?? 0}</span>
-            </button>
-          ))}
-        </div>
-        <div className="relative w-full md:w-72">
+        <SegmentedControl
+          label={t({ en: "Filter projects by category", th: tx("grid.filterAria") })}
+          value={category}
+          onChange={setCategory}
+          options={["All", ...PROJECT_CATEGORIES].map((c) => ({
+            value: c,
+            label: c === "All" ? <T en="All" th={tx("grid.all")} /> : <T en={c} th={categoryLabel[c]?.th} />,
+            count: counts[c] ?? 0,
+            testId: `filter-pill-${slugify(c)}`,
+          }))}
+        />
+        <div className="relative w-full shrink-0 md:w-72">
           <Search
-            className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-light"
+            className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone"
             aria-hidden
           />
           <input
@@ -82,7 +74,7 @@ export function ProjectGrid({ projects, children }: { projects: Project[]; child
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t({ en: "Search projects", th: tx("grid.searchPlaceholder") })}
             aria-label={t({ en: "Search projects", th: tx("grid.searchAria") })}
-            className="w-full border border-hairline bg-transparent py-3 pl-10 pr-4 text-sm text-ink placeholder:text-stone-light focus:border-teal focus:outline-none"
+            className="min-h-control w-full rounded-control border border-hairline bg-transparent py-3 pl-10 pr-4 text-sm text-ink placeholder:text-stone focus:border-teal"
           />
         </div>
       </div>
@@ -90,7 +82,7 @@ export function ProjectGrid({ projects, children }: { projects: Project[]; child
       <p
         data-testid="project-grid-count"
         aria-live="polite"
-        className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone-light"
+        className="mt-6 text-sm text-stone"
       >
         {lang === "th" ? (
           fill(tx("grid.count"), { filtered: filtered.length, total: projects.length })
@@ -112,38 +104,26 @@ export function ProjectGrid({ projects, children }: { projects: Project[]; child
           <p className="mt-3 text-sm leading-relaxed text-stone">
             <T en="Try a different category or clear the search." th={tx("grid.emptyBody")} />
           </p>
-          <button
-            type="button"
+          <Button
             data-testid="project-grid-clear-button"
             onClick={() => {
               setCategory("All");
               setQuery("");
             }}
-            className="mt-8 border border-ink bg-ink px-6 py-3 font-mono text-[10px] uppercase tracking-widest text-ivory transition-colors duration-300 hover:bg-transparent hover:text-ink"
+            className="mt-8"
           >
             <T en="Clear filters" th={tx("grid.clear")} />
-          </button>
+          </Button>
         </div>
       ) : (
-        <motion.div
-          layout
-          className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout">
-            {cards.map((project) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.5, ease: EASE }}
-              >
-                <ProjectCard project={project} summary={projectSummaries[project.id]} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        // การ์ดใหม่เลื่อนเข้าที่เล็กน้อย (.rise) ผลการกรองอ่านได้ทันที ไม่มี fade หรือการ์ดบินข้ามหน้า
+        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {cards.map((project) => (
+            <div key={project.id} className="rise">
+              <ProjectCard project={project} summary={projectSummaries[project.id]} />
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );

@@ -7,8 +7,6 @@ import { tx } from "@/i18n/th";
 import { LightSegment, ParadeTile, ReindeerIcon, SnowflakeIcon } from "@/components/sections/holiday-art";
 
 const ITEMS = [
-  { en: "15+ Years in High-End Retail", th: tx("home.marquee.1") },
-  { en: "10 Years at CHANEL", th: tx("home.marquee.2") },
   { en: "Onboarding & OJT Design", th: tx("home.marquee.3") },
   { en: "Curriculum Design", th: tx("home.marquee.4") },
   { en: "Product Knowledge Training", th: tx("home.marquee.5") },
@@ -58,8 +56,12 @@ export function RibbonMarquee() {
         </div>
       )}
       <div className="py-2">
-        <div className="ribbon-track flex w-max" style={state}>
+        {/* 4 แถว: ครึ่งหนึ่งของแถบ (2 แถว) ต้องกว้างกว่าจอเสมอ ไม่อย่างนั้นจะเห็นช่องว่างบนจอกว้าง
+            เวลาเพิ่มตามระยะทาง ความเร็วจึงเท่าเดิม */}
+        <div className="ribbon-track flex w-max" style={{ ...state, animationDuration: "70s" }}>
           <Row xmas={xmas} />
+          <Row hidden xmas={xmas} />
+          <Row hidden xmas={xmas} />
           <Row hidden xmas={xmas} />
         </div>
       </div>

@@ -4,11 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { EXPERIENCE_TYPE_HINT, HR_ROLES, type HrEvidence, type HrRole, type ValidationStatus } from "@/data/hr-evidence";
 import type { Project, ProjectType } from "@/types/project";
-import { cn } from "@/lib/utils";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { ValidationBadge } from "@/components/ui/tag";
 import { Label, T, useT } from "@/lib/i18n/t";
 import { useLang } from "@/lib/i18n/provider";
 import { tx } from "@/i18n/th";
-import { projectTypeLabel, validationLabel } from "@/i18n/labels";
+import { projectTypeLabel } from "@/i18n/labels";
 import { experienceHintLabel, hrFormatLabel, hrRoleLabel } from "@/i18n/labels-d8";
 import { localHrEvidence, localProject } from "@/i18n/localize-data";
 
@@ -36,25 +37,16 @@ export function HrEvidenceTable({ rows }: { rows: HrEvidenceRow[] }) {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label={t({ en: "Filter by role", th: tx("hr.filter.aria") })}>
-        {filters.map((f) => (
-          <button
-            key={f.id}
-            type="button"
-            data-testid={`hr-filter-${f.id}`}
-            aria-pressed={role === f.id}
-            onClick={() => setRole(f.id)}
-            className={cn(
-              "min-h-[44px] border px-4 font-mono text-[10px] uppercase tracking-widest transition-colors duration-300",
-              role === f.id
-                ? "border-teal bg-teal-wash text-teal"
-                : "border-hairline text-ink-soft hover:border-teal hover:text-teal"
-            )}
-          >
-            <T en={f.label} th={f.id === "all" ? tx("hr.filter.all") : hrRoleLabel[f.id]} />
-          </button>
-        ))}
-      </div>
+      <SegmentedControl
+        label={t({ en: "Filter by role", th: tx("hr.filter.aria") })}
+        value={role}
+        onChange={setRole}
+        options={filters.map((f) => ({
+          value: f.id,
+          label: <T en={f.label} th={f.id === "all" ? tx("hr.filter.all") : hrRoleLabel[f.id]} />,
+          testId: `hr-filter-${f.id}`,
+        }))}
+      />
 
       <table className="mt-6 w-full border-collapse text-sm" data-testid="hr-evidence-table">
         <thead className="max-md:sr-only">
@@ -116,9 +108,7 @@ export function HrEvidenceTable({ rows }: { rows: HrEvidenceRow[] }) {
               </td>
               <td className="py-3 max-md:py-0" data-testid="hr-validation">
                 {r.validation ? (
-                  <span className="inline-block whitespace-nowrap rounded-full bg-teal-wash px-3 py-1 text-xs text-teal">
-                    <Label entry={validationLabel[r.validation]} />
-                  </span>
+                  <ValidationBadge status={r.validation} className="whitespace-nowrap" />
                 ) : (
                   <span className="text-stone max-md:hidden" aria-label={t({ en: "No review record", th: tx("hr.noReviewAria") })}>
                     –

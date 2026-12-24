@@ -58,7 +58,7 @@ export function CareerJourney({ steps }: { steps: Step[] }) {
           <p
             aria-live="polite"
             lang={lang === "th" ? caption.langOf("caption") : undefined}
-            className="mt-3 font-mono text-[10px] uppercase tracking-widest text-stone-light"
+            className="mt-3 font-mono text-[10px] uppercase tracking-widest text-stone"
           >
             {caption.value.caption}
           </p>
@@ -95,7 +95,7 @@ export function CareerJourney({ steps }: { steps: Step[] }) {
                     on ? "border-gold bg-gold" : "border-stone-light"
                   )}
                 />
-                <span className={cn("font-mono text-xs", on ? "text-gold" : "text-teal")}>{step.index}</span>
+                <span className="font-mono text-xs text-teal">{step.index}</span>
                 <span className="font-serif text-2xl tracking-tight"><T en={step.title} th={step.titleTh} /></span>
                 <span className="col-span-2 col-start-1 text-sm leading-relaxed text-stone md:col-span-1 md:col-start-auto">
                   <T en={step.body} th={step.bodyTh} />
