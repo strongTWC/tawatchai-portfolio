@@ -26,9 +26,9 @@ export function Hero() {
     <section
       ref={ref}
       data-testid="home-hero"
-      className="relative overflow-hidden pb-16 pt-28 sm:pt-36 lg:pb-16 lg:pt-32"
+      className="relative overflow-hidden pb-16 pt-28 sm:pt-36 lg:pt-28"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-16">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:gap-y-8 lg:px-16">
         <motion.div style={{ y: textY }} className="flex flex-col items-start lg:col-span-7">
           <p
             data-testid="hero-overline"
@@ -66,16 +66,17 @@ export function Hero() {
               <T en="Explore Work" th={tx("home.hero.ctaWork")} />
             </ArrowButton>
           </div>
-
-          <dl
-            data-testid="hero-metrics"
-            className="rise mt-10 grid w-full max-w-xl grid-cols-3 gap-4 border-t border-hairline pt-6 sm:gap-8"
-          >
-            {KEY_METRICS.filter((m) => m.id !== "colleagues").map((m) => (
-              <Metric key={m.id} value={m.value} approximate={m.approximate} label={<T {...m.label} />} />
-            ))}
-          </dl>
         </motion.div>
+
+        {/* มือถือ: ตัวเลขอยู่ก่อนภาพ, desktop: แถบเต็มความกว้างใต้ข้อความและภาพ (HOME-UX-02) */}
+        <dl
+          data-testid="hero-metrics"
+          className="rise grid w-full grid-cols-3 gap-4 border border-hairline bg-ivory-soft p-4 sm:gap-8 sm:px-8 sm:py-6 lg:order-last lg:col-span-12"
+        >
+          {KEY_METRICS.filter((m) => m.id !== "colleagues").map((m) => (
+            <Metric key={m.id} size="lg" value={m.value} approximate={m.approximate} label={<T {...m.label} />} />
+          ))}
+        </dl>
 
         <div className="lg:col-span-5">
           <motion.div

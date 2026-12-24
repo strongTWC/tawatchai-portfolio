@@ -10,9 +10,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <FeaturedProjects />
       <QuickScan />
       <RibbonMarquee />
-      <FeaturedProjects />
       <LearningCard />
       <Competencies />
       <ContactCta />

@@ -12,7 +12,7 @@ export function FeaturedProjects() {
   const featured = getSelectedProjects(3);
 
   return (
-    <section data-testid="featured-projects-section" className="py-24 sm:py-32 lg:py-40">
+    <section data-testid="featured-projects-section" className="pb-24 pt-8 sm:pb-32 sm:pt-12 lg:pb-40 lg:pt-16">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <SectionHeading
@@ -35,16 +35,20 @@ export function FeaturedProjects() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        <ul className="mt-14 divide-y divide-hairline">
           {featured.map((project, i) => (
-            <Reveal key={project.id} delay={i * 0.08} className="lg:col-span-6">
-              <ProjectCard project={project} />
-            </Reveal>
+            <li key={project.id} className="py-8 first:pt-0 lg:py-10">
+              <Reveal>
+                <ProjectCard project={project} variant="row" lead={i === 0} />
+              </Reveal>
+            </li>
           ))}
-          <Reveal delay={0.24} className="lg:col-span-6">
-            <ArticleCard />
-          </Reveal>
-        </div>
+          <li className="pt-8 lg:pt-10">
+            <Reveal>
+              <ArticleCard />
+            </Reveal>
+          </li>
+        </ul>
       </div>
     </section>
   );
