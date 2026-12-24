@@ -34,6 +34,7 @@ export function AssessmentFormsShowcase() {
   const [currentForm, setCurrentForm] = useState(0);
   const galleryRef = useRef<HTMLUListElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const docRef = useRef<HTMLDivElement>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
   const active = FORMS.find((f) => f.id === selected);
   const { lang } = useLang();
@@ -68,7 +69,14 @@ export function AssessmentFormsShowcase() {
   // ปิดด้วย Esc, ล็อกการเลื่อนหน้าหลัก และคืนโฟกัสให้ปุ่มที่เปิด
   useEffect(() => {
     if (!selected) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSelected(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+      // ใน dialog มีจุดรับ focus สองจุด (ปุ่มปิดและพื้นที่อ่าน) Tab จึงสลับไปมา ไม่หลุดไปหน้าด้านหลัง
+      if (e.key === "Tab") {
+        e.preventDefault();
+        (document.activeElement === closeRef.current ? docRef : closeRef).current?.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -179,7 +187,11 @@ export function AssessmentFormsShowcase() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="flex-1 space-y-6 overflow-y-auto p-4 md:p-8">
+            <div
+              ref={docRef}
+              tabIndex={0}
+              className="flex-1 space-y-6 overflow-y-auto p-4 focus-visible:outline-offset-[-2px] md:p-8"
+            >
               {([1, 2] as const).map((p) => (
                 <div key={p} lang={docLang} className="mx-auto max-w-3xl border border-hairline bg-white p-6 md:p-10">
                   <FormDocument id={selected} page={p} />
