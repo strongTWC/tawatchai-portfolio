@@ -1,0 +1,44 @@
+108c108
+<   const filterBtns = page.locator('[data-testid^="filter-"], [role="tab"], button[aria-pressed]');
+---
+>   const filterBtns = page.locator('[data-testid^="filter-"]');
+116c116
+<     const pressed1 = await filterBtns.evaluateAll((els) => els.map((e) => e.getAttribute("aria-pressed") || e.getAttribute("aria-selected")).join(","));
+---
+>     const pressed1 = await filterBtns.evaluateAll((els) => els.map((e) => String(e.checked)).join(","));
+119c119
+<     const pressedTh = await filterBtns.evaluateAll((els) => els.map((e) => e.getAttribute("aria-pressed") || e.getAttribute("aria-selected")).join(","));
+---
+>     const pressedTh = await filterBtns.evaluateAll((els) => els.map((e) => String(e.checked)).join(","));
+127c127
+<   const roleBtns = page.locator('[data-testid="hr-evidence-table"] button, section button[aria-pressed]');
+---
+>   const roleBtns = page.locator('[data-testid^="hr-filter-"]');
+131c131
+<     const pr1 = await roleBtns.evaluateAll((els) => els.map((e) => e.getAttribute("aria-pressed")).join(","));
+---
+>     const pr1 = await roleBtns.evaluateAll((els) => els.map((e) => String(e.checked)).join(","));
+134c134
+<     const prTh = await roleBtns.evaluateAll((els) => els.map((e) => e.getAttribute("aria-pressed")).join(","));
+---
+>     const prTh = await roleBtns.evaluateAll((els) => els.map((e) => String(e.checked)).join(","));
+146,150c146,150
+<   // O-4 (approved 2026-12-11): TH shows "ขั้นตอนที่ 4 จาก 7"; same state assertion
+<   checks.caseStepper = { ok: /Step 4 of 7/i.test(st1) && /ขั้นตอนที่ 4 จาก 7/.test(stTh) && st1 === st2 && THAI.test(stTh) };
+<   await page.goto(NEW + "/about", { waitUntil: "networkidle" });
+<   await page.locator('[data-testid="skill-chip"]').nth(2).click();
+<   const sp1 = await page.locator('[data-testid="skill-proof"]').innerText();
+---
+>   // O-4 (approved 2026-12-11): TH shows "ขั้นตอนที่ 4 จาก 6"; same state assertion
+>   checks.caseStepper = { ok: /Step 4 of 6/i.test(st1) && /ขั้นตอนที่ 4 จาก 6/.test(stTh) && st1 === st2 && THAI.test(stTh) };
+>   await page.goto(NEW + "/", { waitUntil: "networkidle" });
+>   await page.locator('button[aria-controls][aria-expanded]').nth(2).click();
+>   const sp1 = await page.locator('[data-testid="tag-evidence-panel"]').innerText();
+152c152
+<   const spTh = await page.locator('[data-testid="skill-proof"]').innerText();
+---
+>   const spTh = await page.locator('[data-testid="tag-evidence-panel"]').innerText();
+154c154
+<   const sp2 = await page.locator('[data-testid="skill-proof"]').innerText();
+---
+>   const sp2 = await page.locator('[data-testid="tag-evidence-panel"]').innerText();

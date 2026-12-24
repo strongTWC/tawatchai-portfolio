@@ -1,0 +1,186 @@
+visible ms / {"h1":1047,"lead":1213,"cta":1363}
+ SSR opacity:0 blocks 15
+visible ms /hr {"h1":512,"cta":512}
+ SSR opacity:0 blocks 3
+visible ms /projects {"h1":552}
+ SSR opacity:0 blocks 10
+visible ms /about {"h1":520}
+ SSR opacity:0 blocks 5
+visible ms /practice {"h1":15}
+ SSR opacity:0 blocks 0
+pages 156 overflow [] clip [] errs []
+small targets, 390 en:
+/ 10 [
+  'button Pause 55x25',
+  'button Clienteling 103x29',
+  'button Skincare & Fragrance 166x29',
+  'button Service Excellence 152x29',
+  'button Knowledge Design 138x29',
+  'button OJT 47x29',
+  'button Workshops 89x29',
+  'button Curriculum Design 145x29',
+  'button Onboarding 96x29'
+]
+/about 0 []
+/projects 0 []
+/practice 1 [ 'button How scoring works 119x15' ]
+/toolkit 8 [
+  'button 1. TNA 76x33',
+  'button 2. Learning Materials 181x33',
+  'button 3. Trainer Guide 146x33',
+  'button 4. Practical Skills Assessment 244x33',
+  'button 5. Training Evaluation 188x33',
+  'button 6. Coaching & Follow-up 195x33',
+  'button Previous 90x33',
+  'button Next 62x33'
+]
+/planner 2 [
+  'select 3 — With support4 — Consistent5 — Can coach o 215x36',
+  'input  203x38'
+]
+/insights/ld-career-roadmap 15 [
+  'button Overview 97x38',
+  'button Career paths 121x38',
+  'button 12-competency self-check 211x38',
+  'button My direction 116x38',
+  'button Law & tax 100x38',
+  'a Open the Toolkit 210x42',
+  'a Practise a scenario 210x42',
+  'a CIPD — Learning and Skills at Work 2020 (Figu 326x37',
+  'a ATD — Talent Development Capability Model (3  316x37'
+]
+/hr 12 [
+  'a OJT & Onboarding Coaching Support → 265x17',
+  'a New Beauty Advisor Onboarding Curriculum → 312x17',
+  'a Product Knowledge Development Programme → 320x17',
+  'a Retail Performance Improvement — Skincare Sal 298x37',
+  'a Customer Discovery Training Workshop → 281x17',
+  'a Toolkit: four assessment forms → 222x17',
+  'a LEVEL UP L&D — Interactive Assessment System  273x37',
+  'a Practice tool: retail and clinic scenarios → 278x17',
+  'a Skill Gap & Coaching Planner → 211x17'
+]
+/contact 2 [ 'a contact-email-value 210x20', 'a contact-linkedin-value 276x40' ]
+/projects/skincare-sales-development-initiative 1 [ 'a back-to-projects-link 125x16' ]
+/projects/product-knowledge-development-programme 1 [ 'a back-to-projects-link 125x16' ]
+/projects/luxury-clienteling-playbook 1 [ 'a back-to-projects-link 125x16' ]
+/ui-playground 0 []
+{
+  'color-contrast': [
+    '/@390en:6',
+    '/about@390en:6',
+    '/practice@390en:2',
+    '/planner@390en:1',
+    '/insights/ld-career-roadmap@390en:2',
+    '/contact@390en:2',
+    '/projects/skincare-sales-development-initiative@390en:8',
+    '/projects/product-knowledge-development-programme@390en:7',
+    '/projects/luxury-clienteling-playbook@390en:7',
+    '/@390th:6',
+    '/about@390th:6',
+    '/practice@390th:2',
+    '/planner@390th:1',
+    '/insights/ld-career-roadmap@390th:2',
+    '/contact@390th:2',
+    '/projects/skincare-sales-development-initiative@390th:7',
+    '/projects/product-knowledge-development-programme@390th:7',
+    '/projects/luxury-clienteling-playbook@390th:7',
+    '/@1440en:6',
+    '/about@1440en:6',
+    '/practice@1440en:2',
+    '/planner@1440en:1',
+    '/insights/ld-career-roadmap@1440en:2',
+    '/contact@1440en:2',
+    '/projects/skincare-sales-development-initiative@1440en:8',
+    '/projects/product-knowledge-development-programme@1440en:7',
+    '/projects/luxury-clienteling-playbook@1440en:7',
+    '/@1440th:6',
+    '/about@1440th:6',
+    '/practice@1440th:2',
+    '/planner@1440th:1',
+    '/insights/ld-career-roadmap@1440th:2',
+    '/contact@1440th:2',
+    '/projects/skincare-sales-development-initiative@1440th:7',
+    '/projects/product-knowledge-development-programme@1440th:7',
+    '/projects/luxury-clienteling-playbook@1440th:7'
+  ]
+}
+contrast ex [
+  [
+    '/',
+    [
+      'color-contrast div[data-testid="competency-cell-01"] > .items-start.justify-between.flex > .text-stone-li :: 2.58 | div[data-testid="competency-cell-02"] > .items-start.justify-between.flex > .text-stone-li :: 2.26 | div[data-testid="competency-cell-03"] > .items-start.justify-between.flex > .text-stone-li :: 2.58'
+    ]
+  ],
+  [
+    '/about',
+    [
+      'color-contrast .mt-1 :: 2.44 | .mt-3.text-stone-light[aria-live="polite"] :: 2.44 | .text-gold :: 2.05'
+    ]
+  ],
+  [ '/projects', [] ],
+  [
+    '/practice',
+    [
+      'color-contrast .justify-between.gap-4.flex > .text-\\[10px\\].text-stone-light :: 2.44 | h2 :: 2.44'
+    ]
+  ],
+  [ '/toolkit', [] ],
+  [ '/planner', [ 'color-contrast .mt-3 :: 2.44' ] ],
+  [
+    '/insights/ld-career-roadmap',
+    [
+      'color-contrast .max-w-2xl.text-stone-light.text-sm :: 2.44 | .space-y-10 > div:nth-child(1) > .text-stone-light.mt-3 :: 2.44'
+    ]
+  ],
+  [ '/hr', [] ],
+  [
+    '/contact',
+    [
+      'color-contrast div[data-testid="contact-email-card"] > .mt-12 > .text-\\[10px\\] :: 2.58 | div[data-testid="contact-linkedin-card"] > .mt-12 > .text-\\[10px\\] :: 2.58'
+    ]
+  ],
+  [
+    '/projects/skincare-sales-development-initiative',
+    [
+      'color-contrast span[data-testid="project-completed-at"] :: 2.44 | .py-10.border-t.border-hairline:nth-child(1) > .text-stone-light :: 2.44 | .py-10.border-t.border-hairline:nth-child(2) > .text-stone-light :: 2.44'
+    ]
+  ],
+  [
+    '/projects/product-knowledge-development-programme',
+    [
+      'color-contrast span[data-testid="project-completed-at"] :: 2.44 | .py-10.border-t.border-hairline:nth-child(1) > .text-stone-light :: 2.44 | .py-10.border-t.border-hairline:nth-child(2) > .text-stone-light :: 2.44'
+    ]
+  ],
+  [
+    '/projects/luxury-clienteling-playbook',
+    [
+      'color-contrast span[data-testid="project-completed-at"] :: 2.44 | .py-10.border-t.border-hairline:nth-child(1) > .text-stone-light :: 2.44 | .py-10.border-t.border-hairline:nth-child(2) > .text-stone-light :: 2.44'
+    ]
+  ],
+  [ '/ui-playground', [] ]
+]
+/ 336 en h=7775 {"h1":[196,322],"work":[524,572],"hl":[1124,2044],"img":[684,1044],"resume":null,"table":null}
+/hr 336 en h=4620 {"h1":[151,217],"work":null,"hl":null,"img":null,"resume":[1210,1258],"table":[1927,3883]}
+/ 336 th h=7702 {"h1":[205,352],"work":[560,608],"hl":[1096,2047],"img":[656,1016],"resume":null,"table":null}
+/hr 336 th h=4869 {"h1":[158,239],"work":null,"hl":null,"img":null,"resume":[1281,1339],"table":[2050,4104]}
+/ 375 en h=7692 {"h1":[196,322],"work":[498,546],"hl":[1147,2044],"img":[658,1067],"resume":null,"table":null}
+/hr 375 en h=4472 {"h1":[151,217],"work":null,"hl":null,"img":null,"resume":[1165,1213],"table":[1859,3735]}
+/ 375 th h=7743 {"h1":[205,363],"work":[544,592],"hl":[1128,2080],"img":[640,1048],"resume":null,"table":null}
+/hr 375 th h=4609 {"h1":[158,239],"work":null,"hl":null,"img":null,"resume":[1179,1227],"table":[1863,3845]}
+/ 390 en h=7598 {"h1":[181,307],"work":[483,531],"hl":[1151,2025],"img":[643,1071],"resume":null,"table":null}
+/hr 390 en h=4432 {"h1":[151,217],"work":null,"hl":null,"img":null,"resume":[1165,1213],"table":[1859,3695]}
+/ 390 th h=7732 {"h1":[186,343],"work":[524,572],"hl":[1128,2055],"img":[620,1048],"resume":null,"table":null}
+/hr 390 th h=4586 {"h1":[158,239],"work":null,"hl":null,"img":null,"resume":[1179,1227],"table":[1863,3821]}
+/ 768 en h=7654 {"h1":[213,369],"work":[525,573],"hl":[1561,2133],"img":[621,1481],"resume":null,"table":null}
+/hr 768 en h=3132 {"h1":[183,223],"work":null,"hl":null,"img":null,"resume":[915,963],"table":[1350,2535]}
+/ 768 th h=7779 {"h1":[218,424],"work":[588,636],"hl":[1624,2215],"img":[684,1544],"resume":null,"table":null}
+/hr 768 th h=3265 {"h1":[190,239],"work":null,"hl":null,"img":null,"resume":[959,1007],"table":[1383,2668]}
+/ 1024 en h=5259 {"h1":[245,437],"work":[593,641],"hl":[753,1287],"img":[190,627],"resume":null,"table":null}
+/hr 1024 en h=2934 {"h1":[215,263],"work":null,"hl":null,"img":null,"resume":[1141,1189],"table":[748,2337]}
+/ 1024 th h=5454 {"h1":[250,500],"work":[664,712],"hl":[824,1366],"img":[225,663],"resume":null,"table":null}
+/hr 1024 th h=3163 {"h1":[222,287],"work":null,"hl":null,"img":null,"resume":[1181,1229],"table":[761,2566]}
+/ 1440 en h=5382 {"h1":[298,490],"work":[646,694],"hl":[859,1333],"img":[176,747],"resume":null,"table":null}
+/hr 1440 en h=2587 {"h1":[215,263],"work":null,"hl":null,"img":null,"resume":[1023,1071],"table":[725,1990]}
+/ 1440 th h=5446 {"h1":[265,520],"work":[684,732],"hl":[859,1358],"img":[176,747],"resume":null,"table":null}
+/hr 1440 th h=2670 {"h1":[222,287],"work":null,"hl":null,"img":null,"resume":[1106,1154],"table":[737,2073]}
