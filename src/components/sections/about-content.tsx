@@ -6,6 +6,7 @@
 import { Reveal } from "@/components/layout/reveal";
 import { CareerJourney } from "@/components/sections/career-journey";
 import { ArrowButton } from "@/components/ui/arrow-button";
+import { KEY_METRICS, type KeyMetric } from "@/data/key-metrics";
 import { profile } from "@/data/profile";
 import { T } from "@/lib/i18n/t";
 import { withEm } from "@/lib/i18n/format";
@@ -41,11 +42,11 @@ const PROGRESSION = ["Beauty Advisor", "Makeup Specialist", "Senior Specialist"]
 
 const RESPONSIBILITIES = [
   {
-    en: "Supported coaching and team development across approximately 4 counters, reaching around 30 team members.",
-    th: "สนับสนุนการโค้ชและพัฒนาทีมประมาณ 30 คน ในราว 4 เคาน์เตอร์",
+    en: "Supported coaching and skill development for approximately 30 colleagues across approximately 4 counters.",
+    th: "สนับสนุนการโค้ชและพัฒนาทักษะให้เพื่อนร่วมงานประมาณ 30 คน ในราว 4 เคาน์เตอร์",
   },
   {
-    en: "Supported onboarding for approximately 50 new team members.",
+    en: "Supported onboarding for approximately 50 new hires.",
     th: "สนับสนุน Onboarding ให้พนักงานใหม่ประมาณ 50 คน",
   },
   {
@@ -59,10 +60,11 @@ const RESPONSIBILITIES = [
 ];
 
 // ตัวเลขตาม Approved Brief ABOUT-UI-03 (ห้ามเพิ่มหรือเปลี่ยนค่าเอง)
-const METRICS = [
-  { value: "4", en: "Counters", th: "เคาน์เตอร์" },
-  { value: "~30", en: "Team Members", th: "สมาชิกทีม" },
-  { value: "~50", en: "New Hires Onboarded", th: "พนักงานใหม่ที่ได้รับ Onboarding" },
+// ~30 และ ~50 ใช้ค่าและป้ายเดียวกับ Home/HR จาก KEY_METRICS คนละขอบเขตกัน ห้ามรวมยอด
+const METRICS: Pick<KeyMetric, "value" | "approximate" | "label">[] = [
+  { value: "4", label: { en: "Counters", th: "เคาน์เตอร์" } },
+  ...KEY_METRICS.filter((m) => m.id === "colleagues"),
+  ...KEY_METRICS.filter((m) => m.id === "hires"),
 ];
 
 const SKILLS = [
@@ -131,8 +133,8 @@ export function AboutContent() {
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-10 border-t border-hairline pt-8 md:grid-cols-2 md:gap-10" data-testid="employment-history-list">
               <div data-testid="employment-entry">
-                <p className="font-serif text-xl tracking-tight sm:text-2xl">{employment.company}</p>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-stone-light"><T en={employment.period} th="สิ้นสุดการทำงาน 31 สิงหาคม 2026" /></p>
+                <p lang={th ? "en" : undefined} className="font-serif text-xl tracking-tight sm:text-2xl">{employment.company}</p>
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-stone"><T en={employment.period} th="สิ้นสุดการทำงาน 31 สิงหาคม 2026" /></p>
                 <ol className="relative mt-6 flex flex-col gap-3 pl-6 before:absolute before:bottom-2 before:left-[3px] before:top-2 before:w-px before:bg-teal/40" data-testid="progression-list">
                   {PROGRESSION.map((title, i) => (
                     <li key={title} className="relative flex items-baseline gap-4">
@@ -179,9 +181,17 @@ export function AboutContent() {
                 </h2>
                 <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3" data-testid="metric-cards">
                   {METRICS.map((metric) => (
-                    <li key={metric.en} data-testid="metric-card" className="border border-hairline bg-ivory-soft px-6 py-5">
-                      <p className="font-serif text-4xl font-light text-teal" aria-hidden>{metric.value}</p>
-                      <p className="mt-2 text-sm leading-relaxed text-ink-soft"><T en={metric.en} th={metric.th} /></p>
+                    <li key={metric.label.en} data-testid="metric-card" className="border border-hairline bg-ivory-soft px-6 py-5">
+                      <p className="font-serif text-4xl font-light text-teal">
+                        {metric.approximate && (
+                          <>
+                            <span aria-hidden>~</span>
+                            <span className="sr-only"><T en="approximately" th="ประมาณ" />{" "}</span>
+                          </>
+                        )}
+                        {metric.value}
+                      </p>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-soft"><T {...metric.label} /></p>
                     </li>
                   ))}
                 </ul>
@@ -224,7 +234,7 @@ export function AboutContent() {
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-12 border-t border-hairline pt-8 md:grid-cols-2 md:gap-16" data-testid="education-list">
               <div data-testid="education-entry">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-stone">
                   <T en="Education" th="การศึกษา" />
                 </p>
                 <p className="mt-3 text-base leading-relaxed">
@@ -233,7 +243,7 @@ export function AboutContent() {
                 <p className="mt-2 text-sm text-stone">
                   <T en="Krirk University · Graduated 2013" th="มหาวิทยาลัยเกริก · สำเร็จการศึกษา 2013" />
                 </p>
-                <p className="mt-8 font-mono text-[10px] uppercase tracking-widest text-stone-light">
+                <p className="mt-8 font-mono text-[10px] uppercase tracking-widest text-stone">
                   <T en="Professional Development" th="การพัฒนาวิชาชีพ" />
                 </p>
                 <p className="mt-3 text-base leading-relaxed">
@@ -245,7 +255,7 @@ export function AboutContent() {
                 <p lang="en" className="mt-2 text-sm text-stone">Certificate of Completion awarded 11 November 2026.</p>
               </div>
               <div data-testid="independent-learning-entry">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-stone">
                   <T en="Independent Learning · frameworks studied, not certificates" th="กรอบแนวคิดที่ศึกษาด้วยตนเอง · ไม่ใช่ใบรับรอง" />
                 </p>
                 <p lang="en" className="mt-3 text-base leading-relaxed">ADDIE · SAM · GROW · Bloom’s Taxonomy · Kirkpatrick</p>
