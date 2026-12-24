@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowRight, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   scenarios,
   type Competency,
@@ -9,6 +11,7 @@ import {
 } from "@/data/scenarios";
 import { useLang } from "@/lib/i18n/provider";
 import { contentLabel } from "@/i18n/labels";
+import { cn } from "@/lib/utils";
 
 // Practice tool. Client-only state: nothing is saved, no login, no database.
 
@@ -100,9 +103,9 @@ const COPY = {
   },
 } as const;
 
-const btnBase =
-  "inline-flex items-center justify-center border border-ink px-5 py-3 font-mono text-xs uppercase tracking-widest transition-colors hover:bg-ink hover:text-ivory disabled:cursor-not-allowed disabled:opacity-40";
-const labelCls = "font-mono text-[10px] uppercase tracking-widest text-stone-light";
+const labelCls = "font-mono text-xs uppercase tracking-widest text-stone";
+// จุดรับ focus เมื่อเปลี่ยนขั้น เว้นระยะใต้ header ที่ติดด้านบน
+const focusCls = "scroll-mt-28 outline-none";
 const cardCls = "border border-hairline bg-white/60 p-6 md:p-8";
 
 export default function PracticePage() {
@@ -118,6 +121,20 @@ export default function PracticePage() {
   const tx = (l: Localized) => l[lang];
   // ชื่อทักษะ (competency) คงเป็นภาษาอังกฤษ (D4) ในโหมด TH ระบุ lang="en" (AC-6)
   const enTerm = (x: ReactNode) => (lang === "th" ? <span lang="en">{x}</span> : x);
+
+  // ปุ่มที่กดหายไปเมื่อเปลี่ยนขั้น จึงย้าย focus ไปจุดเริ่มของขั้นใหม่ (คีย์บอร์ดและ screen reader ไม่หลุดไปต้นหน้า)
+  const stepRef = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const step = `${view}:${nodeId}`;
+  const shownStep = useRef(step);
+  useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    stepRef.current?.focus();
+  }, [step]);
+  useEffect(() => {
+    if (picked !== null) feedbackRef.current?.scrollIntoView({ block: "nearest" });
+  }, [picked]);
 
   const node = scenario?.nodes.find((n) => n.id === nodeId) ?? null;
 
@@ -172,16 +189,12 @@ export default function PracticePage() {
 
       {view === "library" && (
         <section className="mt-6">
-          <h1 className="font-serif text-4xl font-light tracking-tight md:text-5xl">{c.title}</h1>
+          <h1 ref={stepRef} tabIndex={-1} className={cn(focusCls, "font-serif text-4xl font-light tracking-tight md:text-5xl")}>{c.title}</h1>
           <p className="mt-4 text-base leading-relaxed text-stone">{c.lead}</p>
           <p className="mt-3 text-sm text-stone">{c.note}</p>
-          <button
-            type="button"
-            onClick={() => setView("scoring")}
-            className="mt-4 font-mono text-[10px] uppercase tracking-widest text-teal underline-offset-4 hover:underline"
-          >
+          <Button variant="tertiary" size="sm" onClick={() => setView("scoring")} className="mt-3">
             {c.howLink}
-          </button>
+          </Button>
 
           <h2 className={`${labelCls} mt-12`}>{c.library}</h2>
           {libraryGroups.map((g) => {
@@ -196,10 +209,14 @@ export default function PracticePage() {
                       <button
                         type="button"
                         onClick={() => startScenario(s)}
-                        className={`${cardCls} w-full text-left transition-colors hover:border-teal`}
+                        className={cn(cardCls, "group w-full text-left transition-colors hover:border-teal")}
                       >
                         <p className="text-lg leading-snug">{tx(s.title)}</p>
                         <p className="mt-2 text-sm text-stone">{tx(s.brand)}</p>
+                        <p className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-teal">
+                          {c.start}
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden />
+                        </p>
                       </button>
                     </li>
                   ))}
@@ -212,10 +229,10 @@ export default function PracticePage() {
 
       {view === "briefing" && scenario && (
         <section className="mt-6">
-          <button type="button" onClick={goLibrary} className={`${btnBase} px-3 py-2 text-[10px]`}>
+          <Button variant="secondary" size="sm" onClick={goLibrary}>
             {c.back}
-          </button>
-          <h1 className="mt-8 font-serif text-3xl font-light tracking-tight md:text-4xl">
+          </Button>
+          <h1 ref={stepRef} tabIndex={-1} className={cn(focusCls, "mt-8 font-serif text-3xl font-light tracking-tight md:text-4xl")}>
             {tx(scenario.title)}
           </h1>
           <p className="mt-2 text-sm text-stone">{tx(scenario.brand)}</p>
@@ -233,30 +250,38 @@ export default function PracticePage() {
               <dd className="mt-2 text-base">{tx(scenario.goal)}</dd>
             </div>
           </dl>
-          <button
-            type="button"
-            onClick={() => setView("dialogue")}
-            className={`${btnBase} mt-8`}
-          >
+          <Button onClick={() => setView("dialogue")} className="mt-8">
             {c.begin}
-          </button>
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Button>
         </section>
       )}
 
       {view === "dialogue" && scenario && node && (
         <section className="mt-6">
           <div className="flex items-center justify-between gap-4">
-            <button type="button" onClick={goLibrary} className={`${btnBase} px-3 py-2 text-[10px]`}>
+            <Button variant="secondary" size="sm" onClick={goLibrary}>
               {c.back}
-            </button>
+            </Button>
             <p className={labelCls}>
               {c.lineOf(answers.length + 1, scenario.nodes.length)}
             </p>
           </div>
 
-          <div className={`${cardCls} mt-8`}>
+          {/* แถบความคืบหน้า: ข้อความ "บรรทัดที่ n จาก t" ด้านบนสื่อความหมายเดียวกันแล้ว */}
+          <div className="mt-4 flex gap-1.5" aria-hidden data-testid="practice-progress">
+            {scenario.nodes.map((n, i) => {
+              const done = i < answers.length + (picked !== null ? 1 : 0);
+              return (
+                <span key={n.id} className={cn("h-1.5 flex-1 border", done ? "border-teal bg-teal" : i === answers.length ? "border-teal bg-teal-wash" : "border-hairline bg-hairline")} />
+              );
+            })}
+          </div>
+
+          <h1 className="mt-8 font-serif text-xl tracking-tight">{tx(scenario.title)}</h1>
+          <div className={cn(cardCls, "mt-4 border-l-2 border-l-ink")}>
             <p className={labelCls}>{c.customer}</p>
-            <p className="mt-3 text-lg leading-relaxed">{tx(node.customerLine)}</p>
+            <p ref={stepRef} tabIndex={-1} className={cn(focusCls, "mt-3 text-lg leading-relaxed")}>{tx(node.customerLine)}</p>
           </div>
 
           <p className={`${labelCls} mt-10`}>{c.choose}</p>
@@ -270,65 +295,67 @@ export default function PracticePage() {
                     onClick={() => picked === null && setPicked(i)}
                     disabled={picked !== null && !isPicked}
                     aria-pressed={isPicked}
-                    className={`w-full border px-5 py-4 text-left text-base leading-relaxed transition-colors ${
+                    className={cn(
+                      "flex w-full items-start justify-between gap-4 border px-5 py-4 text-left text-base leading-relaxed transition-colors",
                       isPicked
-                        ? "border-teal bg-teal/5"
-                        : "border-hairline bg-white/60 hover:border-ink"
-                    } disabled:opacity-40`}
+                        ? "border-teal bg-teal-wash ring-1 ring-inset ring-teal"
+                        : "border-hairline bg-white/60 enabled:hover:border-ink disabled:cursor-not-allowed disabled:bg-transparent disabled:text-stone"
+                    )}
                   >
-                    {tx(opt.text)}
+                    <span>{tx(opt.text)}</span>
+                    {isPicked && <Check className="mt-1 h-5 w-5 shrink-0 text-teal" aria-hidden />}
                   </button>
                 </li>
               );
             })}
           </ul>
 
-          {picked !== null && (
-            <div aria-live="polite" className={`${cardCls} mt-8 grid gap-6`}>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className={labelCls}>
-                  {c.stepLabel}: {enTerm(node.options[picked].competency)}
-                </p>
-                <p className="font-mono text-xs text-teal">
-                  {c.chosen}: {node.options[picked].score} / 3
-                </p>
+          {/* กล่อง aria-live อยู่ในหน้าตลอด screen reader จึงอ่านผลตอบกลับเมื่อเนื้อหาเข้ามา */}
+          <div ref={feedbackRef} aria-live="polite" className="scroll-mb-6 scroll-mt-28">
+            {picked !== null && (
+              <div data-testid="practice-feedback" className="mt-8 grid gap-6 border border-hairline border-t-2 border-t-teal bg-white p-6 md:p-8">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <p className={labelCls}>
+                    {c.stepLabel}: {enTerm(node.options[picked].competency)}
+                  </p>
+                  <p className="text-sm text-ink">
+                    {c.chosen}:{" "}
+                    <span className="ml-1 font-serif text-2xl leading-none text-teal">{node.options[picked].score} / 3</span>
+                  </p>
+                </div>
+                {(
+                  [
+                    [c.worked, node.options[picked].feedback.whatWorked],
+                    [c.adjust, node.options[picked].feedback.whatToAdjust],
+                    [c.why, node.options[picked].feedback.why],
+                  ] as const
+                ).map(([label, text]) => (
+                  <div key={label}>
+                    <p className={labelCls}>{label}</p>
+                    <p className="mt-2 text-base leading-relaxed">{tx(text)}</p>
+                  </div>
+                ))}
+                <div>
+                  <Button onClick={confirmReply} className="w-full sm:w-auto">
+                    {node.options[picked].nextNodeId ? c.next : c.finish}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Button>
+                </div>
               </div>
-              <div>
-                <p className={labelCls}>{c.worked}</p>
-                <p className="mt-2 text-base leading-relaxed">
-                  {tx(node.options[picked].feedback.whatWorked)}
-                </p>
-              </div>
-              <div>
-                <p className={labelCls}>{c.adjust}</p>
-                <p className="mt-2 text-base leading-relaxed">
-                  {tx(node.options[picked].feedback.whatToAdjust)}
-                </p>
-              </div>
-              <div>
-                <p className={labelCls}>{c.why}</p>
-                <p className="mt-2 text-base leading-relaxed">
-                  {tx(node.options[picked].feedback.why)}
-                </p>
-              </div>
-              <div>
-                <button type="button" onClick={confirmReply} className={btnBase}>
-                  {node.options[picked].nextNodeId ? c.next : c.finish}
-                </button>
-              </div>
-            </div>
-          )}
+            )}
+          </div>
         </section>
       )}
 
       {view === "result" && scenario && (
         <section className="mt-6">
           <p className={labelCls}>{tx(scenario.title)}</p>
-          <h1 className="mt-4 font-serif text-4xl font-light tracking-tight md:text-5xl">
+          <h1 ref={stepRef} tabIndex={-1} className={cn(focusCls, "mt-4 font-serif text-4xl font-light tracking-tight md:text-5xl")}>
             {c.resultTitle}
           </h1>
-          <p className="mt-6 font-mono text-sm">
-            {c.overall}: {overall.toFixed(1)} / 3
+          <p className="mt-6 border-y border-hairline py-5 text-sm text-stone">
+            {c.overall}:{" "}
+            <span className="ml-1 font-serif text-4xl leading-none text-ink">{overall.toFixed(1)} / 3</span>
           </p>
 
           <h2 className={`${labelCls} mt-12`}>{c.bySkill}</h2>
@@ -369,22 +396,20 @@ export default function PracticePage() {
           <p className="mt-6 text-sm text-stone">{c.notValidated}</p>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <button type="button" onClick={() => startScenario(scenario)} className={btnBase}>
-              {c.retry}
-            </button>
-            <button type="button" onClick={goLibrary} className={btnBase}>
+            <Button onClick={() => startScenario(scenario)}>{c.retry}</Button>
+            <Button variant="secondary" onClick={goLibrary}>
               {c.another}
-            </button>
+            </Button>
           </div>
         </section>
       )}
 
       {view === "scoring" && (
         <section className="mt-6">
-          <button type="button" onClick={goLibrary} className={`${btnBase} px-3 py-2 text-[10px]`}>
+          <Button variant="secondary" size="sm" onClick={goLibrary}>
             {c.back}
-          </button>
-          <h1 className="mt-8 font-serif text-4xl font-light tracking-tight md:text-5xl">
+          </Button>
+          <h1 ref={stepRef} tabIndex={-1} className={cn(focusCls, "mt-8 font-serif text-4xl font-light tracking-tight md:text-5xl")}>
             {c.howTitle}
           </h1>
           <p className="mt-6 text-base leading-relaxed">{c.howBody}</p>
