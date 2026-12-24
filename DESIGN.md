@@ -113,6 +113,8 @@ Arrow keys move the choice; Tab enters and leaves the group once.
 - `featured`: large cover beside the text, optional `highlight` (intro, metrics, what changed).
 - `standard`: cover (16:10) → category + type badge → `h3` title → summary → "View case study".
 - `compact`: the same without the cover, for short lists.
+- `row`: cover (16:10) beside the text, stacked below 640px. `lead` gives one item a wider cover and a larger title.
+  Used on Home; the article card shares the same row layout.
 - Metrics are optional and never shown on a `Proposed Framework`.
 
 **Status badges** (`ui/tag.tsx`): two separate badges, never merged.
@@ -143,7 +145,7 @@ Avoid: gradient text, glassmorphism, purple gradients, three identical centered 
 
 ## 6. Layout patterns
 
-- Home: hero (left-aligned overline, headline, 1 supporting sentence, primary CTA "Recruiter Overview" + secondary "Explore Work", 3 key metrics) → highlights → featured case (STAR) → competencies → selected projects → contact. Experience numbers live in the hero only (`src/data/key-metrics.ts`); do not repeat them in the highlights or marquee.
+- Home: hero (left-aligned overline, headline, 1 supporting sentence, primary CTA "Recruiter Overview" + secondary "Explore Work", then a full-width band with 3 key metrics; on mobile the band comes before the portrait) → selected work (owner-approved order; OJT is the largest row, the rest are smaller rows, then the article) → highlights → ribbon → Learning in Action → competencies → contact (HOME-UX-02 and 02B). The hero headline is bold `sans` (Thai: 500, the heaviest Plex Thai weight in the repo) and the hero metric numbers are `teal`; both are Home-only exceptions. Experience numbers live in the hero only (`src/data/key-metrics.ts`); do not repeat them in the highlights or marquee.
 - HR: summary → target roles → key metrics → resume + contact → selected work (3) → role-based skills matrix. The resume button stays above the fold on desktop.
 - Projects page: selected work in the owner-approved order (Product Knowledge → OJT & Onboarding → Skincare with metrics → Toolkit link card → Interactive Assessment System, `SELECTED_WORK` in `src/lib/projects.ts`) → search and category filter → grid of the rest. Home shows the first three. The Toolkit card is a link, not a project record.
 - Case page: Context → Problem → Action → Result → What I'd do next. Result section first image-free, numbers and sources visible.

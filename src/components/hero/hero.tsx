@@ -9,6 +9,7 @@ import { Metric } from "@/components/ui/metric";
 import { KEY_METRICS } from "@/data/key-metrics";
 import { T, useT } from "@/lib/i18n/t";
 import { withEm } from "@/lib/i18n/format";
+import { cn } from "@/lib/utils";
 import { tx } from "@/i18n/th";
 
 export function Hero() {
@@ -26,9 +27,9 @@ export function Hero() {
     <section
       ref={ref}
       data-testid="home-hero"
-      className="relative overflow-hidden pb-16 pt-28 sm:pt-36 lg:pb-16 lg:pt-32"
+      className="relative overflow-hidden pb-8 pt-28 sm:pt-32 lg:pb-10 lg:pt-24"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-16">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:px-16">
         <motion.div style={{ y: textY }} className="flex flex-col items-start lg:col-span-7">
           <p
             data-testid="hero-overline"
@@ -37,13 +38,14 @@ export function Hero() {
             <T en="Tawatchai · Retail Training & L&D" th={tx("home.hero.overline")} />
           </p>
 
-          <h1 className="mt-6 font-serif text-4xl font-light leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">
+          {/* ไทยใช้ 500 เพราะ Plex Thai ในเว็บมีแค่ 400/500 ถ้าสั่ง 700 เบราว์เซอร์จะสร้างตัวหนาปลอม */}
+          <h1 className="mt-5 font-sans text-[clamp(1.875rem,9vw,2.25rem)] font-bold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl [html[data-lang=th]_&]:font-medium">
             <MaskedLines
               lineClassName="pb-1"
               lines={[
                 <T key="l1" en="Developing people" th={tx("home.hero.h1.l1")} />,
                 <T key="l2" en="through real" th={tx("home.hero.h1.l2")} />,
-                <T key="l3" en={<em className="italic text-teal">retail experience.</em>} th={withEm(tx("home.hero.h1.l3"), "italic text-teal")} />,
+                <T key="l3" en={<em className="not-italic text-teal">retail experience.</em>} th={withEm(tx("home.hero.h1.l3"), "not-italic text-teal")} />,
               ]}
             />
           </h1>
@@ -66,16 +68,27 @@ export function Hero() {
               <T en="Explore Work" th={tx("home.hero.ctaWork")} />
             </ArrowButton>
           </div>
-
-          <dl
-            data-testid="hero-metrics"
-            className="rise mt-10 grid w-full max-w-xl grid-cols-3 gap-4 border-t border-hairline pt-6 sm:gap-8"
-          >
-            {KEY_METRICS.filter((m) => m.id !== "colleagues").map((m) => (
-              <Metric key={m.id} value={m.value} approximate={m.approximate} label={<T {...m.label} />} />
-            ))}
-          </dl>
         </motion.div>
+
+        {/* มือถือ: ตัวเลขอยู่ก่อนภาพ, desktop: แถบเต็มความกว้างใต้ข้อความและภาพ (HOME-UX-02) */}
+        <dl
+          data-testid="hero-metrics"
+          className="rise grid w-full grid-cols-3 gap-4 border border-hairline bg-ivory-soft px-3 py-4 sm:gap-12 sm:px-8 sm:py-5 lg:order-last lg:col-span-12"
+        >
+          {KEY_METRICS.filter((m) => m.id !== "colleagues").map((m, i) => (
+            <Metric
+              key={m.id}
+              size="lg"
+              value={m.value}
+              approximate={m.approximate}
+              label={<T {...m.label} />}
+              className={cn(
+                "relative [&_dd]:text-teal",
+                i > 0 && "before:absolute before:inset-y-0 before:-left-2 before:w-px before:bg-stone-light/50 sm:before:-left-6"
+              )}
+            />
+          ))}
+        </dl>
 
         <div className="lg:col-span-5">
           <motion.div

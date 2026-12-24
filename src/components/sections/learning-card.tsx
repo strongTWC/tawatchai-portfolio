@@ -6,7 +6,7 @@ import { tx } from "@/i18n/th";
 // การ์ดย่อแทนโจทย์ฉบับเต็มบนหน้าแรก: ไม่มีตัวเลือกคำตอบ ลิงก์ไปเล่นที่ /practice เท่านั้น
 export function LearningCard() {
   return (
-    <section data-testid="learning-card-section" aria-labelledby="learning-card-title" className="pb-24 sm:pb-32 lg:pb-40">
+    <section data-testid="learning-card-section" aria-labelledby="learning-card-title" className="py-24 sm:py-32 lg:py-40">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
         <Reveal>
           <div className="flex flex-col gap-6 border border-hairline bg-ivory-soft p-6 sm:p-8 md:flex-row md:items-center md:justify-between md:gap-10">

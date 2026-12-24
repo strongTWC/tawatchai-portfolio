@@ -16,22 +16,30 @@ import { tx } from "@/i18n/th";
 import { categoryLabel } from "@/i18n/labels-d8";
 import { localProject } from "@/i18n/localize-data";
 
+/** โครงแถวภาพคู่ข้อความ ใช้ร่วมกันระหว่าง ProjectCard กับ ArticleCard */
+export const rowClasses = (lead = false) =>
+  cn("grid items-center gap-5 sm:gap-8 lg:gap-12", lead ? "sm:grid-cols-2" : "sm:grid-cols-[1fr_2fr]");
+
 /**
  * การ์ดผลงานกลาง
  * - featured: ภาพใหญ่คู่ข้อความ ใส่ highlight (ตัวเลข + สิ่งที่เปลี่ยน) ได้
  * - standard: ภาพบน ข้อความล่าง
  * - compact: ไม่มีภาพ ใช้ในรายการสั้น
+ * - row: ภาพคู่ข้อความเป็นแถว (หน้า Home) ใส่ lead กับงานแรกให้ภาพและชื่อใหญ่ขึ้น
  */
 export function ProjectCard({
   project,
   variant = "standard",
+  lead = false,
   summary,
   highlight,
   validation,
   className,
 }: {
   project: Project;
-  variant?: "featured" | "standard" | "compact";
+  variant?: "featured" | "standard" | "compact" | "row";
+  /** ใช้กับ row เท่านั้น */
+  lead?: boolean;
   summary?: { en: string; th: string };
   highlight?: ProjectHighlight;
   /** ใส่เฉพาะงานที่มีบันทึกรองรับ (คนละความหมายกับประเภทงาน) */
@@ -39,6 +47,7 @@ export function ProjectCard({
   className?: string;
 }) {
   const featured = variant === "featured";
+  const row = variant === "row";
   // งานที่เป็นข้อเสนอยังไม่ได้ทำจริง จึงไม่แสดงตัวเลขหรือผลที่เกิดขึ้น
   const shownHighlight = featured && project.projectType !== "Proposed Framework" ? highlight : undefined;
   const { lang } = useLang();
@@ -55,7 +64,9 @@ export function ProjectCard({
         href={`/projects/${project.slug}`}
         data-testid={`project-card-link-${project.slug}`}
         // ไม่ใส่ aria-label: ชื่อลิงก์คือข้อความที่มองเห็นบนการ์ด (WCAG 2.5.3 Label in Name)
-        className={featured ? "grid items-center gap-6 lg:grid-cols-[4fr_5fr] lg:gap-12" : "flex h-full flex-col"}
+        className={
+          featured ? "grid items-center gap-6 lg:grid-cols-[4fr_5fr] lg:gap-12" : row ? rowClasses(lead) : "flex h-full flex-col"
+        }
       >
         {variant !== "compact" && (
           <div className="relative overflow-hidden border border-hairline bg-ivory-soft">
@@ -65,7 +76,13 @@ export function ProjectCard({
                   src={project.coverImage}
                   alt={th ? fill(tx("card.imgAlt"), { title: p.title }) : `${project.title} — project cover image`}
                   fill
-                  sizes={featured ? "(min-width: 1024px) 88rem, 100vw" : "(min-width: 640px) 33vw, 100vw"}
+                  sizes={
+                    featured
+                      ? "(min-width: 1024px) 88rem, 100vw"
+                      : lead
+                        ? "(min-width: 640px) 50vw, 100vw"
+                        : "(min-width: 640px) 33vw, 100vw"
+                  }
                   className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                 />
               ) : (
@@ -84,12 +101,13 @@ export function ProjectCard({
           </div>
         )}
 
-        <div className={cn("flex flex-1 flex-col", featured && "min-w-0")}>
+        <div className={cn("flex flex-1 flex-col", (featured || row) && "min-w-0")}>
           <div
             className={cn(
               "flex gap-x-3 gap-y-2",
               // compact เรียงบน-ล่างเสมอ หัวข้อของการ์ดที่อยู่แถวเดียวกันจึงเริ่มระดับเดียวกัน
-              variant === "compact" ? "flex-col items-start" : "mt-5 flex-wrap items-center"
+              variant === "compact" ? "flex-col items-start" : "flex-wrap items-center",
+              variant !== "compact" && !row && "mt-5"
             )}
           >
             <span className="text-sm font-medium text-teal">
@@ -101,13 +119,13 @@ export function ProjectCard({
             </span>
           </div>
 
-          <h3 lang={attrLang(langOf("title"))} className="mt-3 font-serif text-xl leading-snug tracking-tight sm:text-2xl">
+          <h3 lang={attrLang(langOf("title"))} className={cn("mt-3 font-serif text-xl leading-snug tracking-tight sm:text-2xl", lead && "lg:text-3xl")}>
             {p.title}
           </h3>
           {shownHighlight ? (
             <Highlight data={shownHighlight} />
           ) : (
-            <p lang={summary ? lang : attrLang(langOf("summary"))} className={cn("mt-2 text-sm leading-relaxed text-stone", !summary && "line-clamp-3")}>
+            <p lang={summary ? lang : attrLang(langOf("summary"))} className={cn("mt-2 text-sm leading-relaxed text-stone", !summary && "line-clamp-3", row && "sm:line-clamp-none")}>
               {summary ? summary[lang] : p.summary}
             </p>
           )}
