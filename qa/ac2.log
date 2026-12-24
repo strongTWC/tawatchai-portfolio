@@ -1,0 +1,4 @@
+PASS | AC-2 | new visitor sees EN everywhere; /practice first view is English | {"bad":[],"practiceH1":"Practise handling real floor situations"}
+
+1/1 passed
+exit 0

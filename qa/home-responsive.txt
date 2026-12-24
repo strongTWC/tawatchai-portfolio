@@ -1,0 +1,27 @@
+en 336 h 7400->7547 overflow 0 cta 438,486 metrics 590,688->590,712 img 736,1096->752,1112 card1 2109->1452 clip [] lost [] added [] links true btn 12 12
+en 375 h 7366->7513 overflow 0 cta 438,486 metrics 590,688->590,712 img 736,1145->752,1161 card1 2158->1501 clip [] lost [] added [] links true btn 12 12
+en 390 h 7281->7428 overflow 0 cta 438,486 metrics 590,688->590,712 img 736,1163->752,1179 card1 2177->1519 clip [] lost [] added [] links true btn 12 12
+en 768 h 7512->6167 overflow 0 cta 480,528 metrics 568,646->568,686 img 694,1554->726,1586 card1 2389->1862 clip [] lost [] added [] links true btn 12 12
+en 1024 h 5077->5210 overflow 0 cta 493,541 metrics 588,666->582,703 img 178,616->112,550 card1 1502->963 clip [] lost [] added [] links true btn 12 12
+en 1440 h 5187->5488 overflow 0 cta 559,607 metrics 604,683->715,836 img 128,699->112,683 card1 1535->1096 clip [] lost [] added [] links true btn 12 12
+th 336 h 7463->7616 overflow 0 cta 530,578 metrics 682,809->682,839 img 857,1217->879,1239 card1 2257->1586 clip [] lost [] added [] links true btn 12 12
+th 375 h 7407->7560 overflow 0 cta 481,529 metrics 569,696->569,726 img 744,1153->766,1174 card1 2192->1521 clip [] lost [] added [] links true btn 12 12
+th 390 h 7421->7592 overflow 0 cta 481,529 metrics 569,677->569,726 img 725,1152->766,1193 card1 2192->1540 clip [] lost [] added [] links true btn 12 12
+th 768 h 7663->6205 overflow 0 cta 544,592 metrics 632,741->632,767 img 789,1649->807,1667 card1 2471->1917 clip [] lost [] added [] links true btn 12 12
+th 1024 h 5304->5428 overflow 0 cta 561,609 metrics 665,773->641,796 img 232,669->142,579 card1 1660->1070 clip [] lost [] added [] links true btn 12 12
+th 1440 h 5337->5590 overflow 0 cta 598,646 metrics 665,773->715,870 img 165,736->112,683 card1 1636->1144 clip [] lost [] added [] links true btn 12 12
+[
+  'H1 Developing peoplethrough realr',
+  'H2 Selected work, from the floor ',
+  'H3 Product Knowledge Development ',
+  'H3 OJT & Onboarding Coaching Supp',
+  'H3 Retail Performance Improvement',
+  'H3 L&D career roadmap, Thailand',
+  'H2 Learning in Action',
+  'H2 Four disciplines, one standard',
+  'H3 Luxury Retail',
+  'H3 Product Training',
+  'H3 Coaching & Facilitation',
+  'H3 Learning Development',
+  "H2 Let's shape how your teams lea"
+]
