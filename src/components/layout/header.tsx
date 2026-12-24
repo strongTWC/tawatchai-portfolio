@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { IconButton, buttonClasses } from "@/components/ui/button";
 import { EASE } from "@/components/layout/reveal";
 import { LanguageSwitch } from "@/components/layout/language-switch";
 import { T, useT } from "@/lib/i18n/t";
@@ -23,17 +24,39 @@ const LINKS = [
 // ทางลัดสำหรับ HR: สรุปหน้าเดียว แยกจากเมนูหลัก
 const HR_LINK = { href: "/hr", label: "HR view · 30s", text: ui.nav.hr };
 
+// ขยายพื้นที่กดของเมนู desktop เป็นสูง 44px โดยหน้าตาและความสูงแถวเท่าเดิม
+const TAP = "relative after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']";
+
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const t = useT();
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    // เนื้อหาหลังเมนูกดหรือ Tab ไปไม่ถึงขณะเมนูเปิด เหลือเฉพาะ header กับเมนู
+    const behind = document.querySelectorAll<HTMLElement>("#main, [data-testid='site-footer']");
+    behind.forEach((el) => (el.inert = true));
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    // ขยายจอจนเมนูมือถือถูกซ่อน (lg) ต้องปิดเมนู ไม่อย่างนั้นหน้าจะเลื่อนและกดไม่ได้
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => wide.matches && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
     return () => {
       document.body.style.overflow = "";
+      behind.forEach((el) => (el.inert = false));
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
     };
   }, [open]);
 
@@ -47,11 +70,11 @@ export function Header() {
           <Link
             href="/"
             data-testid="header-logo-link"
-            className="flex items-baseline gap-1.5"
+            className="flex min-h-control-sm items-center gap-1.5"
             aria-label={t(ui.header.homeAria)}
           >
             <span lang="en" className="font-serif text-2xl leading-none tracking-tight">Tawatchai</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-teal" aria-hidden />
           </Link>
 
           {/* E4 (S-a): ช่องว่างเมนู 32→24px เฉพาะช่วง lg เพราะวัดได้ว่าล้นที่ 1024px ทั้งสองโหมด (AC-9) */}
@@ -63,7 +86,8 @@ export function Header() {
                 data-testid={`nav-link-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
                 aria-current={pathname.startsWith(l.href) ? "page" : undefined}
                 className={cn(
-                  "whitespace-nowrap font-mono text-xs uppercase tracking-widest transition-colors duration-300 hover:text-ink",
+                  TAP,
+                  "whitespace-nowrap font-mono text-xs uppercase tracking-widest transition-colors duration-control hover:text-ink",
                   pathname.startsWith(l.href) ? "text-ink" : "text-stone"
                 )}
               >
@@ -76,7 +100,8 @@ export function Header() {
               data-testid="nav-link-hr-view"
               aria-current={pathname.startsWith(HR_LINK.href) ? "page" : undefined}
               className={cn(
-                "whitespace-nowrap border px-3 py-2 font-mono text-xs uppercase tracking-widest transition-colors duration-300",
+                TAP,
+                "whitespace-nowrap rounded-control border px-3 py-2 font-mono text-xs uppercase tracking-widest transition-colors duration-control",
                 pathname.startsWith(HR_LINK.href)
                   ? "border-teal bg-teal text-ivory"
                   : "border-teal text-teal hover:bg-teal hover:text-ivory"
@@ -92,16 +117,15 @@ export function Header() {
           {/* E1: มือถือ ตัวสลับภาษาอยู่ซ้ายปุ่มเมนู เห็นทั้งตอนเปิดและปิดเมนู */}
           <div className="flex items-center gap-1 lg:hidden">
             <LanguageSwitch testId="lang-switch-mobile" />
-            <button
-              type="button"
+            <IconButton
+              ref={toggleRef}
               data-testid="mobile-menu-toggle"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
-              aria-label={open ? t(ui.header.closeMenu) : t(ui.header.openMenu)}
-              className="inline-flex h-11 w-11 items-center justify-center text-ink lg:hidden"
+              label={open ? t(ui.header.closeMenu) : t(ui.header.openMenu)}
             >
-              {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
-            </button>
+              {open ? <X className="h-[18px] w-[18px]" aria-hidden /> : <Menu className="h-[18px] w-[18px]" aria-hidden />}
+            </IconButton>
           </div>
         </div>
       </header>
@@ -113,10 +137,10 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="fixed inset-x-0 bottom-0 top-16 z-40 bg-ivory sm:top-20 lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 z-40 bg-ivory overflow-y-auto sm:top-20 lg:hidden"
             data-testid="mobile-menu-overlay"
           >
-            <nav aria-label={t(ui.header.mobileNav)} className="flex h-full flex-col justify-center gap-2 px-6">
+            <nav aria-label={t(ui.header.mobileNav)} className="flex min-h-full flex-col justify-center gap-2 px-6 py-8">
               {LINKS.map((l, i) => (
                 <motion.div
                   key={l.href}
@@ -126,6 +150,7 @@ export function Header() {
                 >
                   <Link
                     href={l.href}
+                    aria-current={pathname.startsWith(l.href) ? "page" : undefined}
                     data-testid={`mobile-nav-link-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
                     className={cn(
                       "flex items-baseline gap-4 border-b border-hairline py-6",
@@ -146,12 +171,12 @@ export function Header() {
                 <Link
                   href={HR_LINK.href}
                   data-testid="mobile-nav-link-hr-view"
-                  className="inline-flex min-h-[48px] items-center border border-teal px-5 font-mono text-xs uppercase tracking-widest text-teal"
+                  className={buttonClasses({ variant: "secondary" })}
                 >
                   <T en={HR_LINK.text.en} th={HR_LINK.text.th} />
                 </Link>
               </motion.div>
-              <p className="mt-10 font-mono text-[10px] uppercase tracking-widest text-stone-light">
+              <p className="mt-10 text-xs text-stone">
                 <T en={ui.header.tagline.en} th={ui.header.tagline.th} />
               </p>
             </nav>
