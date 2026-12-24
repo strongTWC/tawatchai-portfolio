@@ -1,15 +1,16 @@
-visible ms / {"h1":1070,"lead":1221,"cta":1371}
- SSR opacity:0 blocks 16
-visible ms /hr {"h1":21,"cta":21}
- SSR opacity:0 blocks 1
-visible ms /projects {"h1":544}
- SSR opacity:0 blocks 8
-visible ms /about {"h1":543}
- SSR opacity:0 blocks 5
-visible ms /practice {"h1":22}
+visible ms / {"cta":46,"lead":46,"h1":302}
+ SSR opacity:0 blocks 0
+visible ms /hr {"h1":31,"cta":31}
+ SSR opacity:0 blocks 0
+visible ms /projects {"h1":40}
+ SSR opacity:0 blocks 0
+visible ms /about {"h1":17}
+ SSR opacity:0 blocks 0
+visible ms /practice {"h1":38}
  SSR opacity:0 blocks 0
 pages 156 overflow [] clip [] errs []
 small targets, 390 en:
+/about 0 []
 / 10 [
   'button Pause 55x25',
   'button Clienteling 103x29',
@@ -21,9 +22,12 @@ small targets, 390 en:
   'button Curriculum Design 145x29',
   'button Onboarding 96x29'
 ]
-/about 0 []
 /projects 0 []
-/practice 1 [ 'button How scoring works 119x15' ]
+/practice 0 []
+/planner 2 [
+  'select 3 — With support4 — Consistent5 — Can coach o 215x36',
+  'input  203x38'
+]
 /toolkit 8 [
   'button 1. TNA 76x33',
   'button 2. Learning Materials 181x33',
@@ -33,10 +37,6 @@ small targets, 390 en:
   'button 6. Coaching & Follow-up 195x33',
   'button Previous 90x33',
   'button Next 62x33'
-]
-/planner 2 [
-  'select 3 — With support4 — Consistent5 — Can coach o 215x36',
-  'input  203x38'
 ]
 /insights/ld-career-roadmap 15 [
   'button Overview 97x38',
@@ -49,6 +49,7 @@ small targets, 390 en:
   'a CIPD — Learning and Skills at Work 2020 (Figu 326x37',
   'a ATD — Talent Development Capability Model (3  316x37'
 ]
+/contact 2 [ 'a contact-email-value 210x20', 'a contact-linkedin-value 276x40' ]
 /hr 12 [
   'a OJT & Onboarding Coaching Support → 265x17',
   'a New Beauty Advisor Onboarding Curriculum → 312x17',
@@ -60,105 +61,25 @@ small targets, 390 en:
   'a Practice tool: retail and clinic scenarios → 278x17',
   'a Skill Gap & Coaching Planner → 211x17'
 ]
-/contact 2 [ 'a contact-email-value 210x20', 'a contact-linkedin-value 276x40' ]
 /projects/skincare-sales-development-initiative 1 [ 'a back-to-projects-link 125x16' ]
 /projects/product-knowledge-development-programme 1 [ 'a back-to-projects-link 125x16' ]
 /projects/luxury-clienteling-playbook 1 [ 'a back-to-projects-link 125x16' ]
-/ui-playground 0 []
-{
-  'color-contrast': [
-    '/@390en:6',
-    '/about@390en:6',
-    '/practice@390en:2',
-    '/planner@390en:1',
-    '/insights/ld-career-roadmap@390en:2',
-    '/contact@390en:2',
-    '/projects/skincare-sales-development-initiative@390en:8',
-    '/projects/product-knowledge-development-programme@390en:7',
-    '/projects/luxury-clienteling-playbook@390en:7',
-    '/@390th:6',
-    '/about@390th:6',
-    '/practice@390th:2',
-    '/planner@390th:1',
-    '/insights/ld-career-roadmap@390th:2',
-    '/contact@390th:2',
-    '/projects/skincare-sales-development-initiative@390th:7',
-    '/projects/product-knowledge-development-programme@390th:7',
-    '/projects/luxury-clienteling-playbook@390th:7',
-    '/@1440en:6',
-    '/about@1440en:6',
-    '/practice@1440en:2',
-    '/planner@1440en:1',
-    '/insights/ld-career-roadmap@1440en:2',
-    '/contact@1440en:2',
-    '/projects/skincare-sales-development-initiative@1440en:8',
-    '/projects/product-knowledge-development-programme@1440en:7',
-    '/projects/luxury-clienteling-playbook@1440en:7',
-    '/@1440th:6',
-    '/about@1440th:6',
-    '/practice@1440th:2',
-    '/planner@1440th:1',
-    '/insights/ld-career-roadmap@1440th:2',
-    '/contact@1440th:2',
-    '/projects/skincare-sales-development-initiative@1440th:7',
-    '/projects/product-knowledge-development-programme@1440th:7',
-    '/projects/luxury-clienteling-playbook@1440th:7'
-  ]
-}
+/projects/ojt-onboarding-coaching-support 1 [ 'a back-to-projects-link 125x16' ]
+{}
 contrast ex [
-  [
-    '/',
-    [
-      'color-contrast div[data-testid="competency-cell-01"] > .items-start.justify-between.flex > .text-stone-li :: 2.58 | div[data-testid="competency-cell-02"] > .items-start.justify-between.flex > .text-stone-li :: 2.26 | div[data-testid="competency-cell-03"] > .items-start.justify-between.flex > .text-stone-li :: 2.58'
-    ]
-  ],
-  [
-    '/about',
-    [
-      'color-contrast .mt-1 :: 2.44 | .mt-3.text-stone-light[aria-live="polite"] :: 2.44 | .text-gold :: 2.05'
-    ]
-  ],
+  [ '/about', [] ],
+  [ '/', [] ],
   [ '/projects', [] ],
-  [
-    '/practice',
-    [
-      'color-contrast .justify-between.gap-4.flex > .text-\\[10px\\].text-stone-light :: 2.44 | h2 :: 2.44'
-    ]
-  ],
+  [ '/practice', [] ],
   [ '/toolkit', [] ],
-  [ '/planner', [ 'color-contrast .mt-3 :: 2.44' ] ],
-  [
-    '/insights/ld-career-roadmap',
-    [
-      'color-contrast .max-w-2xl.text-stone-light.text-sm :: 2.44 | .space-y-10 > div:nth-child(1) > .text-stone-light.mt-3 :: 2.44'
-    ]
-  ],
+  [ '/planner', [] ],
+  [ '/insights/ld-career-roadmap', [] ],
+  [ '/contact', [] ],
   [ '/hr', [] ],
-  [
-    '/contact',
-    [
-      'color-contrast div[data-testid="contact-email-card"] > .mt-12 > .text-\\[10px\\] :: 2.58 | div[data-testid="contact-linkedin-card"] > .mt-12 > .text-\\[10px\\] :: 2.58'
-    ]
-  ],
-  [
-    '/projects/skincare-sales-development-initiative',
-    [
-      'color-contrast span[data-testid="project-completed-at"] :: 2.44 | .py-10.border-t.border-hairline:nth-child(1) > .text-stone-light :: 2.44 | .py-10.border-t.border-hairline:nth-child(2) > .text-stone-light :: 2.44'
-    ]
-  ],
-  [
-    '/projects/product-knowledge-development-programme',
-    [
-      'color-contrast span[data-testid="project-completed-at"] :: 2.44 | .py-10.border-t.border-hairline:nth-child(1) > .text-stone-light :: 2.44 | .py-10.border-t.border-hairline:nth-child(2) > .text-stone-light :: 2.44'
-    ]
-  ],
-  [
-    '/projects/luxury-clienteling-playbook',
-    [
-      'color-contrast span[data-testid="project-completed-at"] :: 2.44 | .py-10.border-t.border-hairline:nth-child(1) > .text-stone-light :: 2.44 | .py-10.border-t.border-hairline:nth-child(2) > .text-stone-light :: 2.44'
-    ]
-  ],
-  [ '/ui-playground', [] ]
+  [ '/projects/skincare-sales-development-initiative', [] ],
+  [ '/projects/luxury-clienteling-playbook', [] ],
+  [ '/projects/product-knowledge-development-programme', [] ],
+  [ '/projects/ojt-onboarding-coaching-support', [] ]
 ]
 / 336 en h=7400 {"h1":[152,278],"work":[502,550],"hl":[1160,1668],"img":[736,1096],"resume":null,"table":null}
 /hr 336 en h=5751 {"h1":[128,194],"work":null,"hl":null,"img":null,"resume":[762,810],"table":[3058,5014]}

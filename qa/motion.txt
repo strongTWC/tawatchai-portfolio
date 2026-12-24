@@ -1,0 +1,6 @@
+NEW  no-JS text nodes 1164 hidden at worst frame 1  /toolkit:1
+NEW  normal text nodes 1164 hidden at worst frame 1 still hidden at 1.2s without scrolling 1 · shifted elements 64 /toolkit:1 Previous
+NEW  reduced text nodes 1164 hidden at worst frame 1 still hidden at 1.2s without scrolling 1 · shifted elements 0 /toolkit:1 Previous
+MAIN no-JS text nodes 1124 hidden at worst frame 577  /contact:12 | /projects/skincare-sales-development-initiative:91 | /about:55 | /hr:114
+MAIN normal text nodes 1124 hidden at worst frame 577 still hidden at 1.2s without scrolling 577 · shifted elements 66 /contact:12 Contact/Let's start a/conversation | /:75 Transitioning into Learning & /Luxury retail experience acros/Explore My Work | /toolkit:165 Toolkit/Retail Training Assessment &/Development Toolkit | /projects:65 Portfolio/Work built to move/teams forward
+MAIN reduced text nodes 1124 hidden at worst frame 581 still hidden at 1.2s without scrolling 581 · shifted elements 66 /:79 Transitioning into Learning & /Luxury Retail/and | /projects:65 Portfolio/Work built to move/teams forward | /contact:12 Contact/Let's start a/conversation | /projects/skincare-sales-development-initiative:91 All projects/Sales Performance & Business D/Historical Experience

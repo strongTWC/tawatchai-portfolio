@@ -1,0 +1,7 @@
+webkit MiniBrowser 2.52.6
+PASS | webkit normal | prefers-reduced-motion matches=false
+PASS | webkit normal | 10 pages 1440px en: overflow, clipped headings, visible text, html lang ok
+PASS | webkit normal | 10 pages 1440px th: overflow, clipped headings, visible text, html lang ok
+PASS | webkit normal | 10 pages 390px en: overflow, clipped headings, visible text, html lang ok
+PASS | webkit normal | 10 pages 390px th: overflow, clipped headings, visible text, html lang ok
+webkit normal pass 5 fail 0

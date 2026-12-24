@@ -1,0 +1,18 @@
+webkit MiniBrowser 2.52.6
+PASS | webkit reduced | prefers-reduced-motion matches=true
+PASS | webkit reduced | 10 pages 1440px en: overflow, clipped headings, visible text, html lang ok
+PASS | webkit reduced | 10 pages 1440px th: overflow, clipped headings, visible text, html lang ok
+PASS | webkit reduced | 10 pages 447px en: overflow, clipped headings, visible text, html lang ok
+PASS | webkit reduced | 10 pages 447px th: overflow, clipped headings, visible text, html lang ok
+PASS | webkit reduced | mobile menu opens ok
+PASS | webkit reduced | Esc closes menu ok
+PASS | webkit reduced | language kept across pages ok
+PASS | webkit reduced | category filter Showing 4 of 11 projects
+PASS | webkit reduced | search Showing 1 of 11 projects
+PASS | webkit reduced | practice to result, focus on heading 3.0 / 3 focus H1
+PASS | webkit reduced | planner result ok
+PASS | webkit reduced | toolkit dialog opens ok
+PASS | webkit reduced | Esc closes dialog, focus returns present BUTTON
+PASS | webkit reduced | first Tab = skip link with outline Skip to content solid
+PASS | webkit reduced | resume link ok
+webkit reduced pass 16 fail 0

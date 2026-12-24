@@ -1,0 +1,18 @@
+firefox firefox 153.9.0
+PASS | firefox normal | prefers-reduced-motion matches=false
+PASS | firefox normal | 10 pages 1440px en: overflow, clipped headings, visible text, html lang ok
+PASS | firefox normal | 10 pages 1440px th: overflow, clipped headings, visible text, html lang ok
+PASS | firefox normal | 10 pages 390px en: overflow, clipped headings, visible text, html lang ok
+PASS | firefox normal | 10 pages 390px th: overflow, clipped headings, visible text, html lang ok
+PASS | firefox normal | mobile menu opens ok
+PASS | firefox normal | Esc closes menu ok
+PASS | firefox normal | language kept across pages ok
+PASS | firefox normal | category filter Showing 4 of 11 projects
+PASS | firefox normal | search Showing 1 of 11 projects
+PASS | firefox normal | practice to result, focus on heading 3.0 / 3 focus H1
+PASS | firefox normal | planner result ok
+PASS | firefox normal | toolkit dialog opens ok
+PASS | firefox normal | Esc closes dialog, focus returns present BUTTON
+PASS | firefox normal | first Tab = skip link with outline Skip to content solid
+PASS | firefox normal | resume link ok
+firefox normal pass 16 fail 0
