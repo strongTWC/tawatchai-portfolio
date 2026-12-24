@@ -1,0 +1,152 @@
+/* Bottom sheet. Every colour is a CSS variable you can override on .bsh */
+.bsh {
+  --bsh-bg: #121215;
+  --bsh-ink: #f4f4f6;
+  --bsh-muted: rgba(244, 244, 246, 0.55);
+  --bsh-line: rgba(255, 255, 255, 0.08);
+  --bsh-scrim: #000;
+  --bsh-scrim-max: 0.62;
+  --bsh-hi: rgba(255, 255, 255, 0.08);
+  --bsh-shade: rgba(0, 0, 0, 0.7);
+  --bsh-grip: rgba(255, 255, 255, 0.22);
+  --bsh-grip-hover: rgba(255, 255, 255, 0.4);
+  --bsh-btn: rgba(255, 255, 255, 0.07);
+  --bsh-btn-hover: rgba(255, 255, 255, 0.14);
+  --bsh-radius: 26px;
+  --bsh-max: 640px;
+  --bsh-side-width: 460px;
+  --bsh-dim: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  color: var(--bsh-ink);
+}
+.bsh[data-closed] { visibility: hidden; pointer-events: none; }
+
+.bsh-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--bsh-scrim);
+  opacity: calc(var(--bsh-dim) * var(--bsh-scrim-max));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bsh-sheet {
+  --bsh-y: 100vh;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: var(--bsh-bg);
+  box-shadow: 0 -1px 0 var(--bsh-hi) inset, 0 -24px 60px -20px var(--bsh-shade);
+  outline: none;
+  will-change: transform;
+  overscroll-behavior: contain;
+}
+.bsh[data-mode="bottom"] .bsh-sheet {
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  max-width: var(--bsh-max);
+  bottom: -80px;
+  height: calc(var(--bsh-h, 90vh) + 80px);
+  border-radius: var(--bsh-radius) var(--bsh-radius) 0 0;
+  transform: translate3d(0, var(--bsh-y), 0);
+  box-shadow: 0 1px 0 var(--bsh-hi-top, rgba(255, 255, 255, 0.09)) inset, 0 -24px 60px -20px var(--bsh-shade);
+}
+.bsh[data-mode="right"] .bsh-sheet {
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  width: min(var(--bsh-side-width), calc(100vw - 20px));
+  border-radius: calc(var(--bsh-radius) - 4px);
+  transform: translate3d(calc(var(--bsh-y) + 10px), 0, 0);
+  box-shadow: 1px 0 0 var(--bsh-hi) inset, -30px 0 70px -24px var(--bsh-shade);
+  border: 1px solid var(--bsh-line);
+}
+
+.bsh-top { flex: none; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.bsh[data-dragging] .bsh-top, .bsh[data-dragging] .bsh-sheet { cursor: grabbing; }
+.bsh[data-dragging] { user-select: none; -webkit-user-select: none; }
+.bsh-handle {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.bsh-handle span { width: 40px; height: 5px; border-radius: 99px; background: var(--bsh-grip); transition: background-color 0.2s, width 0.3s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.bsh-handle:hover span, .bsh[data-dragging] .bsh-handle span { background: var(--bsh-grip-hover); width: 48px; }
+.bsh-handle:focus-visible { outline: none; }
+.bsh-handle:focus-visible span { background: var(--bsh-ink); width: 52px; }
+
+.bsh-header { display: flex; align-items: flex-start; gap: 12px; padding: 4px 20px 14px 22px; }
+.bsh[data-mode="right"] .bsh-header { padding-top: 20px; }
+.bsh-header-main { flex: 1; min-width: 0; }
+.bsh-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--bsh-btn);
+  color: var(--bsh-ink);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.bsh-close svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.bsh-close:hover { background: var(--bsh-btn-hover); transform: rotate(90deg); }
+.bsh-close:focus-visible { outline: 2px solid var(--bsh-ink); outline-offset: 2px; }
+
+.bsh-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  padding: 0 22px calc(80px + var(--bsh-foot, 96px));
+  overscroll-behavior: contain;
+}
+.bsh-sheet[data-full] .bsh-scroll { overflow-y: auto; touch-action: pan-y; }
+.bsh[data-mode="right"] .bsh-scroll { padding-bottom: calc(var(--bsh-foot, 96px) + 8px); scrollbar-width: thin; }
+
+.bsh-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 14px 22px calc(14px + env(safe-area-inset-bottom));
+  background: var(--bsh-bg);
+  border-top: 1px solid var(--bsh-line);
+}
+.bsh-footer::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 28px; background: linear-gradient(to top, var(--bsh-bg), transparent); pointer-events: none; }
+.bsh[data-mode="bottom"] .bsh-footer {
+  bottom: 80px;
+  transform: translate3d(0, calc(-1 * min(var(--bsh-y), var(--bsh-fmax, 9999px))), 0);
+}
+.bsh[data-mode="right"] .bsh-footer { bottom: 0; border-radius: 0 0 calc(var(--bsh-radius) - 4px) calc(var(--bsh-radius) - 4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bsh-backdrop { transition: opacity 0.2s ease; }
+  .bsh-close:hover { transform: none; }
+}
+
+/* light theme */
+:where([data-theme="light"]) .bsh, .bsh[data-theme="light"] {
+  --bsh-bg: #ffffff;
+  --bsh-ink: #141417;
+  --bsh-muted: rgba(20, 20, 23, 0.6);
+  --bsh-line: rgba(20, 20, 23, 0.09);
+  --bsh-scrim: #2a2118;
+  --bsh-scrim-max: 0.38;
+  --bsh-hi: rgba(20, 20, 23, 0.06);
+  --bsh-hi-top: rgba(20, 20, 23, 0.06);
+  --bsh-shade: rgba(60, 40, 20, 0.22);
+  --bsh-grip: rgba(20, 20, 23, 0.18);
+  --bsh-grip-hover: rgba(20, 20, 23, 0.35);
+  --bsh-btn: rgba(20, 20, 23, 0.06);
+  --bsh-btn-hover: rgba(20, 20, 23, 0.12);
+}
