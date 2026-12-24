@@ -1,0 +1,2 @@
+PASS | AC-11 | axe: no new violations vs baseline (EN and TH, 1440 + 390) | {"390":{"newEn":[],"newTh":[],"baselineCount":8},"1440":{"newEn":[],"newTh":[],"baselineCount":8}}
+exit 0
