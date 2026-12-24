@@ -20,10 +20,10 @@ export const metadata: Metadata = {
 };
 
 const FLOW = [
-  { id: "gap", en: "Skill gap", th: "ช่องว่างทักษะ" },
-  { id: "training", en: "Training", th: "การอบรม" },
-  { id: "assessment", en: "Assessment", th: "การประเมิน" },
-  { id: "coaching", en: "Coaching", th: "Coaching" },
+  { id: "gap", en: "Skill gap", th: "ช่องว่างทักษะ", descEn: "Find what the employee needs to learn.", descTh: "หาว่าพนักงานต้องเรียนรู้อะไร" },
+  { id: "training", en: "Training", th: "การอบรม", descEn: "Teach the skill with job aids and practice.", descTh: "สอนทักษะด้วยสื่อและการฝึกปฏิบัติ" },
+  { id: "assessment", en: "Assessment", th: "การประเมิน", descEn: "Score what is observed on the job.", descTh: "ให้คะแนนตามสิ่งที่สังเกตได้จริง" },
+  { id: "coaching", en: "Coaching", th: "Coaching", descEn: "Observe on the floor and give feedback.", descTh: "สังเกตหน้างานและให้ feedback" },
 ];
 
 const MODULES = [
@@ -141,6 +141,7 @@ export default function ToolkitPage() {
             <p className={LABEL}>
               <T en="How the tools connect" th={tx("toolkit.flow.label")} />
             </p>
+            <p className="mt-3 text-sm text-stone"><T en="Cards 01–06 below follow these steps." th="การ์ด 01–06 ด้านล่างสอดคล้องกับขั้นตอนเหล่านี้" /></p>
             <ol className="mt-8 grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-5">
               {FLOW.map((step, i) => (
                 <li key={step.id} className="bg-ivory p-6">
@@ -148,6 +149,7 @@ export default function ToolkitPage() {
                   {/* D4: โหมด TH แสดงไทยเป็นหลัก ซ่อนบรรทัดไทยรองที่ซ้ำ; D3: โหมด EN เหมือนเดิม */}
                   <p className="mt-3 font-serif text-xl"><T en={step.en} th={thText(step.en, step.th)} /></p>
                   <EnOnly><p lang="th" className="mt-1 font-thai text-sm text-stone">{step.th}</p></EnOnly>
+                  <p className="mt-3 text-sm leading-relaxed text-stone"><T en={step.descEn} th={step.descTh} /></p>
                 </li>
               ))}
               <li className="bg-ivory-soft p-6 sm:col-span-2 lg:col-span-1">
@@ -160,6 +162,9 @@ export default function ToolkitPage() {
                     en="Yes: record the competency as achieved. No: add coaching or re-training, then re-assess."
                     th={tx("toolkit.flow.gapBody")}
                   />
+                </p>
+                <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-teal">
+                  <T en="↺ No: loop back to Coaching or Training" th="↺ ไม่ปิด: วนกลับไป Coaching หรือ Training" />
                 </p>
                 {/* D4: บรรทัดไทยเดิมซ้ำกับสองบรรทัดบนในโหมด TH จึงแสดงเฉพาะโหมด EN */}
                 <EnOnly>
@@ -246,7 +251,7 @@ export default function ToolkitPage() {
                         index={m.index}
                         summary={
                           <>
-                            <span className="font-mono text-[10px] uppercase tracking-widest text-stone-light">
+                            <span className="font-mono text-[10px] uppercase tracking-widest text-stone">
                               <Label entry={exampleLabel} /> ·{" "}
                             </span>
                             {/* RI-02: แปลตัวอย่างทั้งย่อหน้า (ไม่มีป้ายไทยปนในย่อหน้าอังกฤษอีก) */}
@@ -276,7 +281,7 @@ export default function ToolkitPage() {
               ตัวอย่างหน้าตาแบบฟอร์มประเมิน 4 ใบ (แสดงหน้าแรก) แตะเพื่อเปิดอ่านครบทั้ง 2 หน้า
             </p>
             <AssessmentFormsShowcase />
-            <p className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone-light">
+            <p className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone">
               <T
                 en="Sample layouts from the Retail Assessment Toolkit · blank forms, no real data"
                 th={tx("toolkit.gallery.footnote")}
@@ -305,7 +310,7 @@ export default function ToolkitPage() {
               />
             </p>
             <CaseStepper />
-            <p className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone-light">
+            <p className="mt-6 font-mono text-[10px] uppercase tracking-widest text-stone">
               <T en="Illustrative example · Names anonymised · No results claimed here" th={tx("toolkit.case.footnote")} />
             </p>
           </Reveal>
