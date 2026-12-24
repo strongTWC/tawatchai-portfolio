@@ -1,0 +1,2 @@
+PASS | AC-5 | persists across reload and new tab; cross-tab sync | {"afterReload":{"lang":"th","data":"th"},"newTab":{"lang":"th","data":"th"},"crossTab":{"lang":"en","data":"en"},"navTab2":"01PROJECTS"}
+PASS | AC-5 | blocked storage: no error, switch works for the visit | {"errs":[],"l":{"lang":"th","data":"th"},"h1":"ฝึกรับมือสถานการณ์หน้างาน"}
