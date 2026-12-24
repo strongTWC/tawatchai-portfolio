@@ -1,0 +1,35 @@
+[
+ {
+  "id": "AC-5",
+  "name": "persists across reload and new tab; cross-tab sync",
+  "ok": true,
+  "detail": {
+   "afterReload": {
+    "lang": "th",
+    "data": "th"
+   },
+   "newTab": {
+    "lang": "th",
+    "data": "th"
+   },
+   "crossTab": {
+    "lang": "en",
+    "data": "en"
+   },
+   "navTab2": "01PROJECTS"
+  }
+ },
+ {
+  "id": "AC-5",
+  "name": "blocked storage: no error, switch works for the visit",
+  "ok": true,
+  "detail": {
+   "errs": [],
+   "l": {
+    "lang": "th",
+    "data": "th"
+   },
+   "h1": "ฝึกรับมือสถานการณ์หน้างาน"
+  }
+ }
+]

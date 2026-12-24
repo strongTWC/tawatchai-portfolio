@@ -1,0 +1,11 @@
+[
+ {
+  "id": "AC-2",
+  "name": "new visitor sees EN everywhere; /practice first view is English",
+  "ok": true,
+  "detail": {
+   "bad": [],
+   "practiceH1": "Practise handling real floor situations"
+  }
+ }
+]

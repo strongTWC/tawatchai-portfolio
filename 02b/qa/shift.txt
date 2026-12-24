@@ -1,0 +1,33 @@
+PASS CLS en 390 main 0 pr83 0 new 0 
+PASS animation finished, backgrounds same as PR #83 en 390 0
+PASS contrast en 390 numbers 6.54 labels 4.97 headline teal 7.06 weight 700
+PASS order same, OJT largest en 390 [[72,"20px"],[72,"24px"],[72,"20px"],[72,"20px"]]
+PASS CLS en 768 main 0 pr83 0 new 0 
+PASS animation finished, backgrounds same as PR #83 en 768 0
+PASS contrast en 768 numbers 6.54 labels 4.97 headline teal 7.06 weight 700
+PASS order same, OJT largest en 768 [[29,"24px"],[66,"30px"],[29,"24px"],[29,"24px"]]
+PASS CLS en 1024 main 0 pr83 0 new 0 
+PASS animation finished, backgrounds same as PR #83 en 1024 0
+PASS contrast en 1024 numbers 6.54 labels 4.97 headline teal 7.06 weight 700
+PASS order same, OJT largest en 1024 [[49,"24px"],[161,"30px"],[49,"24px"],[49,"24px"]]
+PASS CLS en 1440 main 0 pr83 0 new 0 
+PASS animation finished, backgrounds same as PR #83 en 1440 0
+PASS contrast en 1440 numbers 6.54 labels 4.97 headline teal 7.06 weight 700
+PASS order same, OJT largest en 1440 [[84,"24px"],[273,"30px"],[84,"24px"],[84,"24px"]]
+FAIL CLS th 390 main 0.1581 pr83 0.1577 new 0.1661 DL.hero-metrics,P.hero-supporting-statement,H1.,DIV.hero-image-frame,DIV.
+PASS animation finished, backgrounds same as PR #83 th 390 0
+PASS contrast th 390 numbers 6.54 labels 4.97 headline teal 7.06 weight 500
+PASS order same, OJT largest th 390 [[72,"20px"],[72,"24px"],[72,"20px"],[72,"20px"]]
+PASS CLS th 768 main 0.0571 pr83 0.0646 new 0.0671 DIV.hero-image-frame,DL.hero-metrics,P.hero-supporting-statement,H1.,SPAN.
+PASS animation finished, backgrounds same as PR #83 th 768 0
+PASS contrast th 768 numbers 6.54 labels 4.97 headline teal 7.06 weight 500
+PASS order same, OJT largest th 768 [[29,"24px"],[66,"30px"],[29,"24px"],[29,"24px"]]
+PASS CLS th 1024 main 0.0767 pr83 0.0843 new 0.0534 DIV.,SECTION.featured-projects-section,DIV.hero-image-frame,DL.hero-metrics,NAV.
+PASS animation finished, backgrounds same as PR #83 th 1024 0
+PASS contrast th 1024 numbers 6.54 labels 4.97 headline teal 7.06 weight 500
+PASS order same, OJT largest th 1024 [[49,"24px"],[161,"30px"],[49,"24px"],[49,"24px"]]
+PASS CLS th 1440 main 0.0404 pr83 0.0128 new 0.0147 DIV.,SECTION.featured-projects-section,NAV.,#text.,A.hero-explore-work-button
+PASS animation finished, backgrounds same as PR #83 th 1440 0
+PASS contrast th 1440 numbers 6.54 labels 4.97 headline teal 7.06 weight 500
+PASS order same, OJT largest th 1440 [[84,"24px"],[273,"30px"],[84,"24px"],[84,"24px"]]
+failures 1

@@ -1,0 +1,116 @@
+[
+ {
+  "id": "AC-4",
+  "name": "state preserved: practiceMid",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "s1": {
+    "line": "Line 1 of 4",
+    "pressed": 1,
+    "score": "Illustrative · Practice tool|Line 1 of 4|Customer|Choose your reply|Skill: Service Recovery & Empathy|What worked|What to adjust|Why"
+   },
+   "sTh": {
+    "pressed": 1,
+    "score": "|1  4||||||",
+    "thai": true
+   },
+   "sEn": {
+    "pressed": 1
+   }
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: practiceResult",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "n1": "2.8 / 3,2.0 / 3,3.0 / 3,3.0 / 3,3.0 / 3",
+   "nTh": "2.8 / 3,2.0 / 3,3.0 / 3,3.0 / 3,3.0 / 3",
+   "nEn": "2.8 / 3,2.0 / 3,3.0 / 3,3.0 / 3,3.0 / 3"
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: planner",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "nums": "2 / target 5 · gap 3,3 / target 5 · gap 2,4 / target 5 · gap 1,5 / target 5,1 / target 5 · gap 4",
+   "numsTh": "2 / target 5 · gap 3,3 / target 5 · gap 2,4 / target 5 · gap 1,5 / target 5,1 / target 5 · gap 4"
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: projectFilter",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "cards1": 1,
+   "cardsTh": 1,
+   "pressed1": "false,true,false,false,false",
+   "pressedTh": "false,true,false,false,false",
+   "qTh": "guide"
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: hrFilter",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "rows1": 8,
+   "rowsTh": 8,
+   "pr1": "false,true,false,false",
+   "prTh": "false,true,false,false"
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: caseStepper",
+  "ok": true,
+  "detail": {
+   "ok": true
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: skillProof",
+  "ok": true,
+  "detail": {
+   "ok": true
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: roadmapTab",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "sel1": "false,true,false,false,false,true,false,false",
+   "selTh": "false,true,false,false,false,true,false,false"
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: statFlip",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "a1": "true",
+   "aTh": "true",
+   "aEn": "true",
+   "langNow": "th"
+  }
+ },
+ {
+  "id": "AC-4",
+  "name": "state preserved: mobileMenu",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "linkTh": "01\nผลงาน"
+  }
+ }
+]
