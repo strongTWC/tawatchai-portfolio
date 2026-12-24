@@ -29,7 +29,7 @@ export function FeaturedProjects() {
             }
           />
           <Reveal delay={0.1} className="shrink-0">
-            <ArrowButton href="/projects" variant="outline" testId="view-all-projects-button">
+            <ArrowButton href="/projects" variant="secondary" testId="view-all-projects-button">
               <T en="View all projects" th={tx("home.featured.viewAll")} />
             </ArrowButton>
           </Reveal>

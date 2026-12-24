@@ -45,3 +45,33 @@ export const projectSummaries: Partial<Record<string, { en: string; th: string }
     th: "พนักงานต้องการความช่วยเหลือด้านไหน? ต้นแบบใน Canva รวมแบบสำรวจความต้องการ แบบทดสอบความรู้สินค้า และเกณฑ์ประเมินไว้ด้วยกัน ยังไม่ได้เปิดใช้กับพนักงานจริง",
   },
 };
+
+type Copy = { en: string; th: string };
+
+/** เนื้อหาเสริมของการ์ดแบบ featured ตัวเลขต้องมาจาก case study ที่ Owner ยืนยันแล้วเท่านั้น */
+export type ProjectHighlight = {
+  intro: Copy;
+  metrics: { value: string | Copy; label: Copy; approximate?: boolean }[];
+  changeTitle: Copy;
+  change: Copy;
+};
+
+export const projectHighlights: Partial<Record<string, ProjectHighlight>> = {
+  p02: {
+    intro: {
+      en: "N1 skincare sales were below target. Some advisors assumed makeup clients would decline skincare before asking. I led a one-month project at one store, working with skincare specialists and trainers to show how to introduce lotion during a foundation consultation.",
+      th: "เมื่อยอดขายสกินแคร์ N1 ต่ำกว่าเป้า พบว่าพนักงานบางคนคิดว่าลูกค้าที่มาซื้อเมคอัพคงไม่สนใจสกินแคร์ จึงริเริ่มโครงการ 1 เดือนในสาขาเดียว ร่วมกับผู้เชี่ยวชาญด้านสกินแคร์และทีมฝึกอบรม สาธิตวิธีแนะนำโลชั่นขณะช่วยลูกค้าเลือกรองพื้น",
+    },
+    metrics: [
+      { value: "40", approximate: true, label: { en: "Team size", th: "ขนาดทีม (คน)" } },
+      { value: "4", label: { en: "Short videos", th: "วิดีโอ (คลิป)" } },
+      { value: "8", label: { en: "Visuals", th: "ภาพประกอบ" } },
+      { value: { en: "Weekly", th: "ทุกสัปดาห์" }, label: { en: "Progress reviews", th: "ติดตามผล" } },
+    ],
+    changeTitle: { en: "What changed on the floor", th: "สิ่งที่เปลี่ยนไปที่เคาน์เตอร์" },
+    change: {
+      en: "Advisors reported successful sales after pairing lotion with foundation. Colleagues then adapted the approach to serums and creams on their own.",
+      th: "พนักงานรายงานว่าขายได้เมื่อแนะนำโลชั่นคู่กับรองพื้น เพื่อนร่วมทีมจึงลองนำวิธีนี้ไปปรับใช้กับเซรั่มและครีมด้วยตัวเอง",
+    },
+  },
+};

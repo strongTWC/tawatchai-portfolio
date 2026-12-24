@@ -101,7 +101,7 @@ export default function ContactPage() {
               />
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <ArrowButton href="/projects" variant="outline" testId="contact-see-work-button">
+              <ArrowButton href="/projects" variant="secondary" testId="contact-see-work-button">
                 <T en="Explore the work first" th={tx("contact.cta")} />
               </ArrowButton>
             </div>

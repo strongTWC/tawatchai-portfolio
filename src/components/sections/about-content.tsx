@@ -275,7 +275,7 @@ export function AboutContent() {
               <ArrowButton href="/contact" className="max-w-full whitespace-normal sm:whitespace-nowrap" testId="about-contact-button">
                 <T en="Start a conversation" th={tx("about.cta.contact")} />
               </ArrowButton>
-              <ArrowButton href="/resume.pdf" variant="outline" external className="max-w-full whitespace-normal sm:whitespace-nowrap" testId="about-resume-button">
+              <ArrowButton href="/resume.pdf" variant="secondary" external className="max-w-full whitespace-normal sm:whitespace-nowrap" testId="about-resume-button">
                 <T en="Download resume (PDF)" th={tx("about.cta.resume")} />
               </ArrowButton>
             </div>

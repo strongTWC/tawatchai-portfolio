@@ -19,15 +19,15 @@ export function Footer() {
           </div>
           <FooterNav />
         </div>
-        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
-          <p lang="en" className="font-mono text-[10px] uppercase tracking-widest text-stone-light" data-testid="footer-copyright">
+        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
+          <p lang="en" className="font-mono text-xs tracking-wide text-stone-light" data-testid="footer-copyright">
             © {new Date().getFullYear()} {profile.name} · Portfolio
           </p>
           <a
             href={`mailto:${profile.email}`}
             lang="en"
             data-testid="footer-email"
-            className="font-mono text-[10px] uppercase tracking-widest text-stone-light transition-colors hover:text-ivory"
+            className="inline-flex min-h-control-sm items-center font-mono text-xs tracking-wide text-stone-light transition-colors duration-control hover:text-ivory"
           >
             {profile.email}
           </a>

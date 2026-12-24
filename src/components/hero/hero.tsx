@@ -86,7 +86,7 @@ export function Hero() {
             <ArrowButton href="/projects" testId="hero-explore-work-button">
               <T en="Explore My Work" th={tx("home.hero.ctaWork")} />
             </ArrowButton>
-            <ArrowButton href="/about" variant="outline" testId="hero-about-button">
+            <ArrowButton href="/about" variant="secondary" testId="hero-about-button">
               <T en="About Me" th={tx("home.hero.ctaAbout")} />
             </ArrowButton>
           </motion.div>

@@ -37,10 +37,10 @@ export function ContactCta() {
           </p>
         </SectionHeading>
         <Reveal delay={0.1} className="mt-10 flex flex-wrap gap-4">
-          <ArrowButton href="/contact" variant="teal" testId="contact-cta-button">
+          <ArrowButton href="/contact" variant="inverse" testId="contact-cta-button">
             <T en="Get in touch" th={tx("home.cta.contact")} />
           </ArrowButton>
-          <ArrowButton href="/projects" variant="ghost-light" testId="contact-cta-projects-button">
+          <ArrowButton href="/projects" variant="inverse-secondary" testId="contact-cta-projects-button">
             <T en="See the work" th={tx("home.cta.work")} />
           </ArrowButton>
         </Reveal>

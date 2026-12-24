@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/layout/reveal";
 import { ProjectCard } from "@/components/project-card/project-card";
-import { projectSummaries } from "@/data/project-summaries";
+import { projectHighlights, projectSummaries } from "@/data/project-summaries";
 import { ProjectGrid } from "@/components/project-grid/project-grid";
 import { getPublishedProjects } from "@/lib/projects";
 import { T } from "@/lib/i18n/t";
@@ -55,7 +55,7 @@ export default function ProjectsPage() {
                       <T en="Featured case study" th={tx("projects.featuredLabel")} />
                     </h2>
                     <div className="mt-6">
-                      <ProjectCard project={featured} wide spotlight />
+                      <ProjectCard project={featured} variant="featured" highlight={projectHighlights[featured.id]} />
                     </div>
                   </Reveal>
                   <div className="mt-12 grid gap-10 sm:grid-cols-2">
@@ -67,7 +67,7 @@ export default function ProjectsPage() {
               </section>
             )}
           </ProjectGrid>
-          <p className="mt-16 font-mono text-[10px] uppercase tracking-widest text-stone-light">
+          <p className="mt-16 text-xs text-stone">
             <T en="AI-generated illustration" th={tx("projects.aiNote")} />
           </p>
         </div>

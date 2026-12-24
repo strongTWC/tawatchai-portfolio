@@ -334,10 +334,10 @@ export default function ToolkitPage() {
               <ArrowButton href="/practice" testId="toolkit-practice-button">
                 <T en="Open practice tool" th={tx("toolkit.practice.btn1")} />
               </ArrowButton>
-              <ArrowButton href="/planner" variant="outline" testId="toolkit-planner-button">
+              <ArrowButton href="/planner" variant="secondary" testId="toolkit-planner-button">
                 <T en="Skill gap planner" th={tx("toolkit.practice.btn2")} />
               </ArrowButton>
-              <ArrowButton href="/projects" variant="outline" testId="toolkit-projects-button">
+              <ArrowButton href="/projects" variant="secondary" testId="toolkit-projects-button">
                 <T en="Projects" th={tx("toolkit.practice.btn3")} />
               </ArrowButton>
             </div>
@@ -356,7 +356,7 @@ export default function ToolkitPage() {
                 <T en="Where do these tools sit in an L&D career?" th={tx("toolkit.article.text")} /> <span lang="th" className="font-thai text-stone">แผนที่เส้นทางอาชีพ L&amp;D ในไทย</span>
               </p>
             </div>
-            <ArrowButton href="/insights/ld-career-roadmap" variant="outline" testId="toolkit-article-button">
+            <ArrowButton href="/insights/ld-career-roadmap" variant="secondary" testId="toolkit-article-button">
               <T en="Read the interactive guide" th={tx("toolkit.article.btn")} />
             </ArrowButton>
           </Reveal>

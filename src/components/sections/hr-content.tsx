@@ -91,10 +91,10 @@ export function HrContent({ rows: ROWS }: { rows: HrEvidenceRow[] }) {
               </ol>
 
               <div className="mt-10 flex flex-wrap gap-3">
-                <ArrowButton href="/resume.pdf" variant="teal" external testId="hr-resume-button">
+                <ArrowButton href="/resume.pdf" variant="primary" external testId="hr-resume-button">
                   <T en="Download resume" th={tx("hr.cta.resume")} />
                 </ArrowButton>
-                <ArrowButton href="/contact" variant="outline" testId="hr-contact-button">
+                <ArrowButton href="/contact" variant="secondary" testId="hr-contact-button">
                   <T en="Contact" th={tx("hr.cta.contact")} />
                 </ArrowButton>
               </div>
