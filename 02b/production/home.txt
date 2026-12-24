@@ -1,0 +1,5 @@
+PASS 1440 en {"weight":"700","num":"rgb(0, 95, 96)","over":0,"imgs":0,"order":[["Product Knowle","24px"],["OJT & Onboardi","30px"],["Retail Perform","24px"],["L&D career roa","24px"]]}
+PASS 1440 th {"weight":"500","num":"rgb(0, 95, 96)","over":0,"imgs":0,"order":[["โปรแกรมพัฒนาคว","24px"],["การสนับสนุนการ","30px"],["การพัฒนาผลงานห","24px"],["แผนที่เส้นทางอ","24px"]]}
+PASS 390 th {"weight":"500","num":"rgb(0, 95, 96)","over":0,"imgs":0,"order":[["โปรแกรมพัฒนาคว","20px"],["การสนับสนุนการ","24px"],["การพัฒนาผลงานห","20px"],["แผนที่เส้นทางอ","20px"]]}
+PASS 390 en {"weight":"700","num":"rgb(0, 95, 96)","over":0,"imgs":0,"order":[["Product Knowle","20px"],["OJT & Onboardi","24px"],["Retail Perform","20px"],["L&D career roa","20px"]]}
+failures 0

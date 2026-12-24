@@ -1,0 +1,9 @@
+EN 390 now {"cls":0,"recruiter":[24,434,202],"explore":[24,498,163],"metrics":[24,578,342]}
+TH 390 now {"cls":0.1668,"recruiter":[24,473,187],"explore":[227,473,124],"metrics":[24,553,342]}
+TH 390 option A round 1 {"cls":0.057,"recruiter":[24,473,187],"explore":[24,537,124],"metrics":[24,617,342]}
+TH 390 option A round 2 {"cls":0.057,"recruiter":[24,473,187],"explore":[24,537,124],"metrics":[24,617,342]}
+TH 390 option A round 3 {"cls":0.057,"recruiter":[24,473,187],"explore":[24,537,124],"metrics":[24,617,342]}
+TH 336 now 0.1144 option A 0.1096
+TH 375 now 0.1752 option A 0.0886
+TH 430 now 0.0851 option A 0.0787
+EN 390 option A {"cls":0,"recruiter":[24,434,202],"explore":[24,498,163],"metrics":[24,578,342]}

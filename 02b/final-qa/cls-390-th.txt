@@ -1,0 +1,19 @@
+main round 0 th  CLS 0.158 FCP 168 switch 278 fonts 352/352 shifts 341ms:0.1547 364ms:0.0033
+(warm-up above, not counted)
+main round 1 th  CLS 0.1582 FCP 88 switch 175 fonts 234/235 shifts 226ms:0.1549 250ms:0.0033
+pr83before round 1 th  CLS 0.1582 FCP 104 switch 216 fonts 283/283 shifts 276ms:0.1581 298ms:0.0001
+final round 1 th  CLS 0.1667 FCP 116 switch 183 fonts 240/239 shifts 233ms:0.1666 251ms:0.0001
+final round 2 th  CLS 0.1668 FCP 88 switch 169 fonts 216/216 shifts 208ms:0.1667 229ms:0.0001
+pr83before round 2 th  CLS 0.158 FCP 88 switch 181 fonts 235/238 shifts 228ms:0.1579 250ms:0.0001
+main round 2 th  CLS 0.1582 FCP 80 switch 168 fonts 221/221 shifts 213ms:0.1549 233ms:0.0033
+main round 3 th  CLS 0.1582 FCP 88 switch 182 fonts 240/240 shifts 233ms:0.1549 250ms:0.0033
+pr83before round 3 th  CLS 0.1582 FCP 76 switch 156 fonts 211/217 shifts 203ms:0.1581 229ms:0.0001
+final round 3 th  CLS 0.1667 FCP 72 switch 161 fonts 217/217 shifts 206ms:0.1666 234ms:0.0001
+main round diag th [fonts blocked] CLS 0.1547 FCP 100 switch 198 fonts 253/254 shifts 244ms:0.1547
+main round diag en  CLS 0 FCP 76 switch undefined fonts  shifts 
+pr83before round diag th [fonts blocked] CLS 0.1581 FCP 84 switch 173 fonts 224/227 shifts 219ms:0.1581
+pr83before round diag en  CLS 0 FCP 80 switch undefined fonts  shifts 
+final round diag th [fonts blocked] CLS 0.1666 FCP 108 switch 185 fonts 232/234 shifts 227ms:0.1666
+final round diag en  CLS 0 FCP 76 switch undefined fonts  shifts 
+main [{"t":226,"v":0.1549,"input":false,"lang":"th","src":[["hero-supporting-statement",307,345,104,109],["hero-metrics",594,573,98,128],["H1",152,158,126,158],["DIV",442,485,112,48],["DIV",736,744,108,100]]},{"t":250,"v":0.0033,"input":false,"lang":"th","src":[["hero-image-frame",744,725,100,119],["hero-explore-work-button",482,482,48,48],["svg",498,498,16,16]]}]
+final [{"t":233,"v":0.1666,"input":false,"lang":"th","src":[["hero-metrics",582,557,122,157],["hero-supporting-statement",302,336,104,109],["H1",148,154,126,154],["hero-image-frame",731,742,113,102],["DIV",438,477,112,48]]},{"t":251,"v":0.0001,"input":false,"lang":"th","src":[["hero-explore-work-button",475,475,48,48],["svg",491,491,16,16]]}]

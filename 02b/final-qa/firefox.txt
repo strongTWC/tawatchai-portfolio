@@ -1,0 +1,58 @@
+firefox 162.0
+PASS 390 en / 
+PASS 390 en home 02B layout {"div": "relative", "h3": ["20px", "24px", "20px", "20px"], "img": [24, 731, 366, 1159], "iw": [340, 340, 340, 340], "lines": [1.1, 1.1, 1.1], "metrics": [24, 578, 366, 699], "num": "rgb(0, 95, 96)", "weight": "700"}
+PASS 390 en /hr 
+PASS 390 en /projects 
+PASS 390 en /toolkit 
+PASS 390 en /practice 
+PASS 390 en /about 
+PASS 390 en /contact 
+PASS 390 en /planner 
+PASS 390 en /insights/ld-career-roadmap 
+PASS 390 en /projects/ojt-onboarding-coaching-support 
+PASS 390 th / 
+PASS 390 th home 02B layout {"div": "relative", "h3": ["20px", "24px", "20px", "20px"], "img": [24, 742, 366, 1170], "iw": [340, 340, 340, 340], "lines": [1.1, 1.1, 1.1], "metrics": [24, 553, 366, 710], "num": "rgb(0, 95, 96)", "weight": "500"}
+PASS 390 th /hr 
+PASS 390 th /projects 
+PASS 390 th /toolkit 
+PASS 390 th /practice 
+PASS 390 th /about 
+PASS 390 th /contact 
+PASS 390 th /planner 
+PASS 390 th /insights/ld-career-roadmap 
+PASS 390 th /projects/ojt-onboarding-coaching-support 
+PASS 1440 en / 
+PASS 1440 en home 02B layout {"div": "relative", "h3": ["24px", "30px", "24px", "24px"], "img": [844, 96, 1296, 661], "iw": [366, 660, 366, 366], "lines": [1.1, 1.1, 1.1], "metrics": [144, 693, 1296, 806], "num": "rgb(0, 95, 96)", "weight": "700"}
+PASS 1440 en /hr 
+PASS 1440 en /projects 
+PASS 1440 en /toolkit 
+PASS 1440 en /practice 
+PASS 1440 en /about 
+PASS 1440 en /contact 
+PASS 1440 en /planner 
+PASS 1440 en /insights/ld-career-roadmap 
+PASS 1440 en /projects/ojt-onboarding-coaching-support 
+PASS 1440 th / 
+PASS 1440 th home 02B layout {"div": "relative", "h3": ["24px", "30px", "24px", "24px"], "img": [844, 96, 1296, 661], "iw": [366, 660, 366, 366], "lines": [1, 1, 1], "metrics": [144, 693, 1296, 840], "num": "rgb(0, 95, 96)", "weight": "500"}
+PASS 1440 th /hr 
+PASS 1440 th /projects 
+PASS 1440 th /toolkit 
+PASS 1440 th /practice 
+PASS 1440 th /about 
+PASS 1440 th /contact 
+PASS 1440 th /planner 
+PASS 1440 th /insights/ld-career-roadmap 
+PASS 1440 th /projects/ojt-onboarding-coaching-support 
+PASS 768 en / 
+PASS 768 th / 
+PASS 1024 en / 
+PASS 1024 th / 
+PASS language switch 
+PASS mobile menu opens and closes 
+PASS Explore Work navigates 
+PASS OJT card navigates 
+PASS toolkit dialog opens 
+PASS HR filter works 
+   focus ['hero-explore-work-button', 'solid', '2px']
+PASS Tab moves with focus ring 
+failures 0

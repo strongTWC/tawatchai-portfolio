@@ -1,0 +1,57 @@
+webkit 2.52.6
+PASS 390 en / 
+PASS 390 en home 02B layout {"img": [24, 728, 366, 1156], "metrics": [24, 575, 366, 696], "num": "rgb(0, 95, 96)", "iw": [340, 340, 340, 340], "lines": [1.1, 1.1, 1.1], "h3": ["20px", "24px", "20px", "20px"], "weight": "700", "div": "relative"}
+PASS 390 en /hr 
+PASS 390 en /projects 
+PASS 390 en /toolkit 
+PASS 390 en /practice 
+PASS 390 en /about 
+PASS 390 en /contact 
+PASS 390 en /planner 
+PASS 390 en /insights/ld-career-roadmap 
+PASS 390 en /projects/ojt-onboarding-coaching-support 
+PASS 390 th / 
+PASS 390 th home 02B layout {"img": [24, 739, 366, 1167], "metrics": [24, 551, 366, 707], "num": "rgb(0, 95, 96)", "iw": [340, 340, 340, 340], "lines": [1.1, 1.1, 1.1], "h3": ["20px", "24px", "20px", "20px"], "weight": "500", "div": "relative"}
+PASS 390 th /hr 
+PASS 390 th /projects 
+PASS 390 th /toolkit 
+PASS 390 th /practice 
+PASS 390 th /about 
+PASS 390 th /contact 
+PASS 390 th /planner 
+PASS 390 th /insights/ld-career-roadmap 
+PASS 390 th /projects/ojt-onboarding-coaching-support 
+PASS 1440 en / 
+PASS 1440 en home 02B layout {"img": [844, 96, 1296, 661], "metrics": [144, 693, 1296, 806], "num": "rgb(0, 95, 96)", "iw": [366, 660, 366, 366], "lines": [1.1, 1.1, 1.1], "h3": ["24px", "30px", "24px", "24px"], "weight": "700", "div": "relative"}
+PASS 1440 en /hr 
+PASS 1440 en /projects 
+PASS 1440 en /toolkit 
+PASS 1440 en /practice 
+PASS 1440 en /about 
+PASS 1440 en /contact 
+PASS 1440 en /planner 
+PASS 1440 en /insights/ld-career-roadmap 
+PASS 1440 en /projects/ojt-onboarding-coaching-support 
+PASS 1440 th / 
+PASS 1440 th home 02B layout {"img": [844, 96, 1296, 661], "metrics": [144, 693, 1296, 839], "num": "rgb(0, 95, 96)", "iw": [366, 660, 366, 366], "lines": [1, 1, 1], "h3": ["24px", "30px", "24px", "24px"], "weight": "500", "div": "relative"}
+PASS 1440 th /hr 
+PASS 1440 th /projects 
+PASS 1440 th /toolkit 
+PASS 1440 th /practice 
+PASS 1440 th /about 
+PASS 1440 th /contact 
+PASS 1440 th /planner 
+PASS 1440 th /insights/ld-career-roadmap 
+PASS 1440 th /projects/ojt-onboarding-coaching-support 
+PASS 768 en / 
+PASS 768 th / 
+PASS 1024 en / 
+PASS 1024 th / 
+PASS language switch 
+PASS mobile menu opens and closes 
+PASS Explore Work navigates 
+PASS OJT card navigates 
+PASS toolkit dialog opens 
+PASS HR filter works 
+FAIL Tab moves with focus ring StaleElementReferenceExceptionMessage: Node with identifier 'node-2486A7E7-B473-47D6-AEC9-937F4ABA5633' was not found; For documentation on this error, please visit: https://www.selenium.dev
+failures 1
