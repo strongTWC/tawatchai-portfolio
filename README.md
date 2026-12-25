@@ -7,45 +7,38 @@ only — no CMS or database is connected yet.
 ## 1. Project folder structure
 
 ```
-portfolio/
-├── package.json
-├── next.config.mjs
-├── tailwind.config.ts
-├── postcss.config.mjs
-├── tsconfig.json
-├── public/images/            # AI-generated bespoke editorial imagery
+.
+├── DESIGN.md                 # design system rules
+├── .github/workflows/ci.yml  # lint, TypeScript, tests, build
+├── next.config.mjs, tailwind.config.ts, postcss.config.mjs, eslint.config.mjs, tsconfig.json
+├── public/                   # images and downloadable files
 └── src/
-    ├── app/
-    │   ├── layout.tsx        # fonts, metadata, smooth scroll, chrome
-    │   ├── page.tsx          # Home
-    │   ├── globals.css       # design tokens, grain, marquee, motion CSS
-    │   ├── icon.svg          # original SVG favicon mark
-    │   ├── about/page.tsx
-    │   ├── projects/page.tsx
-    │   ├── projects/[slug]/page.tsx
-    │   ├── contact/page.tsx
-    │   ├── not-found.tsx
-    │   ├── sitemap.ts
-    │   └── robots.ts
+    ├── app/                  # routes: / about contact hr insights/ld-career-roadmap planner
+    │   │                     #         practice projects projects/[slug] toolkit
+    │   ├── layout.tsx        # metadata, language provider, smooth scroll, header and footer
+    │   ├── globals.css       # design tokens, font stacks, motion CSS
+    │   └── fonts/            # IBM Plex Sans Thai (Thai subset) and its licence
     ├── components/
-    │   ├── layout/           # header, footer, smooth-scroll (lenis), reveal (motion)
-    │   ├── hero/             # kinetic masked-reveal hero
-    │   ├── sections/         # highlights, marquee, featured, competencies, contact CTA
+    │   ├── layout/           # header, footer, language switch, smooth-scroll (lenis), reveal (motion)
+    │   ├── hero/
+    │   ├── sections/         # page sections
     │   ├── project-card/
     │   ├── project-grid/     # filtering + search + empty state
-    │   └── ui/               # arrow button, tags/badges, headings, type note
-    ├── data/                 # mock data (separate from UI)
-    │   ├── profile.ts
-    │   └── projects.ts
-    ├── lib/                  # queries and utils
-    └── types/                # project.ts, profile.ts
+    │   └── ui/               # buttons, badges, headings, bottom sheet
+    ├── data/                 # English content (separate from UI)
+    ├── i18n/                 # Thai translations and interface labels
+    ├── lib/                  # queries, utils and tests
+    │   └── i18n/             # language store, provider and Thai overlay logic
+    └── types/
 ```
 
 ## 2. Technology stack
 
 - Next.js 15 (App Router, static generation) · TypeScript (strict) · Tailwind CSS
 - framer-motion (reveals, parallax, micro-interactions) · lenis (momentum scrolling)
-- lucide-react (icons) · next/font (Cormorant Garamond / Manrope / JetBrains Mono)
+- lucide-react (icons)
+- Fonts: system font stacks for English (serif, sans, mono in `globals.css`);
+  IBM Plex Sans Thai, self-hosted with `next/font/local`, for Thai
 - Mock data only — Notion CMS / Supabase deliberately not connected. No secrets in client code.
 
 ## 3. Pages

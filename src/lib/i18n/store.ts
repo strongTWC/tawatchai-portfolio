@@ -83,7 +83,6 @@ function captureAnchor(): Anchor | null {
     el = el.parentElement;
   }
   return { chain };
-  return null;
 }
 
 let stopFollow: (() => void) | null = null;
