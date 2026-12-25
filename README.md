@@ -73,7 +73,7 @@ only — no CMS or database is connected yet.
 ## 6. Run
 
 ```bash
-cd portfolio
+cd tawatchai-portfolio
 yarn install
 yarn dev        # http://localhost:3000
 yarn build && yarn start   # production

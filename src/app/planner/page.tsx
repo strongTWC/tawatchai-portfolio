@@ -39,8 +39,8 @@ export default function PlannerPage() {
   const [target, setTarget] = useState(4);
   const [name, setName] = useState("");
   // ตั้งหลัง mount: หน้านี้ prerender ตอน build วันที่จึงไม่ตรงกับวันที่ผู้ชมเปิด (hydration mismatch)
-  const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => setNow(new Date()), []);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const done = SKILLS.every((s) => ratings[s.id]);
   const rows = SKILLS.map((s) => ({ ...s, cur: ratings[s.id] ?? 0, gap: Math.max(0, target - (ratings[s.id] ?? 0)) }));
@@ -49,7 +49,7 @@ export default function PlannerPage() {
   const th = lang === "th";
   const levels = th ? LEVELS_TH : LEVELS;
   // OD-5: โหมดไทยใช้ชื่อเดือนไทย ปี ค.ศ.
-  const today = now?.toLocaleDateString(th ? "th-TH-u-ca-gregory" : "en-GB", {
+  const today = mounted && new Date().toLocaleDateString(th ? "th-TH-u-ca-gregory" : "en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
