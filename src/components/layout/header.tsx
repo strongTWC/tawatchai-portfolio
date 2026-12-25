@@ -69,6 +69,7 @@ export function Header() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:h-20 sm:px-10 lg:px-16">
           <Link
             href="/"
+            onClick={() => setOpen(false)}
             data-testid="header-logo-link"
             className="flex min-h-control-sm items-center gap-1.5"
             aria-label={t(ui.header.homeAria)}
@@ -145,6 +146,7 @@ export function Header() {
                 <div key={l.href} className="rise">
                   <Link
                     href={l.href}
+                    onClick={() => setOpen(false)}
                     aria-current={pathname.startsWith(l.href) ? "page" : undefined}
                     data-testid={`mobile-nav-link-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
                     className={cn(
@@ -160,6 +162,7 @@ export function Header() {
               <div className="rise mt-8">
                 <Link
                   href={HR_LINK.href}
+                  onClick={() => setOpen(false)}
                   data-testid="mobile-nav-link-hr-view"
                   className={buttonClasses({ variant: "secondary" })}
                 >

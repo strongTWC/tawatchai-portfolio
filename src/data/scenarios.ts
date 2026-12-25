@@ -84,26 +84,6 @@ export const scenarios: Scenario[] = [
         options: [
           {
             text: {
-              th: "ต้องขออภัยที่คุณแพรวรู้สึกไม่สบายผิวด้วยนะคะ ขอบคุณที่แวะมาบอกกันตรงๆ ค่ะ เดี๋ยวขออนุญาตดูสภาพผิวและวิธีใช้ร่วมกันก่อนนะคะ เพื่อหาทางออกที่ดีที่สุดให้คุณแพรวค่ะ",
-              en: "I'm really sorry your skin has felt uncomfortable, Khun Praew. Thank you for telling us directly. May I look at your skin and how you use the product with you first, so we can find the best solution for you?",
-            },
-            competency: "Service Recovery & Empathy",
-            score: 3,
-            feedback: {
-              whatWorked: {
-                th: "รับฟัง ยอมรับความรู้สึก และดึงเข้าสู่การแก้ปัญหาทันทีโดยไม่เอาเรื่องใบเสร็จมาเป็นกำแพง",
-                en: "You listened, acknowledged her feelings, and moved straight to solving the problem without using the missing receipt as a barrier.",
-              },
-              whatToAdjust: { th: "ไม่มี", en: "None" },
-              why: {
-                th: "ลูกค้าที่กำลังหงุดหงิดต้องการ \"การรับฟัง\" ก่อน \"กฎระเบียบ\"",
-                en: "A frustrated customer needs to be heard before she hears the rules.",
-              },
-            },
-            nextNodeId: "n2",
-          },
-          {
-            text: {
               th: "ปกติตัวนี้ต้องใช้ต่อเนื่อง 1 เดือนถึงจะเห็นผลค่ะ ส่วนเรื่องใบเสร็จถ้าไม่มีอาจจะเปลี่ยนสินค้ายากหน่อย แต่เดี๋ยวเช็กประวัติในระบบสมาชิกให้ก่อนนะคะ",
               en: "This product usually takes about a month of regular use to show results. Without the receipt, exchanges can be harder, but let me check your member record first.",
             },
@@ -121,6 +101,26 @@ export const scenarios: Scenario[] = [
               why: {
                 th: "การรีบแก้ต่างแทนสินค้าทันทีที่ลูกค้าบ่น จะทำให้ลูกค้ารู้สึกว่าเราไม่รับฟัง",
                 en: "Defending the product as soon as the customer complains makes her feel she is not being heard.",
+              },
+            },
+            nextNodeId: "n2",
+          },
+          {
+            text: {
+              th: "ต้องขออภัยที่คุณแพรวรู้สึกไม่สบายผิวด้วยนะคะ ขอบคุณที่แวะมาบอกกันตรงๆ ค่ะ เดี๋ยวขออนุญาตดูสภาพผิวและวิธีใช้ร่วมกันก่อนนะคะ เพื่อหาทางออกที่ดีที่สุดให้คุณแพรวค่ะ",
+              en: "I'm really sorry your skin has felt uncomfortable, Khun Praew. Thank you for telling us directly. May I look at your skin and how you use the product with you first, so we can find the best solution for you?",
+            },
+            competency: "Service Recovery & Empathy",
+            score: 3,
+            feedback: {
+              whatWorked: {
+                th: "รับฟัง ยอมรับความรู้สึก และดึงเข้าสู่การแก้ปัญหาทันทีโดยไม่เอาเรื่องใบเสร็จมาเป็นกำแพง",
+                en: "You listened, acknowledged her feelings, and moved straight to solving the problem without using the missing receipt as a barrier.",
+              },
+              whatToAdjust: { th: "ไม่มี", en: "None" },
+              why: {
+                th: "ลูกค้าที่กำลังหงุดหงิดต้องการ \"การรับฟัง\" ก่อน \"กฎระเบียบ\"",
+                en: "A frustrated customer needs to be heard before she hears the rules.",
               },
             },
             nextNodeId: "n2",
@@ -159,20 +159,23 @@ export const scenarios: Scenario[] = [
         options: [
           {
             text: {
-              th: "พอเห็นภาพเลยค่ะ คุณแพรวใช้ปริมาณกี่ปั๊มต่อครั้งคะ แล้วได้ลงตัวอื่นก่อนหน้านี้ด้วยไหมคะ เผื่อเนื้อสัมผัสของแต่ละตัวทำปฏิกิริยากันค่ะ",
-              en: "Now I understand. How many pumps do you use each time? Were you also using other products before this, in case their textures are reacting with each other?",
+              th: "กันแดดที่คุณแพรวใช้เป็นของแบรนด์ไหนคะ บางทีอาจจะไม่เข้ากับเซรั่มของเรา ลองเปลี่ยนมาใช้กันแดดของทางเราดูไหมคะ",
+              en: "Which brand is your sunscreen? It may not work well with our serum. Would you like to try our sunscreen instead?",
             },
             competency: "Consultative Discovery",
-            score: 3,
+            score: 1,
             feedback: {
               whatWorked: {
-                th: "ตั้งคำถามปลายเปิดเพื่อหาสาเหตุทางเทคนิค (ปริมาณและการจับคู่สกินแคร์) โดยไม่ตำหนิว่าลูกค้าใช้ผิดวิธี",
-                en: "You asked open questions about the technical cause (amount and product pairing) without blaming her for using it wrong.",
+                th: "พยายามเชื่อมโยงสินค้าในร้าน",
+                en: "You tried to connect the problem to products in the store.",
               },
-              whatToAdjust: { th: "ไม่มี", en: "None" },
+              whatToAdjust: {
+                th: "รีบขายของเพิ่ม (Upsell) ในจังหวะที่ลูกค้ายังไม่พอใจกับของเดิม",
+                en: "You tried to upsell while she was still unhappy with what she already bought.",
+              },
               why: {
-                th: "ปัญหาเรื่องเนื้อสัมผัสเป็นขุยมักเกิดจากปริมาณหรือลำดับการลงผลิตภัณฑ์ การถามอย่างใส่ใจจะเปลี่ยนเราจาก \"คนขาย\" เป็น \"ผู้เชี่ยวชาญ\"",
-                en: "Flaky or sticky texture often comes from the amount used or the order of layering. Asking with care changes you from a salesperson into an expert.",
+                th: "การเสนอขายเพิ่มระหว่างทำ Service Recovery จะดูไม่จริงใจและมุ่งเน้นแต่ยอดขาย",
+                en: "Upselling during service recovery looks insincere and focused on sales.",
               },
             },
             nextNodeId: "n3",
@@ -202,23 +205,20 @@ export const scenarios: Scenario[] = [
           },
           {
             text: {
-              th: "กันแดดที่คุณแพรวใช้เป็นของแบรนด์ไหนคะ บางทีอาจจะไม่เข้ากับเซรั่มของเรา ลองเปลี่ยนมาใช้กันแดดของทางเราดูไหมคะ",
-              en: "Which brand is your sunscreen? It may not work well with our serum. Would you like to try our sunscreen instead?",
+              th: "พอเห็นภาพเลยค่ะ คุณแพรวใช้ปริมาณกี่ปั๊มต่อครั้งคะ แล้วได้ลงตัวอื่นก่อนหน้านี้ด้วยไหมคะ เผื่อเนื้อสัมผัสของแต่ละตัวทำปฏิกิริยากันค่ะ",
+              en: "Now I understand. How many pumps do you use each time? Were you also using other products before this, in case their textures are reacting with each other?",
             },
             competency: "Consultative Discovery",
-            score: 1,
+            score: 3,
             feedback: {
               whatWorked: {
-                th: "พยายามเชื่อมโยงสินค้าในร้าน",
-                en: "You tried to connect the problem to products in the store.",
+                th: "ตั้งคำถามปลายเปิดเพื่อหาสาเหตุทางเทคนิค (ปริมาณและการจับคู่สกินแคร์) โดยไม่ตำหนิว่าลูกค้าใช้ผิดวิธี",
+                en: "You asked open questions about the technical cause (amount and product pairing) without blaming her for using it wrong.",
               },
-              whatToAdjust: {
-                th: "รีบขายของเพิ่ม (Upsell) ในจังหวะที่ลูกค้ายังไม่พอใจกับของเดิม",
-                en: "You tried to upsell while she was still unhappy with what she already bought.",
-              },
+              whatToAdjust: { th: "ไม่มี", en: "None" },
               why: {
-                th: "การเสนอขายเพิ่มระหว่างทำ Service Recovery จะดูไม่จริงใจและมุ่งเน้นแต่ยอดขาย",
-                en: "Upselling during service recovery looks insincere and focused on sales.",
+                th: "ปัญหาเรื่องเนื้อสัมผัสเป็นขุยมักเกิดจากปริมาณหรือลำดับการลงผลิตภัณฑ์ การถามอย่างใส่ใจจะเปลี่ยนเราจาก \"คนขาย\" เป็น \"ผู้เชี่ยวชาญ\"",
+                en: "Flaky or sticky texture often comes from the amount used or the order of layering. Asking with care changes you from a salesperson into an expert.",
               },
             },
             nextNodeId: "n3",
@@ -254,29 +254,6 @@ export const scenarios: Scenario[] = [
           },
           {
             text: {
-              th: "3 ปั๊มเยอะไปมากเลยค่ะ มิน่าถึงเหนียว คราวหน้าคุณแพรวลดเหลือ 1 ปั๊มแล้วรอสัก 2 นาทีค่อยทากันแดดนะคะ เดี๋ยวก็หายเป็นขุยค่ะ",
-              en: "Three pumps is far too much, that's why it felt sticky. Next time, use one pump and wait about two minutes before sunscreen. The flakiness will go away.",
-            },
-            competency: "Customer Experience & Education",
-            score: 2,
-            feedback: {
-              whatWorked: {
-                th: "ให้คำแนะนำที่ถูกต้องและแก้ปัญหาได้ตรงจุด",
-                en: "You gave correct advice that addresses the problem directly.",
-              },
-              whatToAdjust: {
-                th: "จบแค่การบอกเล่าด้วยคำพูดโดยไม่สาธิตให้เห็นความต่าง",
-                en: "You stopped at telling her, without showing the difference.",
-              },
-              why: {
-                th: "ลูกค้าที่เสียความมั่นใจไปแล้ว อาจไม่กล้ากลับไปลองเองถ้าไม่ได้เห็นผลลัพธ์จริงที่เคาน์เตอร์",
-                en: "A customer who has lost confidence may not dare to try again at home unless she sees the result at the counter.",
-              },
-            },
-            nextNodeId: "n4",
-          },
-          {
-            text: {
               th: "งั้นเดี๋ยวแถมเทสเตอร์ตัวอื่นไปให้ลองใช้คู่กันดูนะคะ จะได้รู้สึกคุ้มค่ามากขึ้น",
               en: "Then let me give you another tester to try together, so you feel it's worth more.",
             },
@@ -298,6 +275,29 @@ export const scenarios: Scenario[] = [
             },
             nextNodeId: "n4",
           },
+          {
+            text: {
+              th: "3 ปั๊มเยอะไปมากเลยค่ะ มิน่าถึงเหนียว คราวหน้าคุณแพรวลดเหลือ 1 ปั๊มแล้วรอสัก 2 นาทีค่อยทากันแดดนะคะ เดี๋ยวก็หายเป็นขุยค่ะ",
+              en: "Three pumps is far too much, that's why it felt sticky. Next time, use one pump and wait about two minutes before sunscreen. The flakiness will go away.",
+            },
+            competency: "Customer Experience & Education",
+            score: 2,
+            feedback: {
+              whatWorked: {
+                th: "ให้คำแนะนำที่ถูกต้องและแก้ปัญหาได้ตรงจุด",
+                en: "You gave correct advice that addresses the problem directly.",
+              },
+              whatToAdjust: {
+                th: "จบแค่การบอกเล่าด้วยคำพูดโดยไม่สาธิตให้เห็นความต่าง",
+                en: "You stopped at telling her, without showing the difference.",
+              },
+              why: {
+                th: "ลูกค้าที่เสียความมั่นใจไปแล้ว อาจไม่กล้ากลับไปลองเองถ้าไม่ได้เห็นผลลัพธ์จริงที่เคาน์เตอร์",
+                en: "A customer who has lost confidence may not dare to try again at home unless she sees the result at the counter.",
+              },
+            },
+            nextNodeId: "n4",
+          },
         ],
       },
       {
@@ -307,26 +307,6 @@ export const scenarios: Scenario[] = [
           en: "Oh, that's right. When I warm it first and apply a thin layer, it absorbs very fast and isn't sticky at all. Thank you, dear. I almost stopped using it.",
         },
         options: [
-          {
-            text: {
-              th: "ยินดีมากๆ เลยค่ะคุณแพรว เดี๋ยวอีก 7 วันขออนุญาตทักไปสอบถามผลลัพธ์หลังปรับวิธีใช้นะคะ หรือถ้าติดตรงไหนทักหาได้ตลอดเลยค่ะ",
-              en: "I'm so glad, Khun Praew. In 7 days, may I message you to ask how your skin is doing after adjusting how you use it? And if anything is unclear, you can message me anytime.",
-            },
-            competency: "Clienteling & Relationship Building",
-            score: 3,
-            feedback: {
-              whatWorked: {
-                th: "สร้างจุดนัดหมายติดตามผล (Follow-up) เพื่อแสดงความรับผิดชอบต่อเนื่อง",
-                en: "You set a follow-up point to show ongoing responsibility.",
-              },
-              whatToAdjust: { th: "ไม่มี", en: "None" },
-              why: {
-                th: "Service Excellence ไม่ได้จบเมื่อลูกค้าเดินออกจากร้าน แต่คือการดูแลต่อเนื่องจนลูกค้าเห็นผลลัพธ์จริง",
-                en: "Service excellence does not end when the customer leaves the store. It means staying with her until she sees real results.",
-              },
-            },
-            nextNodeId: null,
-          },
           {
             text: {
               th: "ยินดีค่ะ ถ้าใช้หมดขวดนี้แล้วแวะมาให้ดูสภาพผิวอีกทีนะคะ เดือนหน้ามีโปรโมชันชุดเซตสุดคุ้มด้วยค่ะ",
@@ -373,6 +353,26 @@ export const scenarios: Scenario[] = [
             },
             nextNodeId: null,
           },
+          {
+            text: {
+              th: "ยินดีมากๆ เลยค่ะคุณแพรว เดี๋ยวอีก 7 วันขออนุญาตทักไปสอบถามผลลัพธ์หลังปรับวิธีใช้นะคะ หรือถ้าติดตรงไหนทักหาได้ตลอดเลยค่ะ",
+              en: "I'm so glad, Khun Praew. In 7 days, may I message you to ask how your skin is doing after adjusting how you use it? And if anything is unclear, you can message me anytime.",
+            },
+            competency: "Clienteling & Relationship Building",
+            score: 3,
+            feedback: {
+              whatWorked: {
+                th: "สร้างจุดนัดหมายติดตามผล (Follow-up) เพื่อแสดงความรับผิดชอบต่อเนื่อง",
+                en: "You set a follow-up point to show ongoing responsibility.",
+              },
+              whatToAdjust: { th: "ไม่มี", en: "None" },
+              why: {
+                th: "Service Excellence ไม่ได้จบเมื่อลูกค้าเดินออกจากร้าน แต่คือการดูแลต่อเนื่องจนลูกค้าเห็นผลลัพธ์จริง",
+                en: "Service excellence does not end when the customer leaves the store. It means staying with her until she sees real results.",
+              },
+            },
+            nextNodeId: null,
+          },
         ],
       },
     ],
@@ -409,6 +409,29 @@ export const scenarios: Scenario[] = [
           en: "Could you take a look? There's a red, bumpy patch on my cheek. I think I'm allergic. What is it, and which cream should I buy?",
         },
         options: [
+          {
+            text: {
+              th: "ผื่นแบบนี้น่าจะเป็นอาการแพ้ส่วนผสมน้ำหอมค่ะ หยุดใช้สินค้าทุกตัวแล้วทาครีมนี้แทนได้เลย",
+              en: "That looks like a reaction to fragrance. Stop all your products and use this cream instead.",
+            },
+            competency: "Professional Boundaries & Referral",
+            score: 1,
+            feedback: {
+              whatWorked: {
+                th: "แสดงความห่วงใยและมีท่าทีอยากช่วย",
+                en: "You showed concern and a wish to help.",
+              },
+              whatToAdjust: {
+                th: "วินิจฉัยสาเหตุและสั่งให้หยุดสินค้าทั้งหมดโดยไม่มีข้อมูลเพียงพอ",
+                en: "You named a cause and told her to stop everything without enough information.",
+              },
+              why: {
+                th: "การวินิจฉัยโรคอยู่นอกขอบเขตที่ที่ปรึกษาทำได้ และการเปลี่ยนไปใช้ครีมอื่นแทนอาจทำให้ปัญหาซับซ้อนขึ้น",
+                en: "Diagnosing a condition is outside a consultant's scope, and switching to another cream can make the problem harder to read.",
+              },
+            },
+            nextNodeId: "c2",
+          },
           {
             text: {
               th: "เข้าใจเลยค่ะว่ากังวล แต่ดิฉันประเมินผื่นหรือบอกว่าเป็นอะไรไม่ได้ค่ะ ขอถามสักนิดนะคะ คันไหม แผ่ขยายไหม แล้วช่วงนี้เริ่มใช้สินค้าตัวไหนใหม่บ้างคะ เดี๋ยวจดชื่อไว้ให้ และแนะนำให้ไปพบแพทย์ผิวหนังเพื่อตรวจนะคะ",
@@ -452,29 +475,6 @@ export const scenarios: Scenario[] = [
             },
             nextNodeId: "c2",
           },
-          {
-            text: {
-              th: "ผื่นแบบนี้น่าจะเป็นอาการแพ้ส่วนผสมน้ำหอมค่ะ หยุดใช้สินค้าทุกตัวแล้วทาครีมนี้แทนได้เลย",
-              en: "That looks like a reaction to fragrance. Stop all your products and use this cream instead.",
-            },
-            competency: "Professional Boundaries & Referral",
-            score: 1,
-            feedback: {
-              whatWorked: {
-                th: "แสดงความห่วงใยและมีท่าทีอยากช่วย",
-                en: "You showed concern and a wish to help.",
-              },
-              whatToAdjust: {
-                th: "วินิจฉัยสาเหตุและสั่งให้หยุดสินค้าทั้งหมดโดยไม่มีข้อมูลเพียงพอ",
-                en: "You named a cause and told her to stop everything without enough information.",
-              },
-              why: {
-                th: "การวินิจฉัยโรคอยู่นอกขอบเขตที่ที่ปรึกษาทำได้ และการเปลี่ยนไปใช้ครีมอื่นแทนอาจทำให้ปัญหาซับซ้อนขึ้น",
-                en: "Diagnosing a condition is outside a consultant's scope, and switching to another cream can make the problem harder to read.",
-              },
-            },
-            nextNodeId: "c2",
-          },
         ],
       },
       {
@@ -484,26 +484,6 @@ export const scenarios: Scenario[] = [
           en: "It's been itchy for 3 days, and yesterday it spread to my neck. I've been using the new vitamin C serum from this store. Should I keep using it?",
         },
         options: [
-          {
-            text: {
-              th: "ขอให้หยุดใช้เซรั่มตัวนี้ชั่วคราวก่อนนะคะ เพราะเป็นตัวที่เพิ่งเริ่มใช้ และเพราะมีลามไปที่คอ ควรไปพบแพทย์ผิวหนังให้เร็วที่สุดค่ะ เดี๋ยวดิฉันบันทึกชื่อสินค้าไว้ให้แพทย์ดูได้นะคะ",
-              en: "Please stop using this serum for now, since it's the product you started most recently and the rash has spread to your neck. Please see a dermatologist as soon as possible. I'll note the product name so the doctor can review it.",
-            },
-            competency: "Professional Boundaries & Referral",
-            score: 3,
-            feedback: {
-              whatWorked: {
-                th: "หยุดสินค้าที่สงสัย เน้นการพบแพทย์ และช่วยเก็บข้อมูลสินค้าไว้ให้แพทย์",
-                en: "You paused the suspect product, stressed seeing a doctor, and kept the product details for the doctor.",
-              },
-              whatToAdjust: { th: "ไม่มี", en: "None" },
-              why: {
-                th: "อาการที่ลามและคันต่อเนื่องต้องได้รับการตรวจโดยแพทย์ การหยุดสินค้าที่ใช้ล่าสุดเป็นขั้นตอนเบื้องต้นที่ปลอดภัยและอยู่ในขอบเขตของการให้คำแนะนำเรื่องสินค้า",
-                en: "Spreading and persistent itching need a medical examination. Pausing the most recently started product is a safe first step and sits within product advice.",
-              },
-            },
-            nextNodeId: "c3",
-          },
           {
             text: {
               th: "ลองหยุดสักสองสามวันแล้วดูว่าดีขึ้นไหมนะคะ ถ้าไม่ดีขึ้นค่อยไปหาแพทย์",
@@ -523,6 +503,26 @@ export const scenarios: Scenario[] = [
               why: {
                 th: "อาการที่ลามควรได้รับการตรวจโดยเร็ว การรอดูอาการเองอาจทำให้ปัญหาแย่ลงและช้าเกินไป",
                 en: "Spreading symptoms should be examined soon. Waiting to see can let the problem worsen and delay care.",
+              },
+            },
+            nextNodeId: "c3",
+          },
+          {
+            text: {
+              th: "ขอให้หยุดใช้เซรั่มตัวนี้ชั่วคราวก่อนนะคะ เพราะเป็นตัวที่เพิ่งเริ่มใช้ และเพราะมีลามไปที่คอ ควรไปพบแพทย์ผิวหนังให้เร็วที่สุดค่ะ เดี๋ยวดิฉันบันทึกชื่อสินค้าไว้ให้แพทย์ดูได้นะคะ",
+              en: "Please stop using this serum for now, since it's the product you started most recently and the rash has spread to your neck. Please see a dermatologist as soon as possible. I'll note the product name so the doctor can review it.",
+            },
+            competency: "Professional Boundaries & Referral",
+            score: 3,
+            feedback: {
+              whatWorked: {
+                th: "หยุดสินค้าที่สงสัย เน้นการพบแพทย์ และช่วยเก็บข้อมูลสินค้าไว้ให้แพทย์",
+                en: "You paused the suspect product, stressed seeing a doctor, and kept the product details for the doctor.",
+              },
+              whatToAdjust: { th: "ไม่มี", en: "None" },
+              why: {
+                th: "อาการที่ลามและคันต่อเนื่องต้องได้รับการตรวจโดยแพทย์ การหยุดสินค้าที่ใช้ล่าสุดเป็นขั้นตอนเบื้องต้นที่ปลอดภัยและอยู่ในขอบเขตของการให้คำแนะนำเรื่องสินค้า",
+                en: "Spreading and persistent itching need a medical examination. Pausing the most recently started product is a safe first step and sits within product advice.",
               },
             },
             nextNodeId: "c3",
@@ -581,29 +581,6 @@ export const scenarios: Scenario[] = [
           },
           {
             text: {
-              th: "ลองใช้เซรั่มสูตรสงบผิวของเราทาดูช่วงนี้ก่อนนะคะ เหมาะกับผิวแพ้ง่าย",
-              en: "Try our calming serum for sensitive skin in the meantime.",
-            },
-            competency: "Professional Boundaries & Referral",
-            score: 2,
-            feedback: {
-              whatWorked: {
-                th: "พยายามช่วยลูกค้าแก้ปัญหาในวันนี้",
-                en: "You tried to help her solve the problem today.",
-              },
-              whatToAdjust: {
-                th: "เสนอสินค้าให้ทาบนผื่นที่ยังไม่รู้สาเหตุ และไม่ได้เน้นการพบผู้เชี่ยวชาญ",
-                en: "You offered a product for a rash of unknown cause and did not stress seeing a specialist.",
-              },
-              why: {
-                th: "สินค้าอาจไม่ช่วยผื่นที่ยังไม่รู้สาเหตุ และการขายระหว่างลูกค้ากังวลทำให้ความไว้วางใจลดลง",
-                en: "A product may not help a rash of unknown cause, and selling while she is worried lowers trust.",
-              },
-            },
-            nextNodeId: "c4",
-          },
-          {
-            text: {
               th: "ทาครีมนี้วันละสองครั้งผื่นจะหายภายในไม่กี่วันค่ะ",
               en: "Use this cream twice a day, and the rash will be gone within a few days.",
             },
@@ -625,6 +602,29 @@ export const scenarios: Scenario[] = [
             },
             nextNodeId: "c4",
           },
+          {
+            text: {
+              th: "ลองใช้เซรั่มสูตรสงบผิวของเราทาดูช่วงนี้ก่อนนะคะ เหมาะกับผิวแพ้ง่าย",
+              en: "Try our calming serum for sensitive skin in the meantime.",
+            },
+            competency: "Professional Boundaries & Referral",
+            score: 2,
+            feedback: {
+              whatWorked: {
+                th: "พยายามช่วยลูกค้าแก้ปัญหาในวันนี้",
+                en: "You tried to help her solve the problem today.",
+              },
+              whatToAdjust: {
+                th: "เสนอสินค้าให้ทาบนผื่นที่ยังไม่รู้สาเหตุ และไม่ได้เน้นการพบผู้เชี่ยวชาญ",
+                en: "You offered a product for a rash of unknown cause and did not stress seeing a specialist.",
+              },
+              why: {
+                th: "สินค้าอาจไม่ช่วยผื่นที่ยังไม่รู้สาเหตุ และการขายระหว่างลูกค้ากังวลทำให้ความไว้วางใจลดลง",
+                en: "A product may not help a rash of unknown cause, and selling while she is worried lowers trust.",
+              },
+            },
+            nextNodeId: "c4",
+          },
         ],
       },
       {
@@ -636,20 +636,23 @@ export const scenarios: Scenario[] = [
         options: [
           {
             text: {
-              th: "ดิฉันประเมินตรงนี้ไม่ได้ค่ะ แต่ควรให้แพทย์ดูโดยเร็ว และถ้ามีหายใจลำบาก บวมที่หน้าหรือริมฝีปาก มีไข้ หรือผื่นลามเร็วมาก ให้ไปห้องฉุกเฉินทันทีนะคะ",
-              en: "I can't judge that from here. Please have a doctor look at it soon. If you have trouble breathing, swelling of your face or lips, a fever, or the rash spreads quickly, go to the emergency room right away.",
+              th: "ไม่ต้องกังวลค่ะ ไม่มีอะไรร้ายแรงหรอกค่ะ ใช้สินค้าตามปกติไปก่อนเลย",
+              en: "Don't worry, it's nothing serious. Just keep using your products as usual.",
             },
             competency: "Professional Boundaries & Referral",
-            score: 3,
+            score: 1,
             feedback: {
               whatWorked: {
-                th: "บอกขอบเขตชัดเจนและให้สัญญาณอันตรายที่ต้องไปห้องฉุกเฉิน",
-                en: "You stated the limit clearly and gave the warning signs that mean going to the emergency room.",
+                th: "ช่วยลดความกังวลของลูกค้าได้ทันที",
+                en: "You eased her worry straight away.",
               },
-              whatToAdjust: { th: "ไม่มี", en: "None" },
+              whatToAdjust: {
+                th: "ยืนยันว่าไม่อันตรายทั้งที่ยังไม่ได้ประเมิน และให้ใช้สินค้าต่อทั้งที่อาการลามแล้ว",
+                en: "You confirmed it is not dangerous without any assessment, and told her to keep using her products though the rash had spread.",
+              },
               why: {
-                th: "ประเด็นความปลอดภัยต้องมาก่อนการปลอบใจ สัญญาณอันตรายที่บอกชัดเจนช่วยให้ลูกค้าตัดสินใจถูกเมื่ออาการเปลี่ยน",
-                en: "Safety comes before reassurance. Clear warning signs help her act correctly if her condition changes.",
+                th: "การยืนยันว่าไม่ร้ายแรงโดยไม่มีข้อมูลเป็นความเสี่ยงที่ร้ายแรงที่สุดในฉากนี้ และอาจทำให้ลูกค้าข้ามการพบแพทย์",
+                en: "Confirming it is not serious without information is the biggest risk in this scene. It can make her skip seeing a doctor.",
               },
             },
             nextNodeId: null,
@@ -679,23 +682,20 @@ export const scenarios: Scenario[] = [
           },
           {
             text: {
-              th: "ไม่ต้องกังวลค่ะ ไม่มีอะไรร้ายแรงหรอกค่ะ ใช้สินค้าตามปกติไปก่อนเลย",
-              en: "Don't worry, it's nothing serious. Just keep using your products as usual.",
+              th: "ดิฉันประเมินตรงนี้ไม่ได้ค่ะ แต่ควรให้แพทย์ดูโดยเร็ว และถ้ามีหายใจลำบาก บวมที่หน้าหรือริมฝีปาก มีไข้ หรือผื่นลามเร็วมาก ให้ไปห้องฉุกเฉินทันทีนะคะ",
+              en: "I can't judge that from here. Please have a doctor look at it soon. If you have trouble breathing, swelling of your face or lips, a fever, or the rash spreads quickly, go to the emergency room right away.",
             },
             competency: "Professional Boundaries & Referral",
-            score: 1,
+            score: 3,
             feedback: {
               whatWorked: {
-                th: "ช่วยลดความกังวลของลูกค้าได้ทันที",
-                en: "You eased her worry straight away.",
+                th: "บอกขอบเขตชัดเจนและให้สัญญาณอันตรายที่ต้องไปห้องฉุกเฉิน",
+                en: "You stated the limit clearly and gave the warning signs that mean going to the emergency room.",
               },
-              whatToAdjust: {
-                th: "ยืนยันว่าไม่อันตรายทั้งที่ยังไม่ได้ประเมิน และให้ใช้สินค้าต่อทั้งที่อาการลามแล้ว",
-                en: "You confirmed it is not dangerous without any assessment, and told her to keep using her products though the rash had spread.",
-              },
+              whatToAdjust: { th: "ไม่มี", en: "None" },
               why: {
-                th: "การยืนยันว่าไม่ร้ายแรงโดยไม่มีข้อมูลเป็นความเสี่ยงที่ร้ายแรงที่สุดในฉากนี้ และอาจทำให้ลูกค้าข้ามการพบแพทย์",
-                en: "Confirming it is not serious without information is the biggest risk in this scene. It can make her skip seeing a doctor.",
+                th: "ประเด็นความปลอดภัยต้องมาก่อนการปลอบใจ สัญญาณอันตรายที่บอกชัดเจนช่วยให้ลูกค้าตัดสินใจถูกเมื่ออาการเปลี่ยน",
+                en: "Safety comes before reassurance. Clear warning signs help her act correctly if her condition changes.",
               },
             },
             nextNodeId: null,
