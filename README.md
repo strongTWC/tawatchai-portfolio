@@ -62,7 +62,8 @@ portfolio/
 - Lenis smooth scrolling, grain overlay, slow editorial ribbon marquee
 - Project filtering with counts, search, animated grid, proper empty state
 - Project records typed per the brief; only `publicationStatus === "Published"` renders
-  (Draft / Needs Review / Private records are included as test data and correctly 404)
+  (other statuses 404, but every record in `src/data/projects.ts` ships in the public JS and repo:
+  never put confidential work there)
 - Project types clearly labelled: Historical Experience · Portfolio Demonstration ·
   Proposed Framework — each detail page carries an explanatory credibility note
 - SEO: per-page metadata, Open Graph, sitemap.xml, robots.txt; semantic HTML, alt text,

@@ -189,6 +189,7 @@ export function AssessmentFormsShowcase() {
             </div>
             <div
               ref={docRef}
+              data-lenis-prevent
               tabIndex={0}
               className="flex-1 space-y-6 overflow-y-auto p-4 focus-visible:outline-offset-[-2px] md:p-8"
             >
