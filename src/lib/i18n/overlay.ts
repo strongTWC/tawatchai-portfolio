@@ -137,8 +137,6 @@ function setPlain(obj: AnyObj, path: string, value: unknown): AnyObj {
   return copy;
 }
 
-export type FieldLangs = Record<string, Lang>;
-
 /**
  * คืน object ที่แปลแล้ว + ภาษาจริงของแต่ละ field (ใช้ตั้ง lang ให้ถูก: AC-6)
  * โหมด EN คืน object เดิมทุกครั้ง
