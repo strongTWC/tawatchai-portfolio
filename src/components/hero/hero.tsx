@@ -60,7 +60,8 @@ export function Hero() {
             />
           </p>
 
-          <div className="rise mt-8 flex flex-wrap gap-4">
+          {/* มือถือเรียงบนล่างทั้งสองภาษา: ถ้าไทยอยู่แถวเดียวกัน ปุ่มที่สองจะกระโดดตอนสลับภาษาหลังโหลด (CLS) */}
+          <div className="rise mt-8 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap">
             <ArrowButton href="/hr" testId="hero-recruiter-button">
               <T en="Recruiter Overview" th={tx("home.hero.ctaRecruiter")} />
             </ArrowButton>
