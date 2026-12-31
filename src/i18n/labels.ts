@@ -40,5 +40,3 @@ export const contentLabel = {
   fictionalBrand: { en: "Fictional brand", th: "แบรนด์สมมติ", approval: "V1" },
   notRealRecord: { en: "Not a real record", th: "ไม่ใช่บันทึกข้อมูลจริง", approval: "V1" },
 } as const satisfies Record<string, LabelEntry>;
-
-export type ContentLabelKey = keyof typeof contentLabel;
